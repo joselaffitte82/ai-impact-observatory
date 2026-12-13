@@ -617,6 +617,28 @@
    "value verified in Phase 1": "N"
   },
   {
+   "id": "P2-18",
+   "pillar": "P2 Cybersecurity (b) AI as target",
+   "KPI": "Data breaches added to Have I Been Pwned",
+   "core": "N",
+   "latest value & date": "Nov 2026: 8 breaches added; Jan–Aug 2026: 97 vs 58 in the same months of 2025",
+   "baseline value & date": "2016–2025: 70–111 per year",
+   "unit": "breaches added per month",
+   "direction": "context (not scored) – monthly counts; AI may make breaches cheaper, not shown",
+   "definition": "Number of data breaches added each month to the Have I Been Pwned public breach catalogue, by month added (not month of breach).",
+   "source name": "Epoch AI, AI impacts observatory (data: Have I Been Pwned)",
+   "source URL": "https://epoch.ai/data/hibp-breaches-added",
+   "geography": "Global",
+   "update frequency": "Monthly",
+   "leading/lagging": "leading",
+   "data_type": "institutional_report",
+   "confidence": "medium",
+   "ai_causality (typical)": "correlation_only",
+   "history available since": "2013",
+   "known biases / limitations": "Only breaches reported to and accepted by HIBP; breaches often appear months or years after they happen. Epoch's processing is CC BY 4.0; HIBP data under its own terms.",
+   "value verified in Phase 1": "N"
+  },
+  {
    "id": "P3-01",
    "pillar": "P3 Military & security",
    "KPI": "World military expenditure (denominator)",
@@ -1252,6 +1274,28 @@
    "ai_causality (typical)": "correlation_only",
    "history available since": "2021",
    "known biases / limitations": "One platform, one study, working-paper figures; effects measured relative to other job types. The Oxford Online Labour Index found a smaller fall (about −10% for writing and translation) and stopped collecting data in summer 2024.",
+   "value verified in Phase 1": "N"
+  },
+  {
+   "id": "P5-15",
+   "pillar": "P5 Labour market",
+   "KPI": "Employed software developers and programmers (US)",
+   "core": "N",
+   "latest value & date": "Nov 2026: 2.92 million (not seasonally adjusted)",
+   "baseline value & date": "2022 average ≈2.56 million; Jan 2020: 2.09 million",
+   "unit": "employed people",
+   "direction": "context (not scored) – employment level in an AI-exposed occupation",
+   "definition": "Employed civilians aged 16+ whose main job is software developer (Census occupation 1021) or computer programmer (1010), from the monthly Current Population Survey, as processed by Epoch AI.",
+   "source name": "Epoch AI, AI impacts observatory (data: US Census Bureau CPS)",
+   "source URL": "https://epoch.ai/data/cps-swe-employment",
+   "geography": "US",
+   "update frequency": "Monthly",
+   "leading/lagging": "leading",
+   "data_type": "official_statistic",
+   "confidence": "medium",
+   "ai_causality (typical)": "correlation_only",
+   "history available since": "2020",
+   "known biases / limitations": "Survey estimate with wide monthly confidence intervals; not seasonally adjusted; population controls change each January; October 2025 missing (government shutdown).",
    "value verified in Phase 1": "N"
   },
   {
@@ -1982,6 +2026,28 @@
    "main series label": "AI-led full solutions"
   },
   {
+   "id": "P8-06",
+   "pillar": "P8 Benefits",
+   "KPI": "Maths papers on arXiv acknowledging AI use",
+   "core": "N",
+   "latest value & date": "Aug 2026: 25% of maths preprints acknowledge AI use; 6% credit AI with a substantial research contribution",
+   "baseline value & date": "Apr 2026: 4%",
+   "unit": "% of maths preprints",
+   "direction": "context (not scored) – adoption of AI in research; a benefit driver, not a benefit itself",
+   "definition": "Share of mathematics preprints on arXiv that acknowledge using AI, classified by Epoch AI with language models and checked by humans (93% agreement).",
+   "source name": "Epoch AI, AI use in math research",
+   "source URL": "https://epoch.ai/data-insights/math-preprints-disclosed-ai-use",
+   "geography": "Global",
+   "update frequency": "Monthly (Epoch data); values here from Epoch's published summaries",
+   "leading/lagging": "leading",
+   "data_type": "institutional_report",
+   "confidence": "medium",
+   "ai_causality (typical)": "confirmed_cause",
+   "history available since": "2025",
+   "known biases / limitations": "Counts disclosed use only; disclosure norms are changing fast. Full monthly series is in a compressed file not yet read by the observatory.",
+   "value verified in Phase 1": "N"
+  },
+  {
    "id": "P9-01",
    "pillar": "P9 Frontier capabilities & safety",
    "KPI": "Doubling time of frontier AI task horizon (METR)",
@@ -2111,6 +2177,28 @@
    "ai_causality (typical)": "confirmed_cause",
    "history available since": "Sep 2026",
    "known biases / limitations": "Small set (68 problems). Only benchmark runs count; separate attempts (e.g. 5 problems solved by GPT-6 Astra outside the run) are excluded.",
+   "value verified in Phase 1": "N"
+  },
+  {
+   "id": "P9-07",
+   "pillar": "P9 Frontier capabilities & safety",
+   "KPI": "FrontierMath: Open Problems solved by AI",
+   "core": "N",
+   "latest value & date": "13 Dec 2026: 8 of 49 unsolved research problems solved by AI alone, 5 more by humans with AI; 36 still open",
+   "baseline value & date": "Benchmark started Feb 2026",
+   "unit": "problems solved",
+   "direction": "context (not scored) – frontier capability; also a benefit for mathematics",
+   "definition": "Problems from Epoch AI's set of genuinely unsolved research mathematics problems (each with a computer verifier) that have been solved by AI alone or by humans working with AI.",
+   "source name": "Epoch AI, FrontierMath: Open Problems",
+   "source URL": "https://epoch.ai/frontiermath/open-problems",
+   "geography": "Global",
+   "update frequency": "Irregular (as problems are solved)",
+   "leading/lagging": "leading",
+   "data_type": "institutional_report",
+   "confidence": "medium",
+   "ai_causality (typical)": "confirmed_cause",
+   "history available since": "2026",
+   "known biases / limitations": "Small, changing problem set (problems added and removed); attribution between humans and AI is sometimes unclear; only one buyer (OpenAI) has verifier access.",
    "value verified in Phase 1": "N"
   },
   {
@@ -3246,6 +3334,15 @@
    "cadence": "Annual",
    "kpis": "P3-09",
    "notes": "Self-reported"
+  },
+  {
+   "source": "Epoch AI – AI impacts observatory and data hubs",
+   "tier": "2 Institutional",
+   "url": "https://epoch.ai/topics/ai-impacts",
+   "access": "Web pages and CSV downloads (CC BY 4.0)",
+   "cadence": "Monthly",
+   "kpis": "P2-18, P5-15, P8-06, P9-07; data-centre map",
+   "notes": "Underlying third-party data under their own terms"
   }
  ],
  "pillars": [
@@ -3398,6 +3495,10 @@
   "P5-13": "EU",
   "P5-14": "G",
   "P3-08": "G CN US",
-  "P3-09": "UK"
+  "P3-09": "UK",
+  "P2-18": "G",
+  "P5-15": "US",
+  "P8-06": "G",
+  "P9-07": "G"
  }
 }

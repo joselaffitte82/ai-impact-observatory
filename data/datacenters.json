@@ -1,0 +1,4527 @@
+{
+"meta": {
+"source": "Epoch AI, 'AI data centers' (CC BY 4.0)",
+"source_url": "https://epoch.ai/data/ai-data-centers",
+"files": [
+"https://epoch.ai/data/data_centers/data_centers.csv",
+"https://epoch.ai/data/data_centers/data_center_timelines.csv"
+],
+"retrieved": "2026-12-13",
+"epoch_updated": "2026-12-12",
+"sites": 101,
+"coverage_note": "Epoch estimates its database covers about 45% of global AI compute.",
+"location_note": "Coordinates are approximate (city or county level), added by the observatory from Epoch's address field or the site name; Epoch publishes no coordinates.",
+"future_note": "Dates after today are projections from announced construction plans."
+},
+"sites": [
+{
+"name": "Colossus 2",
+"owner": "SpaceXAI",
+"users": "Anthropic, Cursor, SpaceXAI, Reflection",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Memphis, TN",
+"lat": 35.06,
+"lon": -90.13,
+"approx_location": "city",
+"timeline": [
+[
+"2025-02-28",
+0.0,
+0
+],
+[
+"2025-09-08",
+0.0,
+0
+],
+[
+"2025-10-19",
+239.0,
+277918
+],
+[
+"2026-01-13",
+239.0,
+277918
+],
+[
+"2026-04-06",
+490.0,
+555836
+],
+[
+"2026-06-15",
+946.0,
+1111673
+],
+[
+"2026-08-20",
+946.0,
+1111673
+],
+[
+"2026-09-16",
+1119.0,
+1323901
+],
+[
+"2026-10-06",
+1119.0,
+1323901
+],
+[
+"2026-10-28",
+1246.0,
+1475493
+],
+[
+"2027-02-05",
+1511.0,
+1798888
+],
+[
+"2027-03-05",
+1776.0,
+2122284
+]
+]
+},
+{
+"name": "OpenAI Stargate Abilene",
+"owner": "Oracle",
+"users": "OpenAI",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Abilene, TX",
+"lat": 32.5,
+"lon": -99.75,
+"approx_location": "city",
+"timeline": [
+[
+"2024-05-31",
+0.0,
+0
+],
+[
+"2025-06-28",
+0.0,
+0
+],
+[
+"2025-09-26",
+103.0,
+127337
+],
+[
+"2025-12-24",
+206.0,
+254674
+],
+[
+"2026-01-15",
+206.0,
+254674
+],
+[
+"2026-03-24",
+206.0,
+254674
+],
+[
+"2026-05-23",
+412.0,
+509348
+],
+[
+"2026-07-28",
+412.0,
+509348
+],
+[
+"2026-09-10",
+618.0,
+764022
+],
+[
+"2026-11-01",
+824.0,
+1018696
+]
+]
+},
+{
+"name": "Anthropic-Amazon New Carlisle",
+"owner": "Amazon",
+"users": "Anthropic",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "New Carlisle, IN",
+"lat": 41.7,
+"lon": -86.51,
+"approx_location": "city",
+"timeline": [
+[
+"2024-02-09",
+0.0,
+0
+],
+[
+"2024-06-10",
+0.0,
+0
+],
+[
+"2025-05-10",
+0.0,
+0
+],
+[
+"2025-06-23",
+398.0,
+300152
+],
+[
+"2025-09-26",
+398.0,
+300152
+],
+[
+"2025-10-17",
+398.0,
+300152
+],
+[
+"2025-12-23",
+626.0,
+471450
+],
+[
+"2026-02-09",
+626.0,
+471450
+],
+[
+"2026-03-23",
+910.0,
+685912
+],
+[
+"2026-06-03",
+910.0,
+685912
+],
+[
+"2026-10-19",
+1037.0,
+818428
+],
+[
+"2028-03-17",
+1925.0,
+1746038
+]
+]
+},
+{
+"name": "Meta Prometheus",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "New Albany, OH",
+"lat": 40.1,
+"lon": -82.78,
+"approx_location": "city",
+"timeline": [
+[
+"2022-04-14",
+0.0,
+0
+],
+[
+"2025-06-01",
+0.0,
+0
+],
+[
+"2025-09-20",
+0.0,
+0
+],
+[
+"2025-10-14",
+76.0,
+86624
+],
+[
+"2026-01-18",
+368.0,
+419442
+],
+[
+"2026-03-12",
+368.0,
+419442
+],
+[
+"2026-05-18",
+368.0,
+419442
+],
+[
+"2026-08-31",
+471.0,
+536343
+],
+[
+"2026-11-30",
+676.0,
+770146
+],
+[
+"2027-01-15",
+740.0,
+843092
+],
+[
+"2027-04-15",
+804.0,
+916038
+],
+[
+"2027-07-14",
+868.0,
+988985
+],
+[
+"2028-07-01",
+1022.0,
+1164337
+]
+]
+},
+{
+"name": "Microsoft Fairwater Atlanta",
+"owner": "Microsoft",
+"users": "OpenAI, Microsoft",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Fayetteville, GA",
+"lat": 33.45,
+"lon": -84.45,
+"approx_location": "city",
+"timeline": [
+[
+"2023-04-09",
+0.0,
+0
+],
+[
+"2025-10-14",
+321.0,
+387982
+],
+[
+"2026-02-13",
+321.0,
+387982
+],
+[
+"2026-05-15",
+321.0,
+387982
+],
+[
+"2026-06-14",
+636.0,
+768769
+]
+]
+},
+{
+"name": "Google Pryor (North)",
+"owner": "Google",
+"users": "Google DeepMind",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Pryor, OK",
+"lat": 36.31,
+"lon": -95.32,
+"approx_location": "city",
+"timeline": [
+[
+"2019-08-01",
+0.0,
+0
+],
+[
+"2024-07-19",
+53.0,
+26377
+],
+[
+"2025-01-28",
+53.0,
+26377
+],
+[
+"2025-10-19",
+53.0,
+26377
+],
+[
+"2026-05-26",
+53.0,
+26377
+],
+[
+"2026-09-06",
+368.0,
+636685
+]
+]
+},
+{
+"name": "DayOne Nusajaya",
+"owner": null,
+"users": null,
+"country": "Malaysia",
+"geo": "MY",
+"area": "Other",
+"place": null,
+"lat": 1.43,
+"lon": 103.64,
+"approx_location": "name",
+"timeline": [
+[
+"2023-06-01",
+0.0,
+0
+],
+[
+"2024-12-31",
+50.0,
+34400
+],
+[
+"2026-01-22",
+240.0,
+281670
+],
+[
+"2026-04-05",
+240.0,
+281670
+],
+[
+"2026-10-02",
+473.0,
+583837
+]
+]
+},
+{
+"name": "DayOne Kempas",
+"owner": null,
+"users": null,
+"country": "Malaysia",
+"geo": "MY",
+"area": "Other",
+"place": "Johor Bahru, Johor",
+"lat": 1.54,
+"lon": 103.72,
+"approx_location": "city",
+"timeline": [
+[
+"2023-11-11",
+0.0,
+0
+],
+[
+"2025-09-15",
+0.0,
+0
+],
+[
+"2026-01-22",
+80.197707,
+91408
+],
+[
+"2026-06-01",
+223.248528,
+254456
+],
+[
+"2026-08-10",
+223.248528,
+254456
+],
+[
+"2026-09-01",
+322.470096,
+367547
+],
+[
+"2026-10-01",
+421.691664,
+480639
+]
+]
+},
+{
+"name": "Microsoft Fairwater Wisconsin",
+"owner": "Microsoft",
+"users": "OpenAI, Microsoft",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Mount Pleasant, WI",
+"lat": 42.7,
+"lon": -87.89,
+"approx_location": "city",
+"timeline": [
+[
+"2023-07-14",
+0.0,
+0
+],
+[
+"2025-09-26",
+0.0,
+0
+],
+[
+"2026-01-28",
+0.0,
+0
+],
+[
+"2026-04-16",
+369.0,
+445680
+],
+[
+"2026-05-15",
+369.0,
+445680
+],
+[
+"2026-10-23",
+369.0,
+445680
+],
+[
+"2028-09-01",
+737.0,
+1379485
+],
+[
+"2029-02-01",
+1657.0,
+4133401
+],
+[
+"2030-03-30",
+2347.0,
+7124811
+]
+]
+},
+{
+"name": "Google Fort Wayne",
+"owner": "Google",
+"users": "Google DeepMind",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Fort Wayne, IN",
+"lat": 41.08,
+"lon": -85.14,
+"approx_location": "city",
+"timeline": [
+[
+"2024-03-01",
+0.0,
+0
+],
+[
+"2024-09-13",
+0.0,
+0
+],
+[
+"2025-06-10",
+0.0,
+0
+],
+[
+"2025-10-01",
+0.0,
+0
+],
+[
+"2026-03-01",
+0.0,
+0
+],
+[
+"2026-08-19",
+0.0,
+0
+],
+[
+"2026-12-01",
+173.0,
+383022
+],
+[
+"2027-03-31",
+345.0,
+823648
+],
+[
+"2027-08-28",
+518.0,
+1399697
+],
+[
+"2028-01-25",
+690.0,
+2066700
+],
+[
+"2028-06-23",
+863.0,
+2940879
+]
+]
+},
+{
+"name": "Google Columbus",
+"owner": "Google",
+"users": "Google DeepMind",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Columbus, OH",
+"lat": 39.96,
+"lon": -83.0,
+"approx_location": "city",
+"timeline": [
+[
+"2021-10-01",
+0.0,
+0
+],
+[
+"2023-07-01",
+0.0,
+0
+],
+[
+"2024-04-01",
+65.0,
+32794
+],
+[
+"2025-03-01",
+130.0,
+89944
+],
+[
+"2025-10-01",
+216.0,
+211218
+],
+[
+"2026-02-21",
+216.0,
+211218
+],
+[
+"2026-05-01",
+303.0,
+331986
+],
+[
+"2026-08-05",
+303.0,
+331986
+],
+[
+"2027-07-01",
+386.0,
+576049
+]
+]
+},
+{
+"name": "Google New Albany",
+"owner": "Google",
+"users": "Google DeepMind",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "New Albany, OH",
+"lat": 40.07,
+"lon": -82.82,
+"approx_location": "city",
+"timeline": [
+[
+"2021-03-01",
+0.0,
+null
+],
+[
+"2024-04-20",
+67.0,
+33704
+],
+[
+"2024-09-13",
+144.0,
+72764
+],
+[
+"2025-06-01",
+222.0,
+167761
+],
+[
+"2025-10-14",
+333.0,
+323901
+],
+[
+"2026-01-18",
+333.0,
+323901
+],
+[
+"2026-03-12",
+333.0,
+323901
+],
+[
+"2026-05-18",
+333.0,
+323901
+]
+]
+},
+{
+"name": "Anthropic Lake Mariner",
+"owner": "AI XPV Platform",
+"users": "Anthropic",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Barker, NY",
+"lat": 43.33,
+"lon": -78.55,
+"approx_location": "city",
+"timeline": [
+[
+"2025-06-11",
+0.0,
+0
+],
+[
+"2026-03-02",
+0.0,
+0
+],
+[
+"2026-05-31",
+42.0,
+58565
+],
+[
+"2026-07-23",
+42.0,
+58565
+],
+[
+"2026-10-31",
+210.0,
+292830
+],
+[
+"2027-03-31",
+378.0,
+527084
+]
+]
+},
+{
+"name": "Google Mesa",
+"owner": "Google",
+"users": null,
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Arizona 85212",
+"lat": 33.33,
+"lon": -111.64,
+"approx_location": "name",
+"timeline": [
+[
+"2023-08-01",
+0.0,
+0
+],
+[
+"2025-07-01",
+90.0,
+110157
+],
+[
+"2025-09-07",
+90.0,
+110157
+],
+[
+"2026-05-15",
+90.0,
+110157
+],
+[
+"2026-08-15",
+183.0,
+289540
+]
+]
+},
+{
+"name": "Google Red Oak",
+"owner": "Google",
+"users": null,
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Red Oak, TX",
+"lat": 32.52,
+"lon": -96.8,
+"approx_location": "city",
+"timeline": [
+[
+"2023-03-01",
+0.0,
+0
+],
+[
+"2025-08-25",
+77.0,
+108135
+],
+[
+"2026-02-06",
+77.0,
+108135
+],
+[
+"2026-12-01",
+154.0,
+279434
+]
+]
+},
+{
+"name": "Colossus 1",
+"owner": "SpaceXAI",
+"users": "Anthropic",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Memphis, TN",
+"lat": 35.12,
+"lon": -90.06,
+"approx_location": "city",
+"timeline": [
+[
+"2024-04-24",
+0.0,
+0
+],
+[
+"2024-08-11",
+35.0,
+25000
+],
+[
+"2024-09-02",
+139.0,
+100000
+],
+[
+"2025-02-17",
+278.0,
+200000
+],
+[
+"2025-03-06",
+278.0,
+null
+],
+[
+"2025-07-22",
+340.0,
+275796
+],
+[
+"2025-09-17",
+268.0,
+209125
+],
+[
+"2025-10-19",
+268.0,
+209125
+],
+[
+"2025-11-07",
+340.0,
+275796
+],
+[
+"2026-02-11",
+340.0,
+275796
+],
+[
+"2026-05-06",
+340.0,
+275796
+],
+[
+"2026-06-01",
+340.0,
+275796
+],
+[
+"2026-06-15",
+340.0,
+275796
+]
+]
+},
+{
+"name": "Google Council Bluffs (East)",
+"owner": "Google",
+"users": "Google DeepMind",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Council Bluffs, IA",
+"lat": 41.26,
+"lon": -95.86,
+"approx_location": "city",
+"timeline": [
+[
+"2022-09-06",
+0.0,
+0
+],
+[
+"2024-11-19",
+79.0,
+48661
+],
+[
+"2025-06-15",
+158.0,
+145528
+],
+[
+"2025-07-19",
+158.0,
+145528
+],
+[
+"2026-01-11",
+158.0,
+145528
+],
+[
+"2026-07-07",
+237.0,
+255685
+]
+]
+},
+{
+"name": "CoreWeave Denton TX",
+"owner": "CoreWeave",
+"users": "OpenAI",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Denton, TX",
+"lat": 33.21,
+"lon": -97.13,
+"approx_location": "city",
+"timeline": [
+[
+"2024-11-01",
+0.0,
+0
+],
+[
+"2025-05-31",
+8.0,
+7782
+],
+[
+"2025-12-31",
+67.0,
+64679
+],
+[
+"2026-02-23",
+131.0,
+126326
+],
+[
+"2026-03-02",
+131.0,
+126326
+],
+[
+"2026-07-03",
+262.0,
+252653
+],
+[
+"2026-09-01",
+262.0,
+252653
+],
+[
+"2027-05-31",
+282.0,
+271854
+]
+]
+},
+{
+"name": "OpenAI Stargate UAE",
+"owner": "G42",
+"users": "OpenAI",
+"country": "United Arab Emirates",
+"geo": "AE",
+"area": "Other",
+"place": "Abu Dhabi, United Arab Emirates",
+"lat": 24.45,
+"lon": 54.38,
+"approx_location": "city",
+"timeline": [
+[
+"2025-06-09",
+0.0,
+0
+],
+[
+"2025-11-16",
+0.0,
+0
+],
+[
+"2026-12-01",
+200.0,
+252653
+],
+[
+"2028-01-01",
+1000.0,
+2021223
+]
+]
+},
+{
+"name": "QTS Richmond 1",
+"owner": null,
+"users": null,
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Sandston, VA",
+"lat": 37.52,
+"lon": -77.32,
+"approx_location": "city",
+"timeline": [
+[
+"2023-09-01",
+0.0,
+0
+],
+[
+"2023-11-02",
+0.0,
+0
+],
+[
+"2024-01-29",
+47.0,
+33855
+],
+[
+"2024-06-23",
+94.0,
+67711
+],
+[
+"2025-02-04",
+142.0,
+125821
+],
+[
+"2025-06-03",
+190.0,
+183931
+],
+[
+"2025-11-19",
+238.0,
+242547
+],
+[
+"2025-12-31",
+238.0,
+242547
+],
+[
+"2026-02-13",
+238.0,
+242547
+]
+]
+},
+{
+"name": "Bridge Data Centres MY06",
+"owner": "ByteDance",
+"users": "ByteDance",
+"country": "Malaysia",
+"geo": "MY",
+"area": "Other",
+"place": "Johor, Malaysia",
+"lat": 1.7,
+"lon": 103.55,
+"approx_location": "city",
+"timeline": [
+[
+"2021-10-01",
+0.0,
+0
+],
+[
+"2022-12-31",
+19.0,
+6468
+],
+[
+"2023-03-01",
+19.0,
+6468
+],
+[
+"2023-05-30",
+61.0,
+20765
+],
+[
+"2024-11-05",
+114.0,
+65485
+],
+[
+"2025-02-09",
+114.0,
+65485
+],
+[
+"2025-05-25",
+243.0,
+221052
+],
+[
+"2025-09-23",
+243.0,
+221052
+],
+[
+"2026-03-03",
+243.0,
+221052
+],
+[
+"2026-09-13",
+243.0,
+221052
+]
+]
+},
+{
+"name": "Meta Rosemount",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Rosemount, MN",
+"lat": 44.74,
+"lon": -93.13,
+"approx_location": "city",
+"timeline": [
+[
+"2024-02-01",
+0.0,
+0
+],
+[
+"2026-03-21",
+0.0,
+0
+],
+[
+"2026-06-19",
+178.0,
+215675
+]
+]
+},
+{
+"name": "Amazon Madison Mega Site",
+"owner": "Amazon",
+"users": "Anthropic",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Canton, Mississippi",
+"lat": 32.61,
+"lon": -90.04,
+"approx_location": "city",
+"timeline": [
+[
+"2023-10-02",
+0.0,
+0
+],
+[
+"2025-03-11",
+0.0,
+0
+],
+[
+"2025-06-23",
+284.0,
+214348
+],
+[
+"2025-10-04",
+284.0,
+214348
+],
+[
+"2026-06-04",
+284.0,
+214348
+],
+[
+"2027-03-01",
+284.0,
+300087
+],
+[
+"2028-03-15",
+683.0,
+514436
+]
+]
+},
+{
+"name": "Google Bristow",
+"owner": "Google",
+"users": "Google DeepMind",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Bristow, VA",
+"lat": 38.72,
+"lon": -77.54,
+"approx_location": "city",
+"timeline": [
+[
+"2021-07-01",
+0.0,
+0
+],
+[
+"2024-04-29",
+87.0,
+43896
+],
+[
+"2025-04-29",
+174.0,
+120249
+],
+[
+"2026-05-20",
+238.0,
+209861
+]
+]
+},
+{
+"name": "Microsoft Goodyear",
+"owner": "Microsoft",
+"users": "OpenAI, Microsoft",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Goodyear, AZ",
+"lat": 33.44,
+"lon": -112.36,
+"approx_location": "city",
+"timeline": [
+[
+"2021-06-21",
+0.0,
+0
+],
+[
+"2023-04-24",
+40.0,
+29156
+],
+[
+"2025-01-16",
+81.0,
+58110
+],
+[
+"2025-09-01",
+202.0,
+205154
+],
+[
+"2025-11-12",
+202.0,
+205154
+],
+[
+"2026-04-27",
+202.0,
+205154
+]
+]
+},
+{
+"name": "Meta Jeffersonville",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Jeffersonville, IN",
+"lat": 38.28,
+"lon": -85.74,
+"approx_location": "city",
+"timeline": [
+[
+"2024-02-01",
+0.0,
+0
+],
+[
+"2026-03-06",
+0.0,
+0
+],
+[
+"2026-06-04",
+178.0,
+203133
+]
+]
+},
+{
+"name": "Google Kansas City East",
+"owner": "Google",
+"users": null,
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": null,
+"lat": 39.2,
+"lon": -94.5,
+"approx_location": "name",
+"timeline": [
+[
+"2023-12-01",
+0.0,
+0
+],
+[
+"2024-03-01",
+0.0,
+0
+],
+[
+"2024-10-01",
+0.0,
+0
+],
+[
+"2025-07-01",
+0.0,
+0
+],
+[
+"2025-11-01",
+0.0,
+0
+],
+[
+"2026-04-16",
+0.0,
+0
+],
+[
+"2026-08-01",
+105.0,
+202628
+]
+]
+},
+{
+"name": "Meta Temple",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Temple, TX",
+"lat": 31.1,
+"lon": -97.34,
+"approx_location": "city",
+"timeline": [
+[
+"2022-04-01",
+0.0,
+0
+],
+[
+"2023-02-05",
+0.0,
+0
+],
+[
+"2023-04-01",
+0.0,
+0
+],
+[
+"2025-11-15",
+0.0,
+0
+],
+[
+"2025-12-09",
+152.0,
+173248
+],
+[
+"2026-02-24",
+152.0,
+173248
+],
+[
+"2026-09-30",
+178.0,
+202473
+]
+]
+},
+{
+"name": "AWS New Albany",
+"owner": "Amazon",
+"users": null,
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": null,
+"lat": 40.09,
+"lon": -82.85,
+"approx_location": "name",
+"timeline": [
+[
+"2022-06-01",
+0.0,
+0
+],
+[
+"2024-12-01",
+113.0,
+92471
+],
+[
+"2026-03-12",
+213.0,
+201112
+],
+[
+"2026-05-18",
+213.0,
+201112
+],
+[
+"2027-07-01",
+338.0,
+351693
+]
+]
+},
+{
+"name": "Google Omaha",
+"owner": "Google",
+"users": "Google DeepMind",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Omaha, NE",
+"lat": 41.26,
+"lon": -95.94,
+"approx_location": "city",
+"timeline": [
+[
+"2021-11-25",
+0.0,
+0
+],
+[
+"2024-04-08",
+79.0,
+39869
+],
+[
+"2024-07-29",
+79.0,
+39869
+],
+[
+"2024-11-19",
+158.0,
+88428
+],
+[
+"2025-03-16",
+158.0,
+88428
+],
+[
+"2025-04-21",
+158.0,
+88428
+],
+[
+"2025-10-21",
+158.0,
+88428
+],
+[
+"2026-05-15",
+158.0,
+88428
+],
+[
+"2026-06-30",
+237.0,
+198585
+],
+[
+"2028-01-23",
+316.0,
+502779
+],
+[
+"2028-07-23",
+395.0,
+904497
+]
+]
+},
+{
+"name": "Google Lincoln",
+"owner": "Google",
+"users": null,
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Lincoln, NE",
+"lat": 40.81,
+"lon": -96.7,
+"approx_location": "city",
+"timeline": [
+[
+"2023-06-01",
+0.0,
+0
+],
+[
+"2025-10-23",
+0.0,
+0
+],
+[
+"2026-05-12",
+141.0,
+197575
+],
+[
+"2027-10-01",
+283.0,
+672057
+]
+]
+},
+{
+"name": "QTS Richmond 2",
+"owner": null,
+"users": null,
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Sandston, VA",
+"lat": 37.53,
+"lon": -77.3,
+"approx_location": "city",
+"timeline": [
+[
+"2022-04-01",
+0.0,
+0
+],
+[
+"2024-01-29",
+0.0,
+0
+],
+[
+"2024-06-23",
+0.0,
+0
+],
+[
+"2025-02-04",
+72.0,
+52046
+],
+[
+"2025-11-19",
+72.0,
+52046
+],
+[
+"2025-12-31",
+144.0,
+138959
+],
+[
+"2026-02-13",
+144.0,
+138959
+],
+[
+"2026-05-14",
+180.0,
+182921
+]
+]
+},
+{
+"name": "Google The Dalles",
+"owner": "Google",
+"users": null,
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "The Dalles, OR",
+"lat": 45.6,
+"lon": -121.18,
+"approx_location": "city",
+"timeline": [
+[
+"2023-03-01",
+0.0,
+0
+],
+[
+"2025-03-07",
+77.0,
+67711
+],
+[
+"2026-04-29",
+154.0,
+175341
+]
+]
+},
+{
+"name": "QTS Richmond 3",
+"owner": null,
+"users": null,
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Sandston, VA",
+"lat": 37.51,
+"lon": -77.34,
+"approx_location": "city",
+"timeline": [
+[
+"2024-04-01",
+0.0,
+0
+],
+[
+"2025-02-04",
+0.0,
+0
+],
+[
+"2025-11-19",
+0.0,
+0
+],
+[
+"2025-12-31",
+0.0,
+0
+],
+[
+"2026-02-13",
+48.0,
+58110
+],
+[
+"2026-05-14",
+144.0,
+174836
+],
+[
+"2027-02-13",
+240.0,
+291056
+]
+]
+},
+{
+"name": "Meta Montgomery",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Montgomery, AL",
+"lat": 32.37,
+"lon": -86.3,
+"approx_location": "city",
+"timeline": [
+[
+"2024-03-01",
+0.0,
+0
+],
+[
+"2025-07-04",
+0.0,
+0
+],
+[
+"2026-03-20",
+0.0,
+0
+],
+[
+"2026-06-18",
+153.0,
+174517
+],
+[
+"2027-02-02",
+204.0,
+232969
+],
+[
+"2027-02-23",
+358.0,
+407486
+]
+]
+},
+{
+"name": "Meta Kuna",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Kuna, ID",
+"lat": 43.49,
+"lon": -116.42,
+"approx_location": "city",
+"timeline": [
+[
+"2022-07-01",
+0.0,
+0
+],
+[
+"2026-03-15",
+0.0,
+0
+],
+[
+"2026-06-01",
+152.0,
+173248
+]
+]
+},
+{
+"name": "Meta Cheyenne",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Cheyenne, WY",
+"lat": 41.14,
+"lon": -104.82,
+"approx_location": "city",
+"timeline": [
+[
+"2024-05-01",
+0.0,
+0
+],
+[
+"2025-01-30",
+0.0,
+0
+],
+[
+"2026-03-22",
+0.0,
+0
+],
+[
+"2026-07-25",
+152.0,
+172815
+],
+[
+"2027-02-15",
+207.0,
+235978
+]
+]
+},
+{
+"name": "Amazon Ridgeland",
+"owner": "Amazon",
+"users": "Anthropic",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Ridgeland, Mississippi",
+"lat": 32.43,
+"lon": -90.13,
+"approx_location": "city",
+"timeline": [
+[
+"2024-02-24",
+0.0,
+0
+],
+[
+"2025-10-04",
+0.0,
+0
+],
+[
+"2026-05-15",
+228.0,
+171299
+],
+[
+"2027-02-09",
+284.0,
+214250
+],
+[
+"2028-09-29",
+840.0,
+788277
+]
+]
+},
+{
+"name": "Meta Huntsville",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Toney, AL",
+"lat": 34.9,
+"lon": -86.73,
+"approx_location": "city",
+"timeline": [
+[
+"2021-12-13",
+0.0,
+0
+],
+[
+"2025-03-03",
+0.0,
+0
+],
+[
+"2025-11-04",
+0.0,
+0
+],
+[
+"2026-02-02",
+0.0,
+0
+],
+[
+"2026-03-04",
+78.0,
+88434
+],
+[
+"2026-06-02",
+146.0,
+166761
+]
+]
+},
+{
+"name": "Coreweave Helios",
+"owner": "CoreWeave",
+"users": "OpenAI",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Afton, TX",
+"lat": 33.77,
+"lon": -100.81,
+"approx_location": "city",
+"timeline": [
+[
+"2025-05-01",
+0.0,
+0
+],
+[
+"2025-08-27",
+0.0,
+0
+],
+[
+"2026-04-04",
+0.0,
+0
+],
+[
+"2026-06-17",
+0.0,
+0
+],
+[
+"2026-08-30",
+132.0,
+159552
+],
+[
+"2028-01-01",
+396.0,
+478655
+],
+[
+"2029-01-01",
+528.0,
+638207
+]
+]
+},
+{
+"name": "Microsoft Project Osmium",
+"owner": "Microsoft",
+"users": "OpenAI",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Cumming, IA",
+"lat": 41.48,
+"lon": -93.76,
+"approx_location": "city",
+"timeline": [
+[
+"2018-12-18",
+0.0,
+0
+],
+[
+"2021-01-01",
+48.0,
+7883
+],
+[
+"2023-06-30",
+95.0,
+40576
+],
+[
+"2025-10-08",
+190.0,
+155634
+],
+[
+"2026-06-16",
+190.0,
+155634
+]
+]
+},
+{
+"name": "YTL Johor",
+"owner": null,
+"users": null,
+"country": "Malaysia",
+"geo": "MY",
+"area": "Other",
+"place": "Kulai, Johor",
+"lat": 1.66,
+"lon": 103.6,
+"approx_location": "city",
+"timeline": [
+[
+"2023-11-01",
+0.0,
+0
+],
+[
+"2025-11-03",
+20.0,
+24194
+],
+[
+"2026-03-14",
+100.0,
+138252
+],
+[
+"2026-05-15",
+113.0,
+153532
+],
+[
+"2026-07-13",
+113.0,
+153532
+],
+[
+"2028-08-01",
+284.0,
+585422
+]
+]
+},
+{
+"name": "Meta Eagle Mountain",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Eagle Mountain, UT",
+"lat": 40.31,
+"lon": -112.01,
+"approx_location": "city",
+"timeline": [
+[
+"2023-08-01",
+0.0,
+0
+],
+[
+"2025-09-08",
+0.0,
+0
+],
+[
+"2025-12-07",
+133.0,
+151354
+],
+[
+"2026-05-02",
+133.0,
+151354
+]
+]
+},
+{
+"name": "Meta Aiken",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Trenton, SC",
+"lat": 33.74,
+"lon": -81.84,
+"approx_location": "city",
+"timeline": [
+[
+"2024-03-01",
+0.0,
+0
+],
+[
+"2026-04-08",
+0.0,
+0
+],
+[
+"2026-08-07",
+69.0,
+78322
+],
+[
+"2026-11-05",
+129.0,
+147044
+]
+]
+},
+{
+"name": "Google Midlothian",
+"owner": "Google",
+"users": null,
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Midlothian, TX",
+"lat": 32.48,
+"lon": -96.99,
+"approx_location": "city",
+"timeline": [
+[
+"2023-11-28",
+0.0,
+0
+],
+[
+"2024-10-01",
+0.0,
+0
+],
+[
+"2026-04-19",
+69.0,
+95743
+],
+[
+"2026-07-01",
+103.0,
+143581
+]
+]
+},
+{
+"name": "Google Storey County",
+"owner": "Google",
+"users": "Google DeepMind",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": null,
+"lat": 39.55,
+"lon": -119.45,
+"approx_location": "name",
+"timeline": [
+[
+"2019-03-18",
+0.0,
+0
+],
+[
+"2023-08-30",
+81.0,
+35220
+],
+[
+"2025-03-11",
+81.0,
+35220
+],
+[
+"2025-06-30",
+161.0,
+133906
+],
+[
+"2025-09-28",
+161.0,
+133906
+],
+[
+"2026-04-13",
+161.0,
+133906
+],
+[
+"2027-06-30",
+300.0,
+540677
+]
+]
+},
+{
+"name": "Meta Los Lunas",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Los Lunas, NM",
+"lat": 34.81,
+"lon": -106.73,
+"approx_location": "city",
+"timeline": [
+[
+"2024-07-24",
+0.0,
+0
+],
+[
+"2026-03-01",
+87.0,
+99545
+],
+[
+"2026-07-28",
+87.0,
+99545
+],
+[
+"2026-10-26",
+118.0,
+133906
+],
+[
+"2028-01-01",
+218.0,
+869126
+]
+]
+},
+{
+"name": "Google Lancaster",
+"owner": "Google",
+"users": null,
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Lancaster, OH",
+"lat": 39.71,
+"lon": -82.6,
+"approx_location": "city",
+"timeline": [
+[
+"2021-10-01",
+0.0,
+0
+],
+[
+"2024-01-01",
+68.0,
+34664
+],
+[
+"2025-09-11",
+68.0,
+34664
+],
+[
+"2025-10-31",
+137.0,
+130369
+],
+[
+"2026-03-12",
+137.0,
+130369
+]
+]
+},
+{
+"name": "Meta-QTS Hillsboro 2",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Hillsboro, OR",
+"lat": 45.52,
+"lon": -122.99,
+"approx_location": "city",
+"timeline": [
+[
+"2021-04-01",
+0.0,
+0
+],
+[
+"2023-04-29",
+0.0,
+0
+],
+[
+"2023-08-02",
+45.0,
+30960
+],
+[
+"2024-11-08",
+180.0,
+123839
+],
+[
+"2025-04-14",
+180.0,
+123839
+],
+[
+"2026-04-17",
+180.0,
+123839
+]
+]
+},
+{
+"name": "Google Waltham Cross",
+"owner": "Google",
+"users": "Google DeepMind",
+"country": "United Kingdom",
+"geo": "UK",
+"area": "Europe",
+"place": "Cheshunt",
+"lat": 51.7,
+"lon": -0.03,
+"approx_location": "city",
+"timeline": [
+[
+"2024-01-01",
+0.0,
+0
+],
+[
+"2025-09-01",
+88.0,
+123800
+],
+[
+"2026-04-23",
+88.0,
+123800
+]
+]
+},
+{
+"name": "Google Arcola",
+"owner": "Google",
+"users": null,
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Sterling, VA",
+"lat": 39.01,
+"lon": -77.43,
+"approx_location": "city",
+"timeline": [
+[
+"2024-10-01",
+0.0,
+0
+],
+[
+"2025-09-08",
+0.0,
+0
+],
+[
+"2026-04-09",
+0.0,
+0
+],
+[
+"2026-06-16",
+77.0,
+108135
+]
+]
+},
+{
+"name": "VNET Bayin Ulanqab",
+"owner": "ByteDance",
+"users": "ByteDance",
+"country": "China",
+"geo": "CN",
+"area": "CN",
+"place": "Bayin, Ulanqab, China",
+"lat": 41.0,
+"lon": 113.13,
+"approx_location": "city",
+"timeline": [
+[
+"2024-03-25",
+0.0,
+0
+],
+[
+"2025-02-05",
+0.0,
+0
+],
+[
+"2025-07-01",
+38.0,
+18393
+],
+[
+"2025-08-01",
+38.0,
+18393
+],
+[
+"2025-11-01",
+171.0,
+82870
+],
+[
+"2025-12-01",
+221.0,
+107630
+],
+[
+"2026-03-05",
+221.0,
+107630
+],
+[
+"2026-05-06",
+221.0,
+107630
+],
+[
+"2027-09-01",
+700.0,
+340576
+]
+]
+},
+{
+"name": "Google Papillion",
+"owner": "Google",
+"users": "Google DeepMind",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Papillion, NE",
+"lat": 41.15,
+"lon": -96.04,
+"approx_location": "city",
+"timeline": [
+[
+"2020-03-04",
+0.0,
+0
+],
+[
+"2022-10-16",
+0.0,
+0
+],
+[
+"2023-01-23",
+79.0,
+21425
+],
+[
+"2024-02-15",
+79.0,
+21425
+],
+[
+"2024-08-03",
+237.0,
+100556
+],
+[
+"2025-11-03",
+237.0,
+100556
+],
+[
+"2026-05-04",
+237.0,
+100556
+]
+]
+},
+{
+"name": "Meta Gallatin",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Gallatin, TN",
+"lat": 36.39,
+"lon": -86.45,
+"approx_location": "city",
+"timeline": [
+[
+"2023-09-11",
+0.0,
+0
+],
+[
+"2026-02-09",
+0.0,
+0
+],
+[
+"2026-08-24",
+87.0,
+99545
+]
+]
+},
+{
+"name": "CoreWeave Ellendale ND",
+"owner": "CoreWeave",
+"users": "OpenAI",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Ellendale, ND",
+"lat": 46.0,
+"lon": -98.53,
+"approx_location": "city",
+"timeline": [
+[
+"2023-10-31",
+0.0,
+0
+],
+[
+"2025-05-28",
+0.0,
+0
+],
+[
+"2025-08-29",
+0.0,
+0
+],
+[
+"2025-10-27",
+50.0,
+68722
+],
+[
+"2025-11-24",
+68.0,
+93482
+],
+[
+"2026-03-27",
+68.0,
+93482
+],
+[
+"2026-06-30",
+68.0,
+93482
+],
+[
+"2026-12-31",
+88.0,
+300152
+],
+[
+"2027-06-01",
+400.0,
+505306
+]
+]
+},
+{
+"name": "Meta Sarpy",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Springfield, NE",
+"lat": 41.08,
+"lon": -96.13,
+"approx_location": "city",
+"timeline": [
+[
+"2024-08-01",
+0.0,
+0
+],
+[
+"2026-05-04",
+0.0,
+0
+],
+[
+"2026-08-02",
+80.0,
+91966
+]
+]
+},
+{
+"name": "CoreWeave Chester VA",
+"owner": "CoreWeave",
+"users": "OpenAI",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Chester, VA",
+"lat": 37.36,
+"lon": -77.44,
+"approx_location": "city",
+"timeline": [
+[
+"2023-09-18",
+0.0,
+0
+],
+[
+"2024-01-31",
+18.0,
+14805
+],
+[
+"2024-04-30",
+27.0,
+22082
+],
+[
+"2025-01-22",
+27.0,
+22082
+],
+[
+"2026-05-20",
+82.0,
+88429
+],
+[
+"2027-06-30",
+113.0,
+125821
+]
+]
+},
+{
+"name": "Oracle Batam",
+"owner": "Oracle",
+"users": "Tencent",
+"country": "Indonesia",
+"geo": "ID",
+"area": "Other",
+"place": "Batam",
+"lat": 1.13,
+"lon": 104.05,
+"approx_location": "city",
+"timeline": [
+[
+"2022-07-01",
+0.0,
+0
+],
+[
+"2025-05-15",
+33.0,
+40424
+],
+[
+"2025-06-13",
+33.0,
+40424
+],
+[
+"2025-10-01",
+33.0,
+40424
+],
+[
+"2026-03-19",
+33.0,
+40424
+],
+[
+"2026-04-17",
+72.0,
+84386
+],
+[
+"2026-05-06",
+72.0,
+84386
+]
+]
+},
+{
+"name": "AWS Berwick",
+"owner": "Amazon",
+"users": "Anthropic",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Berwick, PA",
+"lat": 41.05,
+"lon": -76.23,
+"approx_location": "city",
+"timeline": [
+[
+"2021-07-01",
+0.0,
+0
+],
+[
+"2023-01-17",
+0.0,
+0
+],
+[
+"2024-03-04",
+0.0,
+0
+],
+[
+"2024-06-01",
+0.0,
+0
+],
+[
+"2025-09-09",
+47.0,
+35321
+],
+[
+"2026-01-07",
+77.0,
+58110
+],
+[
+"2026-03-12",
+77.0,
+58110
+],
+[
+"2026-05-05",
+77.0,
+58110
+],
+[
+"2026-08-01",
+108.0,
+81354
+],
+[
+"2027-08-01",
+169.0,
+145023
+]
+]
+},
+{
+"name": "Huawei Horinger",
+"owner": "Huawei",
+"users": null,
+"country": "China",
+"geo": "CN",
+"area": "CN",
+"place": "Horinger, China",
+"lat": 40.38,
+"lon": 111.82,
+"approx_location": "city",
+"timeline": [
+[
+"2023-10-08",
+0.0,
+0
+],
+[
+"2025-02-24",
+0.0,
+0
+],
+[
+"2025-06-08",
+0.0,
+0
+],
+[
+"2025-06-11",
+42.4,
+19003
+],
+[
+"2026-03-05",
+42.4,
+19003
+],
+[
+"2026-05-12",
+86.8,
+40622
+],
+[
+"2026-06-07",
+86.8,
+40622
+],
+[
+"2026-08-18",
+169.9,
+81044
+],
+[
+"2026-12-22",
+216.4,
+103644
+],
+[
+"2028-02-17",
+351.1,
+140821
+]
+]
+},
+{
+"name": "CoreWeave Marble NC",
+"owner": "CoreWeave",
+"users": "OpenAI",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Marble, NC",
+"lat": 35.17,
+"lon": -83.93,
+"approx_location": "city",
+"timeline": [
+[
+"2024-06-25",
+0.0,
+0
+],
+[
+"2026-03-13",
+36.0,
+43456
+],
+[
+"2026-04-17",
+36.0,
+43456
+],
+[
+"2026-05-06",
+65.0,
+78828
+]
+]
+},
+{
+"name": "Core42 Lake Mariner",
+"owner": "Core42",
+"users": "G42",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Barker, NY",
+"lat": 43.34,
+"lon": -78.52,
+"approx_location": "city",
+"timeline": [
+[
+"2024-10-01",
+0.0,
+0
+],
+[
+"2025-10-01",
+16.0,
+19859
+],
+[
+"2026-03-02",
+16.0,
+19859
+],
+[
+"2026-03-31",
+58.0,
+71753
+],
+[
+"2026-07-23",
+58.0,
+71753
+]
+]
+},
+{
+"name": "China Unicom Hohhot",
+"owner": "China Unicom",
+"users": null,
+"country": "China",
+"geo": "CN",
+"area": "CN",
+"place": "Hohhot, China",
+"lat": 40.84,
+"lon": 111.75,
+"approx_location": "city",
+"timeline": [
+[
+"2023-03-30",
+0.0,
+0
+],
+[
+"2024-07-30",
+0.0,
+0
+],
+[
+"2024-12-31",
+4.0,
+22379
+],
+[
+"2025-08-31",
+20.0,
+29979
+],
+[
+"2025-10-06",
+21.0,
+30108
+],
+[
+"2026-07-31",
+105.0,
+70977
+],
+[
+"2026-09-18",
+105.0,
+70977
+],
+[
+"2026-12-31",
+147.0,
+91411
+],
+[
+"2027-08-15",
+413.0,
+143803
+]
+]
+},
+{
+"name": "Microsoft SAT40",
+"owner": "Microsoft",
+"users": null,
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "San Antonio, TX",
+"lat": 29.42,
+"lon": -98.49,
+"approx_location": "city",
+"timeline": [
+[
+"2018-12-28",
+0.0,
+0
+],
+[
+"2024-05-24",
+47.0,
+32390
+],
+[
+"2025-12-01",
+75.0,
+64679
+],
+[
+"2026-02-04",
+75.0,
+64679
+]
+]
+},
+{
+"name": "STACK Infrastructure NVA02",
+"owner": null,
+"users": null,
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Manassas, VA",
+"lat": 38.75,
+"lon": -77.48,
+"approx_location": "city",
+"timeline": [
+[
+"2019-10-19",
+0.0,
+0
+],
+[
+"2024-10-01",
+85.0,
+61142
+],
+[
+"2026-02-14",
+85.0,
+61142
+],
+[
+"2028-01-01",
+348.0,
+250632
+]
+]
+},
+{
+"name": "Microsoft-Nebius New Jersey",
+"owner": "Nebius",
+"users": "Microsoft",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Vineland, New Jersey",
+"lat": 39.49,
+"lon": -75.03,
+"approx_location": "city",
+"timeline": [
+[
+"2024-05-31",
+0.0,
+null
+],
+[
+"2025-12-15",
+0.0,
+0
+],
+[
+"2026-04-15",
+50.0,
+56847
+],
+[
+"2026-07-12",
+50.0,
+56847
+]
+]
+},
+{
+"name": "Huawei Wuhu",
+"owner": "Huawei",
+"users": null,
+"country": "China",
+"geo": "CN",
+"area": "CN",
+"place": "Wuhu, China",
+"lat": 31.35,
+"lon": 118.43,
+"approx_location": "city",
+"timeline": [
+[
+"2022-12-01",
+0.0,
+0
+],
+[
+"2025-01-01",
+44.0,
+7545
+],
+[
+"2025-03-01",
+118.0,
+19815
+],
+[
+"2025-11-01",
+156.0,
+36010
+],
+[
+"2026-01-24",
+156.0,
+36010
+],
+[
+"2026-06-01",
+156.0,
+36010
+],
+[
+"2026-08-06",
+156.0,
+36010
+],
+[
+"2026-11-01",
+197.0,
+52831
+],
+[
+"2026-12-31",
+360.0,
+119461
+],
+[
+"2027-12-01",
+453.0,
+151419
+]
+]
+},
+{
+"name": "CoreWeave Norway",
+"owner": "CoreWeave",
+"users": "OpenAI",
+"country": "Norway",
+"geo": "NO",
+"area": "Europe",
+"place": "Øvrebø, Norway",
+"lat": 58.32,
+"lon": 7.86,
+"approx_location": "city",
+"timeline": [
+[
+"2024-01-23",
+0.0,
+0
+],
+[
+"2025-07-27",
+42.0,
+50773
+],
+[
+"2026-04-25",
+42.0,
+50773
+],
+[
+"2026-08-15",
+42.0,
+50773
+]
+]
+},
+{
+"name": "Nebius Mantsala",
+"owner": "Nebius",
+"users": "Microsoft",
+"country": "Finland",
+"geo": "FI",
+"area": "Europe",
+"place": null,
+"lat": 60.63,
+"lon": 25.32,
+"approx_location": "name",
+"timeline": [
+[
+"2024-10-08",
+40.0,
+25284
+],
+[
+"2025-11-14",
+40.0,
+25284
+],
+[
+"2026-03-31",
+75.0,
+48528
+],
+[
+"2026-06-29",
+75.0,
+48528
+],
+[
+"2027-12-31",
+145.0,
+226234
+]
+]
+},
+{
+"name": "Envision Galaxy Ulanqab",
+"owner": null,
+"users": null,
+"country": "China",
+"geo": "CN",
+"area": "CN",
+"place": null,
+"lat": 41.03,
+"lon": 113.2,
+"approx_location": "name",
+"timeline": [
+[
+"2025-08-01",
+0.0,
+0
+],
+[
+"2026-05-11",
+0.0,
+0
+],
+[
+"2026-08-06",
+0.0,
+0
+],
+[
+"2026-09-05",
+0.0,
+0
+],
+[
+"2026-11-01",
+118.0,
+47931
+],
+[
+"2027-07-01",
+235.0,
+88575
+],
+[
+"2027-12-01",
+470.0,
+169869
+]
+]
+},
+{
+"name": "Southgate Melbourne",
+"owner": "Firmus",
+"users": null,
+"country": "Australia",
+"geo": "AU",
+"area": "Other",
+"place": null,
+"lat": -37.81,
+"lon": 144.96,
+"approx_location": "name",
+"timeline": [
+[
+"2022-12-26",
+0.0,
+0
+],
+[
+"2025-10-28",
+0.0,
+0
+],
+[
+"2026-05-11",
+0.0,
+0
+],
+[
+"2026-08-09",
+41.0,
+46488
+]
+]
+},
+{
+"name": "Stream Phoenix",
+"owner": null,
+"users": null,
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": null,
+"lat": 33.45,
+"lon": -112.07,
+"approx_location": "name",
+"timeline": [
+[
+"2023-08-01",
+0.0,
+0
+],
+[
+"2026-01-31",
+0.0,
+0
+],
+[
+"2026-05-01",
+64.0,
+46134
+],
+[
+"2030-01-01",
+220.0,
+160182
+]
+]
+},
+{
+"name": "Microsoft SAT14",
+"owner": "Microsoft",
+"users": null,
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "San Antonio, TX",
+"lat": 29.45,
+"lon": -98.55,
+"approx_location": "city",
+"timeline": [
+[
+"2022-02-18",
+0.0,
+0
+],
+[
+"2024-07-01",
+19.0,
+12986
+],
+[
+"2025-08-03",
+19.0,
+12986
+],
+[
+"2026-02-28",
+19.0,
+12986
+],
+[
+"2026-03-31",
+47.0,
+45174
+]
+]
+},
+{
+"name": "Vantage TX1",
+"owner": null,
+"users": null,
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "San Antonio, TX",
+"lat": 29.39,
+"lon": -98.45,
+"approx_location": "city",
+"timeline": [
+[
+"2023-12-15",
+0.0,
+0
+],
+[
+"2026-02-15",
+32.0,
+38706
+],
+[
+"2027-08-31",
+128.0,
+154624
+]
+]
+},
+{
+"name": "China Mobile Horinger",
+"owner": "China Mobile",
+"users": null,
+"country": "China",
+"geo": "CN",
+"area": "CN",
+"place": "Hohhot, Inner Mongolia, China",
+"lat": 40.42,
+"lon": 111.86,
+"approx_location": "city",
+"timeline": [
+[
+"2023-03-01",
+0.0,
+0
+],
+[
+"2024-08-19",
+0.0,
+0
+],
+[
+"2025-02-24",
+0.0,
+0
+],
+[
+"2025-06-11",
+0.0,
+0
+],
+[
+"2025-08-01",
+0.0,
+0
+],
+[
+"2026-03-05",
+72.0,
+34917
+],
+[
+"2026-06-07",
+72.0,
+34917
+],
+[
+"2026-08-18",
+72.0,
+34917
+],
+[
+"2027-01-01",
+216.0,
+82870
+],
+[
+"2027-04-01",
+269.0,
+100556
+],
+[
+"2027-07-01",
+360.0,
+130369
+],
+[
+"2028-01-01",
+451.0,
+160687
+],
+[
+"2029-07-01",
+754.0,
+283982
+]
+]
+},
+{
+"name": "Mistral Bruyères-le-Châtel",
+"owner": "Mistral AI",
+"users": "Mistral AI",
+"country": "France",
+"geo": "FR",
+"area": "Europe",
+"place": "Bruyères-le-Châtel",
+"lat": 48.59,
+"lon": 2.19,
+"approx_location": "city",
+"timeline": [
+[
+"2023-04-05",
+0.0,
+0
+],
+[
+"2026-06-30",
+31.0,
+34866
+],
+[
+"2026-07-04",
+31.0,
+34866
+]
+]
+},
+{
+"name": "CoreWeave Dalton 1 & 2",
+"owner": "CoreWeave",
+"users": "OpenAI",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Dalton, GA",
+"lat": 34.77,
+"lon": -84.97,
+"approx_location": "city",
+"timeline": [
+[
+"2024-06-03",
+0.0,
+0
+],
+[
+"2025-05-01",
+0.0,
+0
+],
+[
+"2025-08-29",
+0.0,
+0
+],
+[
+"2026-02-20",
+28.0,
+32239
+]
+]
+},
+{
+"name": "Alibaba Zhangbei",
+"owner": "Alibaba",
+"users": "Alibaba",
+"country": "China",
+"geo": "CN",
+"area": "CN",
+"place": "Zhangbei County, Zhangjiakou, Hebei, China",
+"lat": 41.16,
+"lon": 114.7,
+"approx_location": "city",
+"timeline": [
+[
+"2024-05-01",
+0.0,
+0
+],
+[
+"2025-09-17",
+85.0,
+15968
+],
+[
+"2025-12-23",
+85.0,
+15968
+],
+[
+"2026-01-03",
+169.0,
+31885
+]
+]
+},
+{
+"name": "Start Campus Sines Data Campus",
+"owner": "Nscale",
+"users": "Microsoft",
+"country": "Portugal",
+"geo": "PT",
+"area": "Europe",
+"place": "Sines, Portugal",
+"lat": 37.96,
+"lon": -8.87,
+"approx_location": "city",
+"timeline": [
+[
+"2022-01-01",
+0.0,
+0
+],
+[
+"2024-10-31",
+0.0,
+0
+],
+[
+"2026-04-03",
+33.0,
+31834
+],
+[
+"2026-08-16",
+33.0,
+31834
+],
+[
+"2027-09-30",
+233.0,
+540677
+]
+]
+},
+{
+"name": "xAI QTS Atlanta",
+"owner": "SpaceXAI",
+"users": "SpaceXAI",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Atlanta, GA",
+"lat": 33.75,
+"lon": -84.39,
+"approx_location": "city",
+"timeline": [
+[
+"2024-01-23",
+0.0,
+0
+],
+[
+"2025-02-20",
+17.32971,
+11470
+],
+[
+"2025-08-21",
+17.32971,
+11470
+],
+[
+"2026-07-10",
+17.32971,
+11470
+]
+]
+},
+{
+"name": "Nscale Keflavik",
+"owner": "Nscale",
+"users": null,
+"country": "Iceland",
+"geo": "IS",
+"area": "Europe",
+"place": "Reykjanesbær, Iceland",
+"lat": 63.99,
+"lon": -22.56,
+"approx_location": "city",
+"timeline": [
+[
+"2022-07-08",
+0.0,
+0
+],
+[
+"2023-05-01",
+0.0,
+0
+],
+[
+"2026-01-23",
+0.0,
+0
+],
+[
+"2026-04-23",
+5.11,
+5821
+],
+[
+"2026-06-30",
+5.11,
+5821
+],
+[
+"2026-07-27",
+5.11,
+5821
+],
+[
+"2026-12-31",
+10.21,
+11642
+]
+]
+},
+{
+"name": "Anthropic Abernathy",
+"owner": "AI XPV Platform",
+"users": "Anthropic",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Abernathy, TX",
+"lat": 33.83,
+"lon": -101.84,
+"approx_location": "city",
+"timeline": [
+[
+"2025-12-01",
+0.0,
+0
+],
+[
+"2026-03-01",
+0.0,
+0
+],
+[
+"2026-05-13",
+0.0,
+0
+],
+[
+"2026-12-31",
+168.0,
+234462
+]
+]
+},
+{
+"name": "Anthropic Barber Lake",
+"owner": "Cipher Mining",
+"users": "Anthropic",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": null,
+"lat": 32.39,
+"lon": -100.86,
+"approx_location": "name",
+"timeline": [
+[
+"2025-09-18",
+0.0,
+0
+],
+[
+"2025-11-29",
+0.0,
+0
+],
+[
+"2026-07-30",
+0.0,
+0
+],
+[
+"2026-12-30",
+168.0,
+234462
+],
+[
+"2027-04-30",
+207.0,
+288530
+]
+]
+},
+{
+"name": "Anthropic River Bend",
+"owner": "AI XPV Platform",
+"users": "Anthropic",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "St. Francisville, LA",
+"lat": 30.78,
+"lon": -91.38,
+"approx_location": "city",
+"timeline": [
+[
+"2025-09-01",
+0.0,
+0
+],
+[
+"2026-04-01",
+0.0,
+0
+],
+[
+"2026-10-09",
+0.0,
+0
+],
+[
+"2027-09-30",
+61.0,
+85397
+],
+[
+"2027-12-31",
+245.0,
+341587
+]
+]
+},
+{
+"name": "CoreWeave Lancaster Greenfield site",
+"owner": "CoreWeave",
+"users": "OpenAI",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Lancaster, PA",
+"lat": 40.04,
+"lon": -76.31,
+"approx_location": "city",
+"timeline": [
+[
+"2025-07-15",
+0.0,
+0
+],
+[
+"2026-07-13",
+0.0,
+0
+],
+[
+"2027-06-30",
+92.0,
+232946
+]
+]
+},
+{
+"name": "CoreWeave Muskogee OK",
+"owner": "CoreWeave",
+"users": "OpenAI",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Muskogee, OK",
+"lat": 35.75,
+"lon": -95.37,
+"approx_location": "city",
+"timeline": [
+[
+"2024-11-18",
+0.0,
+0
+],
+[
+"2026-04-09",
+0.0,
+0
+],
+[
+"2026-06-13",
+0.0,
+0
+],
+[
+"2026-12-31",
+70.0,
+90955
+],
+[
+"2027-12-31",
+153.0,
+198080
+]
+]
+},
+{
+"name": "Crusoe Abilene Expansion",
+"owner": "Microsoft",
+"users": "Microsoft",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Abilene, TX",
+"lat": 32.46,
+"lon": -99.7,
+"approx_location": "city",
+"timeline": [
+[
+"2025-11-02",
+0.0,
+0
+],
+[
+"2026-01-15",
+0.0,
+0
+],
+[
+"2027-09-17",
+336.0,
+853967
+],
+[
+"2027-11-11",
+672.0,
+1707933
+]
+]
+},
+{
+"name": "EcoDataCenter 2",
+"owner": "Mistral AI",
+"users": "Mistral AI",
+"country": "Sweden",
+"geo": "SE",
+"area": "Europe",
+"place": "Borlänge, Sweden",
+"lat": 60.48,
+"lon": 15.43,
+"approx_location": "city",
+"timeline": [
+[
+"2025-09-01",
+0.0,
+0
+],
+[
+"2026-05-09",
+0.0,
+0
+],
+[
+"2026-08-17",
+0.0,
+0
+],
+[
+"2027-06-30",
+24.0,
+69461
+],
+[
+"2028-06-30",
+48.0,
+138912
+]
+]
+},
+{
+"name": "Goodnight",
+"owner": "Google",
+"users": "Google DeepMind",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Claude, TX",
+"lat": 35.11,
+"lon": -101.36,
+"approx_location": "city",
+"timeline": [
+[
+"2025-05-19",
+0.0,
+0
+],
+[
+"2025-10-16",
+0.0,
+0
+],
+[
+"2025-12-23",
+0.0,
+0
+],
+[
+"2026-04-16",
+0.0,
+0
+],
+[
+"2026-09-20",
+0.0,
+0
+],
+[
+"2027-03-15",
+103.0,
+124305
+],
+[
+"2027-05-15",
+206.0,
+249116
+],
+[
+"2027-10-01",
+1006.0,
+2278929
+]
+]
+},
+{
+"name": "Google Cedar Rapids",
+"owner": "Google",
+"users": "Google DeepMind",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Cedar Rapids, IA",
+"lat": 41.98,
+"lon": -91.67,
+"approx_location": "city",
+"timeline": [
+[
+"2024-05-01",
+0.0,
+0
+],
+[
+"2025-10-27",
+0.0,
+0
+],
+[
+"2025-12-29",
+0.0,
+0
+],
+[
+"2026-04-16",
+0.0,
+0
+],
+[
+"2026-08-31",
+0.0,
+0
+],
+[
+"2026-10-23",
+0.0,
+0
+],
+[
+"2026-12-31",
+145.0,
+323002
+],
+[
+"2027-08-28",
+291.0,
+810915
+],
+[
+"2027-12-26",
+436.0,
+1370743
+],
+[
+"2029-03-23",
+582.0,
+2484032
+]
+]
+},
+{
+"name": "Meta Bowling Green",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Bowling Green, OH",
+"lat": 41.37,
+"lon": -83.65,
+"approx_location": "city",
+"timeline": [
+[
+"2024-11-01",
+0.0,
+0
+],
+[
+"2026-02-14",
+0.0,
+0
+],
+[
+"2026-07-30",
+0.0,
+0
+],
+[
+"2027-02-01",
+86.0,
+104469
+],
+[
+"2027-04-01",
+163.0,
+197001
+],
+[
+"2028-01-01",
+422.0,
+855159
+]
+]
+},
+{
+"name": "Meta Hyperion",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Holly Ridge, LA",
+"lat": 32.48,
+"lon": -91.71,
+"approx_location": "city",
+"timeline": [
+[
+"2024-12-20",
+0.0,
+0
+],
+[
+"2025-10-19",
+0.0,
+0
+],
+[
+"2026-04-19",
+0.0,
+0
+],
+[
+"2026-09-19",
+0.0,
+0
+],
+[
+"2028-12-31",
+1117.0,
+2835796
+],
+[
+"2029-12-31",
+2064.0,
+5239919
+]
+]
+},
+{
+"name": "Microsoft Narvik Norway",
+"owner": "Nscale",
+"users": "Microsoft",
+"country": "Norway",
+"geo": "NO",
+"area": "Europe",
+"place": null,
+"lat": 68.44,
+"lon": 17.43,
+"approx_location": "name",
+"timeline": [
+[
+"2023-07-01",
+0.0,
+0
+],
+[
+"2025-06-27",
+0.0,
+0
+],
+[
+"2025-08-01",
+0.0,
+0
+],
+[
+"2026-05-31",
+0.0,
+0
+],
+[
+"2026-12-31",
+92.0,
+265285
+]
+]
+},
+{
+"name": "OpenAI Stargate Lordstown",
+"owner": "Softbank",
+"users": "OpenAI",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Warren, OH",
+"lat": 41.17,
+"lon": -80.86,
+"approx_location": "city",
+"timeline": [
+[
+"2025-10-12",
+0.0,
+0
+],
+[
+"2026-02-27",
+0.0,
+0
+],
+[
+"2026-07-30",
+0.0,
+0
+],
+[
+"2027-03-01",
+214.0,
+545730
+]
+]
+},
+{
+"name": "OpenAI Stargate Michigan",
+"owner": "Oracle",
+"users": "OpenAI",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": null,
+"lat": 42.17,
+"lon": -83.78,
+"approx_location": "name",
+"timeline": [
+[
+"2025-12-04",
+0.0,
+0
+],
+[
+"2026-01-20",
+0.0,
+0
+],
+[
+"2026-03-12",
+0.0,
+0
+],
+[
+"2028-12-31",
+988.0,
+2880242
+]
+]
+},
+{
+"name": "OpenAI Stargate Milam",
+"owner": "Softbank",
+"users": "OpenAI",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": null,
+"lat": 30.79,
+"lon": -96.98,
+"approx_location": "name",
+"timeline": [
+[
+"2025-09-27",
+0.0,
+0
+],
+[
+"2026-01-04",
+0.0,
+0
+],
+[
+"2026-03-23",
+0.0,
+0
+],
+[
+"2028-12-31",
+857.0,
+2496210
+]
+]
+},
+{
+"name": "OpenAI Stargate New Mexico",
+"owner": "Oracle",
+"users": "OpenAI",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": null,
+"lat": 31.86,
+"lon": -106.69,
+"approx_location": "name",
+"timeline": [
+[
+"2025-10-01",
+0.0,
+0
+],
+[
+"2026-02-06",
+0.0,
+0
+],
+[
+"2026-06-22",
+0.0,
+0
+],
+[
+"2028-12-31",
+1750.0,
+5103588
+]
+]
+},
+{
+"name": "OpenAI Stargate Shackelford",
+"owner": "Oracle",
+"users": "OpenAI",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Abilene, TX",
+"lat": 32.74,
+"lon": -99.35,
+"approx_location": "city",
+"timeline": [
+[
+"2025-08-01",
+0.0,
+0
+],
+[
+"2026-01-18",
+0.0,
+0
+],
+[
+"2026-04-14",
+0.0,
+0
+],
+[
+"2026-09-04",
+0.0,
+0
+],
+[
+"2027-08-15",
+140.0,
+355230
+],
+[
+"2027-10-19",
+280.0,
+712481
+],
+[
+"2027-11-18",
+420.0,
+1066195
+],
+[
+"2028-02-11",
+560.0,
+1419909
+],
+[
+"2028-03-08",
+700.0,
+1778676
+],
+[
+"2028-04-04",
+840.0,
+2334512
+],
+[
+"2028-05-12",
+980.0,
+2890349
+],
+[
+"2028-10-17",
+1120.0,
+3451238
+],
+[
+"2028-10-18",
+1260.0,
+4007074
+],
+[
+"2028-11-11",
+1400.0,
+4562911
+]
+]
+},
+{
+"name": "OpenAI Stargate Wisconsin",
+"owner": "Oracle",
+"users": "OpenAI",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": null,
+"lat": 43.39,
+"lon": -87.88,
+"approx_location": "name",
+"timeline": [
+[
+"2026-01-02",
+0.0,
+0
+],
+[
+"2026-02-14",
+0.0,
+0
+],
+[
+"2026-07-24",
+0.0,
+0
+],
+[
+"2028-12-31",
+902.0,
+2627590
+]
+]
+},
+{
+"name": "QTS Cedar Rapids",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Fairfax, IA",
+"lat": 41.92,
+"lon": -91.78,
+"approx_location": "city",
+"timeline": [
+[
+"2024-12-01",
+0.0,
+0
+],
+[
+"2025-10-27",
+0.0,
+0
+],
+[
+"2026-04-16",
+0.0,
+0
+],
+[
+"2026-05-07",
+0.0,
+0
+],
+[
+"2026-10-23",
+0.0,
+0
+],
+[
+"2026-12-31",
+448.0,
+510479
+],
+[
+"2027-11-15",
+1133.0,
+2250549
+]
+]
+},
+{
+"name": "QTS Eagle Mountain",
+"owner": "Meta",
+"users": "Meta",
+"country": "United States",
+"geo": "US",
+"area": "US",
+"place": "Eagle Mountain, UT",
+"lat": 40.33,
+"lon": -112.04,
+"approx_location": "city",
+"timeline": [
+[
+"2024-04-01",
+0.0,
+0
+],
+[
+"2026-05-02",
+0.0,
+0
+],
+[
+"2026-12-31",
+203.0,
+231311
+],
+[
+"2027-07-01",
+304.0,
+346968
+]
+]
+}
+]
+}

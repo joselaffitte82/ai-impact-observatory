@@ -126,6 +126,37 @@ body.cardmode{background:var(--mast)}
 .card-img .ci-sub{color:var(--mast-mute);font-size:18px;margin:0 0 8px}
 .card-img #cchart{flex:1}
 .card-img .ci-foot{display:flex;justify-content:space-between;color:var(--mast-mute);font-size:15px;border-top:1px solid var(--mast-line);padding-top:10px}
+.ktools{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px;color:var(--mute);margin:6px 0 2px}
+.lnk{min-height:32px;padding:2px 0;background:none;border:0;color:var(--ink);font-weight:600;font-size:13px;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px;cursor:pointer}
+.ktmsg{color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{min-height:38px;padding:6px 12px;border:0;border-radius:0;background:transparent;color:var(--mute);font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ghost{min-height:38px;background:transparent;color:var(--ink);border:1px solid var(--line);font-size:14px;padding:6px 14px}
+.dcctrl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin:18px 0 14px}
+.dctime{flex:1 1 280px;min-width:240px}.dctime label{display:block;margin-bottom:4px}.dctime label b{color:var(--ink);font-weight:700}
+.dctime input{width:100%;accent-color:var(--acc);min-height:28px;padding:0;border:0;background:none}
+.dcticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.dcgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:20px;align-items:start}
+@media(max-width:860px){.dcgrid{grid-template-columns:minmax(0,1fr)}}
+.dcmap{position:relative;background:#0f1216;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.dcmap svg{display:block;width:100%;height:auto;aspect-ratio:1000/520}
+.dcmap .land{fill:#262a31}.dcmap .borders{fill:none;stroke:#3a3f47;stroke-width:.8px;vector-effect:non-scaling-stroke}
+.dcmap circle{fill-opacity:.82;stroke:#0d0f12;transition:r .45s ease}
+.dcmap circle:hover{fill-opacity:1;stroke:#fff}
+.dcmap .xs{cursor:default}.dcmap .xc{fill:var(--g-EU);fill-opacity:.12;stroke:var(--g-EU)}.dcmap .xf{fill:#5eead4;stroke:#0d0f12}.dcmap .xb{fill:#facc15;stroke:#0d0f12}.dcmap .xs:hover{stroke:#fff}
+.dcchk{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}.dcchk input{width:18px;height:18px;accent-color:var(--g-EU)}
+.legend i.xkey,.xkey{display:inline-block;width:10px;height:10px;border-radius:0;margin-right:6px;vertical-align:-1px}
+.dcx{width:100%;border-collapse:collapse;font-size:14px}.dcx th,.dcx td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}.dcx th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:600}.dcx td.n{white-space:nowrap;text-align:right}.dcx .sub{display:block;color:var(--mute);font-size:12.5px}
+@media(max-width:600px){.dcx .hm{display:none}}
+.dcstats{display:grid;gap:18px}
+.dcshare{display:flex;height:14px;border-radius:4px;overflow:hidden;gap:2px;background:var(--line)}.dcshare i{display:block;height:100%}
+.dcbars{border-top:1.5px solid var(--ink)}
+.dcrow{display:grid;grid-template-columns:2em minmax(0,16em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.dcn{color:var(--mute);font-variant-numeric:tabular-nums}.dcname b{display:block;font-weight:600;font-size:15px;line-height:1.25}.dcname span{font-size:12.5px;color:var(--mute)}
+.dctrack{position:relative;height:16px}.dctrack i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.dcv{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.dcrow{grid-template-columns:1.6em minmax(0,1fr) 4.6em}.dctrack{grid-column:2/4;grid-row:2}}
 .nodata{padding-left:18px;columns:2 320px;column-gap:32px;font-size:14px}.nodata li{margin:4px 0;break-inside:avoid}
 .card .k{font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
 .card .k b{font-weight:600;color:var(--ink)}
@@ -362,7 +393,7 @@ function heatColor(s, benefit){
 }
 
 // ---------- pages
-const PAGES = [['overview','Overview'],['brief','Monthly brief'],...PILLARS.map(p => [p.toLowerCase(), p + ' ' + PN[p]]),['context','Context'],['signals','Signals'],['timeline','Timeline'],['compare','Compare'],['changelog','Changelog'],['method','Methodology']];
+const PAGES = [['overview','Overview'],['brief','Monthly brief'],...PILLARS.map(p => [p.toLowerCase(), p + ' ' + PN[p]]),['context','Context'],['datacentres','Data centres'],['signals','Signals'],['timeline','Timeline'],['compare','Compare'],['changelog','Changelog'],['method','Methodology']];
 document.getElementById('nav').innerHTML = PAGES.map(([h, t]) => `<a href="#${h}" data-h="${h}">${esc(t)}</a>`).join('');
 const app = document.getElementById('app');
 { const sel = document.getElementById('region');
@@ -378,7 +409,7 @@ function kpiCard(id){
   return `<div class="card"><div class="k"><b>${esc(id)}</b><span>${esc(s ? (GEO_NAME[s.geo] || s.geo) : RG() ? 'no data for ' + regionName() : 'no data')}${k.core ? ' · core' : ''}</span></div><h3>${esc(k.name)}</h3>
   ${b ? `<div class="big">${esc(fmt(b[1]))}</div><div class="delta">${esc(s.unit)} · ${esc(b[0])}${chg != null ? ` · ${chg >= 0 ? '+' : ''}${chg.toFixed(0)}% vs ${esc(a[0])}` : ''}</div>` : `<div class="big mute">no data</div><div class="delta">${esc(k.latest).slice(0, 140)}</div>`}
   <div data-spark="${esc(id)}"></div><div>${labelTags(k)}</div>
-  <div class="small src"><a href="${esc(k.url)}" rel="noopener">${esc(k.src)}</a> · <a href="#kpi-${esc(id.toLowerCase())}">open series</a></div></div>`;
+  <div class="small src"><a href="${esc(k.url)}" rel="noopener">${esc(k.src)}</a> · <a href="#kpi-${esc(id.toLowerCase())}">open series</a><br><span class="mute">Updated ${esc(kMeta(id).r)}</span></div></div>`;
 }
 function fillSparks(){ for (const el of app.querySelectorAll('[data-spark]')) { const s = primary(el.dataset.spark); if (s) spark(el, toPts(s), geoVar(s.geo)); else el.innerHTML = ''; } }
 
@@ -436,15 +467,18 @@ function pillarPage(p){
   app.innerHTML = `<div class="wrap"><div class="label" style="margin-bottom:6px">${p === 'C' ? 'not scored' : esc(p + ' · ' + D.cfg.pillars[p].index + ' index · weight ' + S.pw[p])}</div><h1>${esc(PN[p])}</h1>
   ${p !== 'C' ? `<div class="label">Pillar score by year (baseline = 100)</div><div id="pchart"></div><p class="small mute">${ys.map(y => `${y}: ${sc[p][y].s != null ? Math.round(sc[p][y].s) + ' – ' + linkNote(sc[p][y]) + ' (in basket: ' + sc[p][y].ids.join(', ') + ')' : 'insufficient (' + sc[p][y].ids.join(', ') + ')'}`).join(' · ') || 'No KPI in this pillar has two or more years of data yet.'}</p>` : '<p>Context series normalise harm KPIs and are never scored.</p>'}
   <div class="ctrls"><label for="from">Show from<select id="from"><option value="2019">All years</option><option value="2022">2022</option><option value="2024">2024</option><option value="2026">2026</option></select></label>
-  <label for="roll">Monthly series<select id="roll"><option value="0">as published</option><option value="3">3-month average</option></select></label></div>
+  <label for="roll">Monthly series<select id="roll"><option value="0">as published</option><option value="3">3-month average</option></select></label>
+  <label for="ksort">Order<select id="ksort"><option value="cat">Catalogue order</option><option value="new">Latest data first</option></select></label></div>
+  ${p === 'P7' ? '<p class="regnote">Map and ranking of the largest AI data centres: <a href="#datacentres">open the Data centres page</a>.</p>' : ''}
   <div id="kpis"></div></div>`;
   if (p !== 'C' && !ys.some(y => sc[p][y].s != null)) document.getElementById('pchart').innerHTML = `<p class="mute">Not scored yet: a pillar needs at least ${D.cfg.scoring.min_kpis_per_pillar_year} indicators with two or more years of data, and not only vendor or press figures.</p>`;
   else if (p !== 'C') lineChart(document.getElementById('pchart'), {h: 240, ref: 100, annual: true, area: true, endLabel: true, events: evMarks(p), series: [{name: PN[p], color: 'var(--acc)', pts: ys.filter(y => sc[p][y].s != null).map(y => [+y + .5, sc[p][y].s, {period: y}])}]});
   const render = () => {
     const from = +document.getElementById('from').value, roll = +document.getElementById('roll').value;
-    const has = k => seriesOf(k.id).some(s => inRegion(s.geo)), ksIn = ks.filter(has), ksOut = ks.filter(k => !has(k));
+    const has = k => !RG() || seriesOf(k.id).some(s => inRegion(s.geo)), ksOut = ks.filter(k => !has(k));
+    let ksIn = ks.filter(has); if (document.getElementById('ksort').value === 'new') ksIn = ksIn.slice().sort((a, b) => kMeta(b.id).b.localeCompare(kMeta(a.id).b));
     document.getElementById('kpis').innerHTML = (RG() ? `<p class="regnote">Showing data for <b>${esc(regionName())}</b> only. ${ksIn.length} of ${ks.length} indicators have data for it; the others are listed at the end. Choose “All regions” at the top left to see everything.</p>` : '') + ksIn.map(k => `<section style="margin:40px 0 0;padding-top:16px;border-top:2px solid var(--ink)" id="kpi-${esc(k.id.toLowerCase())}"><div class="small mute">${esc(k.id)}${k.core ? ' · core' : ''} · ${esc(k.dir)}</div><h2>${esc(k.name)}</h2>
-      <p>${esc(k.def_)}</p><div>${labelTags(k)}</div><div class="chartbox" data-k="${esc(k.id)}"></div>
+      <p>${esc(k.def_)}</p><div>${labelTags(k)}</div><div class="chartbox" data-k="${esc(k.id)}"></div>${kTools(k.id)}
       <details><summary>Source, labels and limitations</summary><p class="small"><b>Source:</b> <a href="${esc(k.url)}" rel="noopener">${esc(k.src)}</a> · ${esc(k.freq)} · history since ${esc(k.since)}<br><b>Latest (catalogue):</b> ${esc(k.latest)}<br><b>Baseline:</b> ${esc(k.base)}<br><b>Biases / limitations:</b> ${esc(k.bias)}</p>
       <div class="scroll">${tableOf(k.id)}</div></details></section>`).join('') + (ksOut.length ? `<section style="margin:40px 0 0;padding-top:16px;border-top:2px solid var(--ink)"><h2>No data for ${esc(regionName())}</h2><ul class="nodata">${ksOut.map(k => `<li><b>${esc(k.id)}</b> ${esc(k.name)} <span class="mute">· available for ${esc([...new Set(seriesOf(k.id).map(s => GEO_NAME[s.geo] || s.geo))].join(', ') || 'none yet')}</span></li>`).join('')}</ul></section>` : '');
     for (const el of document.querySelectorAll('.chartbox')) {
@@ -475,7 +509,7 @@ function pillarPage(p){
       const ann = use.every(s => s.pts.every(q => q[0].length === 4)); if (ann) el.insertAdjacentHTML('beforeend', `<p class="small mute">Annual data, one point per year · last full year: ${esc(use.map(s => s.pts.at(-1)[0]).sort().at(-1))}${esc(prov)}</p>`);
     }
   };
-  document.getElementById('from').onchange = render; document.getElementById('roll').onchange = render; render();
+  document.getElementById('from').onchange = render; document.getElementById('roll').onchange = render; document.getElementById('ksort').onchange = render; render();
 }
 function rolling(pts, n){ return pts.map((p, i) => { const w = pts.slice(Math.max(0, i - n + 1), i + 1); return [p[0], w.reduce((a, q) => a + q[1], 0) / w.length, ...p.slice(2)]; }); }
 function tableOf(id){
@@ -551,7 +585,7 @@ function changelog(){
 function method(){
   const glos = Object.entries(LABELS).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${Object.values(v).map(esc).join(', ')}</td></tr>`).join('');
   app.innerHTML = `<div class="wrap"><h1>Methodology</h1>
-  <p class="regnote" style="margin-bottom:24px">The full method is also available as a citable document: <a href="docs/AI-Impact-Observatory-methodology.pdf">Methodology note (PDF, 4 pages)</a>.</p>
+  <p class="regnote" style="margin-bottom:24px">The full method is also available as a citable document: <a href="docs/AI-Impact-Observatory-methodology.pdf">Methodology note (PDF, 4 pages)</a>. Every value is also available as one file: <a href="downloads/observatory-data.csv">all data (CSV)</a>; each chart has its own download.</p>
   <h2>Weights</h2><p>Edit and the scores across the dashboard recompute. Your changes are kept in this browser only.</p>
   <div class="ctrls">${Object.keys(S.pw).map(p => `<label for="w-${p}">${esc(p + ' ' + PN[p])}<input id="w-${p}" type="number" min="0" max="100" step="1" value="${esc(S.pw[p])}" style="width:120px"></label>`).join('')}</div>
   <div class="ctrls">${Object.keys(S.cm).map(c => `<label for="m-${c}">${esc(c)} confidence × <input id="m-${c}" type="number" min="0" max="1" step="0.1" value="${esc(S.cm[c])}" style="width:110px"></label>`).join('')}
@@ -571,6 +605,141 @@ function method(){
   const cat = () => { const q = document.getElementById('q').value.toLowerCase(); const ks = D.kpis.filter(k => !q || JSON.stringify(k).toLowerCase().includes(q));
     document.getElementById('cat').innerHTML = `<table class="stack"><thead><tr><th>KPI</th><th>Direction</th><th>Source</th><th>Labels</th><th>Latest (catalogue)</th></tr></thead><tbody>${ks.map(k => `<tr><td><b>${esc(k.id)}</b> ${esc(k.name)}${k.core ? ' · core' : ''}</td><td>${esc(k.dir)}</td><td><a href="${esc(k.url)}" rel="noopener">${esc(k.src)}</a></td><td>${esc(k.dtype)}, ${esc(k.conf)}</td><td>${esc(k.latest)}</td></tr>`).join('')}</tbody></table>`; };
   document.getElementById('q').oninput = cat; cat(); recompute();
+}
+
+// ---------- per-indicator tools: coverage, last update, CSV download, link
+function kMeta(id){ let a = '', b = '', r = '', n = 0;
+  for (const s of seriesOf(id).filter(s => inRegion(s.geo))) for (const p of s.pts) { n++; if (!a || p[0] < a) a = p[0]; if (p[0] > b) b = p[0]; if ((p[8] || '') > r) r = p[8]; }
+  return {a, b, r, n}; }
+const kTools = id => { const m = kMeta(id); if (!m.n) return '';
+  return `<div class="ktools"><span>Data ${esc(m.a)}${m.b !== m.a ? ' – ' + esc(m.b) : ''}</span><span>Updated ${esc(m.r)}</span><span>${m.n} value${m.n > 1 ? 's' : ''}</span><button type="button" class="lnk" data-dl="${esc(id)}">Download CSV</button><button type="button" class="lnk" data-cp="${esc(id)}">Copy link</button><span class="ktmsg" aria-live="polite"></span></div>`; };
+function kpiCSV(id){
+  const q = v => { v = String(v ?? ''); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const rows = [['kpi_id','indicator','period','value','unit','geography','breakdown','data_type','verification','ai_causality','confidence','source_url','note','retrieved_at']];
+  for (const s of seriesOf(id).filter(s => inRegion(s.geo))) for (const p of s.pts) rows.push([id, KP[id]?.name, p[0], p[1], s.unit, s.geo, s.br || '', p[2], p[3], p[4], p[5], p[6], p[7] || '', p[8]]);
+  return rows.map(r => r.map(q).join(',')).join('\n');
+}
+// Downloads: inside the Claude artifact viewer files go through its downloads capability;
+// on GitHub Pages or a local copy a normal browser download is used.
+let DLC = null;
+if (window.claude && typeof window.claude.use === 'function') { window.claude.use('downloads').then(d => { DLC = d; }).catch(() => {}); }
+const DL_ERR = {declined: 'Download cancelled.', rate_limited: 'Another download is waiting for confirmation. Try again in a moment.', host_unavailable: 'This app cannot save files. Open the page in a browser to download.'};
+async function saveFile(filename, data, msg) {
+  if (DLC) {
+    try { await DLC.save({filename, data}); if (msg) msg.textContent = 'Saved.'; }
+    catch (e) { if (msg) msg.textContent = DL_ERR[e && e.code] || 'Download is not available here.'; }
+    return;
+  }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type: 'text/csv'})); a.download = filename; document.body.append(a); a.click(); a.remove(); }
+  catch (e) { if (msg) msg.textContent = 'Download failed.'; }
+}
+document.addEventListener('click', async ev => {
+  const a = ev.target.closest('a[href$="observatory-data.csv"]'); if (!a || !DLC) return;
+  ev.preventDefault();
+  try { const r = await fetch(a.getAttribute('href')); if (!r.ok) throw 0; await saveFile('ai-impact-observatory-data.csv', await r.blob(), null); } catch (e) {}
+});
+app.addEventListener('click', async ev => {
+  const dl = ev.target.closest('[data-dl]'), cp = ev.target.closest('[data-cp]'); if (!dl && !cp) return;
+  const msg = (dl || cp).parentElement.querySelector('.ktmsg');
+  if (dl) { const id = dl.dataset.dl; msg.textContent = '';
+    await saveFile(`${id}${RG() ? '-' + REGION : ''}.csv`, kpiCSV(id), msg); }
+  if (cp) { const url = location.href.split('#')[0] + '#kpi-' + cp.dataset.cp.toLowerCase();
+    try { await navigator.clipboard.writeText(url); msg.textContent = 'Link copied.'; } catch (e) { msg.textContent = url; } }
+});
+
+// ---------- AI data centres (Epoch AI data): map, time filter, ranking
+const DC_AREA = {US: ['United States', 'var(--g-US)'], Europe: ['Europe', 'var(--g-EU)'], CN: ['China', 'var(--g-CN)'], Other: ['Rest of world', 'var(--g-OTHER)']};
+let DCS = {i: null, metric: 'h', view: 'world', timer: null, eu: true};
+function dcSteps(){ const out = []; const t0 = new Date(), p2 = n => String(n).padStart(2, '0'), today = `${t0.getFullYear()}-${p2(t0.getMonth() + 1)}-${p2(t0.getDate())}`;
+  for (let y = 2023; y <= 2029; y++) for (const [q, md] of [[1, '03-31'], [2, '06-30'], [3, '09-30'], [4, '12-31']]) {
+    const end = `${y}-${md}`, start = `${y}-${String(q * 3 - 2).padStart(2, '0')}-01`;
+    const cur = today >= start && today <= end; out.push({d: cur ? today : end, label: `Q${q} ${y}`, today: cur, future: !cur && end > today}); }
+  return out; }
+function dcVal(s, d){ let r = null; for (const t of s.timeline) { if (t[0] > d) break; if (t[2] != null) r = t; } return r ? {mw: r[1], h: r[2]} : {mw: 0, h: 0}; }
+const XKIND = {factory: ['EU AI Factory (public AI supercomputer)', 'xf'], bid: ['AI gigafactory bid', 'xb'], campus: ['Announced data-centre campus', 'xc']};
+const XORD = {campus: 0, bid: 1, factory: 2};
+function dcxIn(s){ if (!RG() || REGION === 'global' || REGION === 'europe') return true; return RG().includes(s.geo); }
+function dcInRegion(s){ if (!RG() || REGION === 'global') return true; if (REGION === 'europe') return s.area === 'Europe'; if (REGION === 'us') return s.area === 'US'; if (REGION === 'cn') return s.area === 'CN'; return RG().includes(s.geo); }
+const fmtH = v => v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? Math.round(v / 1e3) + 'k' : String(Math.round(v));
+const fmtMW = v => v >= 1000 ? (v / 1000).toFixed(2) + ' GW' : Math.round(v) + ' MW';
+function dcPage(){
+  const X = D.dc; if (!X) { app.innerHTML = '<div class="wrap"><h1>AI data centres</h1><p>No data yet.</p></div>'; return; }
+  const steps = dcSteps(); if (DCS.i == null) DCS.i = steps.findIndex(s => s.today);
+  const views = [['world', 'World'], ['na', 'North America'], ['europe', 'Europe'], ['iberia', 'Spain & Portugal'], ['asia', 'Asia-Pacific']];
+  app.innerHTML = `<section class="mast"><div class="wrap">
+   <div class="label" style="margin-bottom:8px">AI data centres · data: Epoch AI</div>
+   <h1 style="max-width:18em">Where the largest AI data centres are, and how fast they grow</h1>
+   <p class="small" style="color:#aab1bb;max-width:52em;margin:-6px 0 14px">Circles: sites with a compute estimate from Epoch AI. Squares and diamonds: European AI Factories, Spain's gigafactory bid and announced campuses that Epoch does not cover yet.</p>
+   ${RG() ? `<p class="regnote" style="color:var(--ink);background:#16191d">Region: <b>${esc(regionName())}</b>. Only sites in ${esc(regionName())} are shown.</p>` : ''}
+   <div class="dcctrl">
+    <div class="dctime"><label for="dct" class="label">Date <b id="dcdate"></b></label><input type="range" id="dct" min="0" max="${steps.length - 1}" step="1" value="${DCS.i}"><div class="dcticks"><span>2023</span><span>2025</span><span>2027</span><span>2029</span></div></div>
+    <button type="button" id="dcplay" class="ghost">Play</button>
+    <div class="seg" role="group" aria-label="Measure"><button type="button" data-m="h">Compute</button><button type="button" data-m="mw">Power</button></div>
+    <div class="seg" role="group" aria-label="Map view">${views.map(([v, t]) => `<button type="button" data-v="${v}">${t}</button>`).join('')}</div>
+    ${X.eu && X.eu.sites.length ? `<label class="dcchk"><input type="checkbox" id="dcx" ${DCS.eu ? 'checked' : ''}> European sites outside Epoch's data</label>` : ''}
+   </div>
+   <div class="dcgrid"><div class="dcmap" id="dcmap"><svg id="dcsvg" role="img" aria-label="Map of AI data centres"><path d="${X.map.land}" class="land"/><path d="${X.map.borders}" class="borders"/><g id="dcdots"></g><g id="dcxd"></g></svg><div class="tip" hidden></div></div>
+    <div class="dcstats" id="dcstats"></div></div>
+  </div></section>
+  <div class="wrap body" style="padding-bottom:clamp(36px,5vw,64px)">
+   <div class="sec"><h2 id="dcrankh">Ranked</h2><p>The 20 largest sites at the chosen date. Bars use one scale across all dates, so growth over time is visible.</p></div>
+   <div id="dcrank"></div>
+   ${X.eu && X.eu.sites.length ? `<div class="sec" id="dcxsec"><h2>Europe beyond Epoch's data</h2><p>${esc(X.eu.meta.note)}</p><div class="legend" style="margin-top:10px">${Object.entries(XKIND).map(([k, v]) => `<span><i class="xkey" style="${k === 'campus' ? 'border:1.5px solid var(--g-EU)' : k === 'factory' ? 'background:#5eead4;transform:rotate(45deg) scale(.85)' : 'background:#facc15;border-radius:50%'}"></i>${v[0]}</span>`).join('')}</div></div><div id="dcxt" style="overflow-x:auto"></div>` : ''}
+   <div class="sec"><h2>About this data</h2></div>
+   <ul class="also"><li>${esc(X.meta.source)}, retrieved ${esc(X.meta.retrieved)} (Epoch update ${esc(X.meta.epoch_updated)}): ${X.meta.sites} large AI data centres. <a href="${esc(X.meta.source_url)}" rel="noopener">Open the source</a>.</li>
+    <li>${esc(X.meta.coverage_note)} Compute is in H100-equivalents (the computing power of one Nvidia H100 chip); power is IT power.</li>
+    <li>${esc(X.meta.future_note)}</li><li>${esc(X.meta.location_note)}</li>${X.eu && X.eu.sites.length ? `<li>European layer: compiled by the observatory on ${esc(X.eu.meta.retrieved)} from EuroHPC, Channel Insider (Sep 2026), Xataka (Nov 2026) and cloudnews.tech; each row links to its source. ${esc(X.eu.meta.location_note)}</li>` : ''}</ul>
+  </div>`;
+  const svg = document.getElementById('dcsvg'), tip = document.querySelector('#dcmap .tip');
+  const max = {h: 0, mw: 0}; for (const s of X.sites) for (const t of s.timeline) { max.h = Math.max(max.h, t[2] || 0); max.mw = Math.max(max.mw, t[1] || 0); }
+  const draw = () => {
+    const st = steps[DCS.i], m = DCS.metric, vb = X.views[DCS.view], k = vb[2] / 1000;
+    svg.setAttribute('viewBox', vb.join(' '));
+    document.getElementById('dcdate').textContent = st.label + (st.today ? ' (today)' : st.future ? ' · planned' : '');
+    for (const b of document.querySelectorAll('[data-m]')) b.setAttribute('aria-pressed', b.dataset.m === m);
+    for (const b of document.querySelectorAll('[data-v]')) b.setAttribute('aria-pressed', b.dataset.v === DCS.view);
+    const rows = X.sites.filter(dcInRegion).map(s => ({s, v: dcVal(s, st.d)})).map(o => ({...o, val: m === 'h' ? o.v.h : o.v.mw}));
+    const live = rows.filter(o => o.val > 0).sort((a, b) => b.val - a.val);
+    document.getElementById('dcdots').innerHTML = live.map((o, i) => `<circle cx="${o.s.x}" cy="${o.s.y}" r="${(Math.max(1.6, 26 * Math.sqrt(o.val / max[m])) * k).toFixed(2)}" fill="${DC_AREA[o.s.area][1]}" data-i="${X.sites.indexOf(o.s)}" style="stroke-width:${(0.9 * k).toFixed(2)}"/>`).reverse().join('');
+    const tot = live.reduce((a, o) => a + o.val, 0), byA = {}; for (const o of live) byA[o.s.area] = (byA[o.s.area] || 0) + o.val;
+    const planned = rows.filter(o => o.val === 0 && o.s.timeline.some(t => (m === 'h' ? t[2] : t[1]) > 0)).length;
+    document.getElementById('dcstats').innerHTML = `<div class="dcbig"><div class="label">Operating sites</div><div class="read" style="font-size:clamp(44px,6vw,72px)">${live.length}</div><div class="small mute">${planned} more planned in the data</div></div>
+      <div class="dcbig"><div class="label">Total ${m === 'h' ? 'compute' : 'IT power'}</div><div class="read" style="font-size:clamp(44px,6vw,72px)">${m === 'h' ? fmtH(tot) : fmtMW(tot)}</div><div class="small mute">${m === 'h' ? 'H100-equivalents' : 'across operating sites'}</div></div>
+      <div><div class="label" style="margin-bottom:6px">Share by area</div><div class="dcshare">${Object.keys(DC_AREA).filter(a => byA[a]).map(a => `<i style="width:${byA[a] / tot * 100}%;background:${DC_AREA[a][1]}" title="${DC_AREA[a][0]}: ${Math.round(byA[a] / tot * 100)}%"></i>`).join('')}</div>
+      <div class="legend">${Object.keys(DC_AREA).map(a => `<span><i style="background:${DC_AREA[a][1]};height:10px;width:10px;border-radius:50%"></i>${DC_AREA[a][0]} ${tot ? Math.round((byA[a] || 0) / tot * 100) : 0}%</span>`).join('')}</div></div>`;
+    const xs = (X.eu && DCS.eu) ? X.eu.sites.filter(dcxIn) : [];
+    document.getElementById('dcxd').innerHTML = xs.map(s => { const j = X.eu.sites.indexOf(s), sw = (0.9 * k).toFixed(2);
+      if (s.kind === 'factory') { const a = 4.2 * k; return `<path class="xs xf" data-x="${j}" d="M${s.x} ${(s.y - a).toFixed(2)}L${(s.x + a).toFixed(2)} ${s.y}L${s.x} ${(s.y + a).toFixed(2)}L${(s.x - a).toFixed(2)} ${s.y}Z" style="stroke-width:${sw}"/>`; }
+      if (s.kind === 'bid') return `<circle class="xs xb" data-x="${j}" cx="${s.x}" cy="${s.y}" r="${(4.6 * k).toFixed(2)}" style="stroke-width:${sw}"/>`;
+      const h = (s.mw ? Math.max(2.4, 26 * Math.sqrt(s.mw / max.mw)) : 2.6) * k;
+      return `<rect class="xs xc" data-x="${j}" x="${(s.x - h).toFixed(2)}" y="${(s.y - h).toFixed(2)}" width="${(2 * h).toFixed(2)}" height="${(2 * h).toFixed(2)}" style="stroke-width:${(1.1 * k).toFixed(2)}"/>`; }).join('');
+    document.getElementById('dcrankh').textContent = `AI data centres ranked by ${m === 'h' ? 'compute' : 'power'} as of ${st.label}${st.future ? ' (planned)' : ''}`;
+    const top = live.slice(0, 20), mx = max[m];
+    document.getElementById('dcrank').innerHTML = top.length ? `<div class="dcbars">${top.map((o, i) => `<div class="dcrow"><span class="dcn">${i + 1}</span><span class="dcname"><b>${esc(o.s.name)}</b><span>${esc([o.s.owner, o.s.place || o.s.country].filter(Boolean).join(' · '))}</span></span><span class="dctrack"><i style="width:${Math.max(0.6, o.val / mx * 100)}%;background:${DC_AREA[o.s.area][1]}"></i></span><span class="dcv">${m === 'h' ? fmtH(o.val) : fmtMW(o.val)}</span></div>`).join('')}</div>` : `<p class="mute">No operating site in this region at this date.</p>`;
+  };
+  draw();
+  const sl = document.getElementById('dct');
+  sl.oninput = () => { DCS.i = +sl.value; draw(); };
+  for (const b of document.querySelectorAll('[data-m]')) b.onclick = () => { DCS.metric = b.dataset.m; draw(); };
+  for (const b of document.querySelectorAll('[data-v]')) b.onclick = () => { DCS.view = b.dataset.v; draw(); };
+  const play = document.getElementById('dcplay');
+  const stop = () => { clearInterval(DCS.timer); DCS.timer = null; play.textContent = 'Play'; };
+  play.onclick = () => { if (DCS.timer) return stop(); if (DCS.i >= steps.length - 1) DCS.i = 0; play.textContent = 'Pause';
+    DCS.timer = setInterval(() => { if (!document.getElementById('dct')) return stop(); DCS.i++; sl.value = DCS.i; draw(); if (DCS.i >= steps.length - 1) stop(); }, 650); };
+  const xtable = () => { const el = document.getElementById('dcxt'); if (!el) return;
+    const rows = X.eu.sites.filter(dcxIn).slice().sort((a, b) => (XORD[a.kind] - XORD[b.kind]) || (b.mw || 0) - (a.mw || 0) || a.country.localeCompare(b.country) || a.name.localeCompare(b.name));
+    el.innerHTML = rows.length ? `<table class="dcx"><thead><tr><th>Site</th><th class="hm">Type</th><th>Where</th><th style="text-align:right">Planned power</th><th class="hm">Status</th><th>Source</th></tr></thead><tbody>${rows.map(s => `<tr><td><b>${esc(s.name)}</b><span class="sub">${esc(s.operator)}</span></td><td class="hm">${esc(XKIND[s.kind][0])}</td><td>${esc(s.place === s.country ? s.country : s.place + ', ' + s.country)}</td><td class="n">${s.mw ? esc(s.mw_label) : '<span class="mute">' + (s.kind === 'campus' ? 'not published' : '–') + '</span>'}</td><td class="hm">${esc(s.status)}</td><td><a href="${esc(s.url)}" rel="noopener">${esc(s.src)}</a></td></tr>`).join('')}</tbody></table>` : `<p class="mute">No European site outside Epoch's data for this region.</p>`; };
+  xtable();
+  const xc = document.getElementById('dcx'); if (xc) xc.onchange = () => { DCS.eu = xc.checked; draw(); };
+  svg.onpointermove = e => { const r = document.getElementById('dcmap').getBoundingClientRect(); const xe = e.target.closest('[data-x]');
+    if (xe) { const s = X.eu.sites[+xe.dataset.x];
+      tip.innerHTML = `<b>${esc(s.name)}</b><br>${esc(s.place === s.country ? s.country : s.place + ', ' + s.country)}<br>${esc(XKIND[s.kind][0])}${s.operator ? '<br>' + esc(s.operator) : ''}${s.mw_label ? '<br>Planned: ' + esc(s.mw_label) : ''}<br><span class="mute">${esc(s.status)}</span>`;
+      tip.hidden = false; tip.style.left = Math.min(e.clientX - r.left + 12, r.width - 250) + 'px'; tip.style.top = Math.max(0, e.clientY - r.top - 10) + 'px'; return; }
+    const c = e.target.closest('circle[data-i]'); if (!c) { tip.hidden = true; return; }
+    const s = X.sites[+c.dataset.i], v = dcVal(s, steps[DCS.i].d);
+    tip.innerHTML = `<b>${esc(s.name)}</b><br>${esc([s.place, s.country].filter(Boolean).join(', '))}${s.owner ? '<br>Owner: ' + esc(s.owner) : ''}${s.users ? '<br>Users: ' + esc(s.users) : ''}<br>${fmtH(v.h)} H100e · ${fmtMW(v.mw)}${s.approx_location === 'name' ? '<br><span class="mute">Location approximate (from site name)</span>' : ''}`;
+    tip.hidden = false; tip.style.left = Math.min(e.clientX - r.left + 12, r.width - 250) + 'px'; tip.style.top = Math.max(0, e.clientY - r.top - 10) + 'px'; };
+  svg.onpointerleave = () => { tip.hidden = true; };
 }
 
 // ---------- monthly brief
@@ -623,11 +792,11 @@ function route(){
   if (h.startsWith('card-')) { cardPage(h.slice(5)); return; }
   const navH = h.startsWith('brief') ? 'brief' : h;
   for (const a of document.querySelectorAll('nav a')) { if (a.dataset.h === navH) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
-  if (h === 'brief' || h.startsWith('brief-')) briefPage(h.slice(6)); else if (h === 'overview') overview(); else if (/^p\d$/.test(h)) pillarPage(h.toUpperCase()); else if (h === 'context') pillarPage('C');
+  if (h === 'brief' || h.startsWith('brief-')) briefPage(h.slice(6)); else if (h === 'datacentres') dcPage(); else if (h === 'overview') overview(); else if (/^p\d$/.test(h)) pillarPage(h.toUpperCase()); else if (h === 'context') pillarPage('C');
   else if (h === 'signals') signals(); else if (h === 'timeline') timeline(); else if (h === 'compare') compare(); else if (h === 'changelog') changelog(); else if (h === 'method') method(); else overview();
   if (target) requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView()); else window.scrollTo(0, 0);
 }
-document.getElementById('foot').innerHTML = `AI Impact Observatory · run ${esc(D.run_id)} · ${D.kpis.length} KPIs, ${Object.values(D.series).reduce((a, s) => a + s.reduce((b, x) => b + x.pts.length, 0), 0)} observations, ${D.events.length} events. Every value links to its source. <a href="docs/AI-Impact-Observatory-methodology.pdf">Methodology note (PDF)</a>. Indeed Hiring Lab data CC BY 4.0.`;
+document.getElementById('foot').innerHTML = `AI Impact Observatory · run ${esc(D.run_id)} · ${D.kpis.length} KPIs, ${Object.values(D.series).reduce((a, s) => a + s.reduce((b, x) => b + x.pts.length, 0), 0)} observations, ${D.events.length} events. Every value links to its source. <a href="docs/AI-Impact-Observatory-methodology.pdf">Methodology note (PDF)</a> · <a href="downloads/observatory-data.csv">All data (CSV)</a>. Indeed Hiring Lab data CC BY 4.0.`;
 addEventListener('hashchange', route); route();
 }
 </script>
