@@ -599,18 +599,13 @@ function briefPage(m){
    <div class="brief">
     <div class="findings">${b.findings.map((f, i) => `<article class="finding"><div class="fn">${i + 1}</div><div><h2>${esc(f.title)}</h2><p>${esc(f.text)}</p>
       <p class="small mute">Sources: ${f.sources.map(s => `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>`).join(' · ')}${f.kpis.length ? ' · Indicators: ' + f.kpis.map(k => `<a href="#kpi-${esc(k.toLowerCase())}">${esc(k)}</a>`).join(', ') : ''}</p></div></article>`).join('')}</div>
-    <aside class="cotm"><div class="label">Chart of the month</div><h3 style="font-size:20px;margin:4px 0 2px">${esc(b.chart.title)}</h3><p class="small mute" style="margin:0 0 8px">${esc(b.chart.subtitle)}</p><div id="bchart"></div><p class="small mute">Source: ${esc(b.chart.source)} · <a href="#kpi-${esc(b.chart.kpi.toLowerCase())}">open indicator</a></p></aside>
+    <aside class="cotm"><div class="label">Chart of the month</div><h3 style="font-size:20px;margin:4px 0 2px">${esc(b.chart.title)}</h3><p class="small mute" style="margin:0 0 8px">${esc(b.chart.subtitle)}</p><div id="bchart"></div><p class="small mute">Source: ${esc(b.chart.source)} · <a href="#kpi-${esc(b.chart.kpi.toLowerCase())}">open indicator</a>${b.image ? ` · <a href="${esc(b.image)}" rel="noopener">chart as image</a>` : ''}</p></aside>
    </div>
-   <div class="sec"><h2>For LinkedIn</h2><p>Save the image and paste the text. Replace [link] with the dashboard address.</p></div>
-   <div class="kit"><figure><img src="${esc(b.image)}" alt="${esc(b.chart.title)}" onerror="this.closest('figure').innerHTML='<p class=&quot;small mute&quot;>Image not available in this copy of the page.</p>'"><figcaption class="small mute">Right-click (or press and hold) the image to save it · <a href="${esc(b.image)}" rel="noopener">open full size</a></figcaption></figure>
-    <div><pre class="post" id="post">${esc(b.linkedin)}</pre><button type="button" id="copy">Copy text</button> <span class="small mute" id="copied" aria-live="polite"></span></div></div>
    <div class="sec"><h2>Also this month</h2></div><ul class="also">${b.changes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
    ${bs.length > 1 ? `<div class="sec"><h2>Earlier briefs</h2></div><ul class="also">${bs.filter(x => x !== b).map(x => `<li><a href="#brief-${esc(x.month)}">${esc(x.label)}</a> – ${esc(x.headline)}</li>`).join('')}</ul>` : ''}
   </div>`;
   const c = chartOfKpi(b.chart.kpi); if (c.series.some(x => x.dash)) c.series[0].name = 'Full year';
   lineChart(document.getElementById('bchart'), {h: 280, annual: c.annual, endLabel: true, series: c.series});
-  document.getElementById('copy').onclick = async () => { const t = document.getElementById('post').textContent; const o = document.getElementById('copied');
-    try { await navigator.clipboard.writeText(t); o.textContent = 'Copied.'; } catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById('post')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); o.textContent = 'Text selected: press Cmd+C or Ctrl+C.'; } };
 }
 function cardPage(m){ // 1200×627 image for LinkedIn, rendered by tools/render_card.js
   const b = (D.briefs || []).find(x => x.month === m) || (D.briefs || [])[0]; if (!b) return;

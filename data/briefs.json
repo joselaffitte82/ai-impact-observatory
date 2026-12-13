@@ -101,7 +101,6 @@
    "Correction: the 2026 risk index is 243, not 229. The AI-vulnerability indicator now uses its proper 2022 baseline.",
    "A downloadable methodology note (PDF) is available on the Methodology page."
   ],
-  "linkedin": "How fast is AI changing cybersecurity? One number from my AI Impact Observatory this month.\n\nIn 2026, more than 117,000 software vulnerabilities (CVEs) were published, counting up to 11 December. In the whole of 2025 there were about 48,000. That is more than double.\n\nSome security researchers say AI tools that find bugs are the main reason. This is still a claim, not proven. But one trend is clear: vulnerabilities in AI software itself grew almost four times since 2022.\n\nMore bugs found also means more work to fix them, for every company and public administration in Europe.\n\nThe full monthly brief, with all sources, is here: [link]\n\n#AI #Cybersecurity #Europe #OpenData",
   "image": "brief/2026-12.png"
  }
 ]
