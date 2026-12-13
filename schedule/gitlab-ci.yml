@@ -1,0 +1,17 @@
+# Copy to .gitlab-ci.yml. Create two pipeline schedules in GitLab:
+#   weekly  (variable STAGE=news)  e.g. "17 6 * * 1"
+#   monthly (variable STAGE=all)   e.g. "43 5 3 * *"
+# Store ANTHROPIC_API_KEY as a masked CI/CD variable (optional; rule-based extraction otherwise).
+observatory:
+  image: python:3.12-slim
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+  cache:
+    key: aio-db
+    paths: [db/observatory.sqlite]
+  script:
+    - python3 run.py ${STAGE:-all}
+    - python3 run.py build
+  artifacts:
+    paths: [dashboard/index.html, db/observatory.sqlite]
+    expire_in: 90 days

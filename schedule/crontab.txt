@@ -1,0 +1,7 @@
+# AI Impact Observatory – cron (server time, adjust paths)
+# Weekly news scan: Mondays 06:17
+17 6 * * 1  cd /opt/aio && /usr/bin/python3 run.py news  >> logs/news.log 2>&1 && /usr/bin/python3 run.py build >> logs/build.log 2>&1
+# Monthly statistics refresh + rescoring: 3rd of each month 05:43
+43 5 3 * *  cd /opt/aio && /usr/bin/python3 run.py all   >> logs/all.log  2>&1
+# Daily rebuild of the page (cheap; picks up manual CSV edits)
+11 7 * * *  cd /opt/aio && /usr/bin/python3 run.py build >> logs/build.log 2>&1

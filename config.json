@@ -1,0 +1,214 @@
+{
+ "scope": {
+  "focus": [
+   "ES",
+   "EU"
+  ],
+  "comparison": [
+   "US",
+   "CN",
+   "UK",
+   "DE",
+   "FR",
+   "BE",
+   "GLOBAL"
+  ],
+  "start_year": 2019,
+  "baselines": {
+   "pre_genai": 2019,
+   "pre_chatgpt": "2022-11"
+  },
+  "audience": "policymakers and executives (plain-language layer for the public)",
+  "dashboard_language": "en",
+  "news_languages": [
+   "en",
+   "es",
+   "fr",
+   "de",
+   "nl"
+  ]
+ },
+ "cadence": {
+  "news": "weekly",
+  "statistics": "monthly"
+ },
+ "scoring": {
+  "baseline_year": 2022,
+  "fallback": "first available year (flagged 'short history')",
+  "confidence_multipliers": {
+   "high": 1.0,
+   "medium": 0.6,
+   "low": 0.3
+  },
+  "core_weight": 2,
+  "noncore_weight": 1,
+  "log_change_cap": 2.302585,
+  "min_kpis_per_pillar_year": 2,
+  "vendor_news_alone_cannot_score": true,
+  "min_pillars_risk_index": 3,
+  "min_common_pillars_risk_link": 2,
+  "method": "chain-linked: year-to-year changes use only KPIs (or pillars) observed in both years"
+ },
+ "pillar_weights": {
+  "P1": {
+   "index": "risk",
+   "weight": 15
+  },
+  "P2": {
+   "index": "risk",
+   "weight": 15
+  },
+  "P3": {
+   "index": "risk",
+   "weight": 12
+  },
+  "P4": {
+   "index": "risk",
+   "weight": 12
+  },
+  "P5": {
+   "index": "risk",
+   "weight": 15
+  },
+  "P6": {
+   "index": "risk",
+   "weight": 10
+  },
+  "P7": {
+   "index": "risk",
+   "weight": 8
+  },
+  "P9": {
+   "index": "risk",
+   "weight": 13
+  },
+  "P8": {
+   "index": "benefit",
+   "weight": 100
+  }
+ },
+ "alerts": {
+  "deviation_sigma": 2.0,
+  "stale_days_factor": 1.5
+ },
+ "collectors": {
+  "indeed": {
+   "url": "https://raw.githubusercontent.com/hiring-lab/ai-tracker/main/AI_posting.csv",
+   "kpi": "P5-01",
+   "countries": {
+    "US": "US",
+    "GB": "UK",
+    "DE": "DE",
+    "FR": "FR"
+   }
+  },
+  "eurostat": {
+   "base": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/",
+   "series": [
+    {
+     "kpi": "P6-01",
+     "dataset": "isoc_eb_ai",
+     "filters": {
+      "indic_is": "E_AI_TANY",
+      "size_emp": "GE10",
+      "unit": "PC_ENT"
+     },
+     "geos": {
+      "EU27_2020": "EU",
+      "ES": "ES",
+      "DE": "DE",
+      "FR": "FR",
+      "BE": "BE"
+     }
+    },
+    {
+     "kpi": "C-01",
+     "dataset": "isoc_ai_iaiu",
+     "filters": {
+      "unit": "PC_IND",
+      "ind_type": "IND_TOTAL"
+     },
+     "geos": {
+      "EU27_2020": "EU",
+      "ES": "ES",
+      "DE": "DE",
+      "FR": "FR",
+      "BE": "BE"
+     },
+     "note": "check indicator code with the dataset's metadata before first run"
+    }
+   ]
+  },
+  "ine": {
+   "base": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/",
+   "series": [
+    {
+     "kpi": "P6-02",
+     "code": "TO_CONFIGURE",
+     "note": "Look up the series code for 'E.1 % de empresas que emplean tecnologías de IA (10+ empleados)' in table 76387"
+    }
+   ]
+  },
+  "nvd": {
+   "base": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+   "kpi": "P2-08",
+   "keywords": [
+    "pytorch",
+    "tensorflow",
+    "mlflow",
+    "langchain",
+    "llama",
+    "vllm",
+    "hugging face",
+    "ollama",
+    "model context protocol",
+    "large language model",
+    "LLM"
+   ],
+   "api_key_env": "NVD_API_KEY"
+  },
+  "csv_sources": [
+   {
+    "kpi": "P1-05",
+    "url": "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv",
+    "date_field": "Incident Date",
+    "count_rows": true,
+    "geography": "US",
+    "breakdown": "system=ADS",
+    "note": "verify URL on https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting"
+   }
+  ]
+ },
+ "news": {
+  "gdelt": {
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc",
+   "queries": [
+    "(\"artificial intelligence\" OR \"AI\") (deepfake OR fraud OR incident OR lawsuit OR fine OR layoffs OR breach)",
+    "(\"inteligencia artificial\") (deepfake OR fraude OR demanda OR multa OR despidos OR ciberataque)",
+    "(\"intelligence artificielle\") (hypertrucage OR fraude OR plainte OR amende OR licenciements OR cyberattaque)",
+    "(\"künstliche Intelligenz\") (Deepfake OR Betrug OR Klage OR Bußgeld OR Entlassungen OR Cyberangriff)"
+   ],
+   "max_records": 75,
+   "timespan": "7d"
+  },
+  "rss": [
+   {
+    "name": "European Commission – digital strategy news",
+    "url": "https://digital-strategy.ec.europa.eu/en/rss.xml"
+   },
+   {
+    "name": "CNIL actualités",
+    "url": "https://www.cnil.fr/fr/rss.xml"
+   },
+   {
+    "name": "NCSC news",
+    "url": "https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml"
+   }
+  ],
+  "llm": {
+   "provider": "anthropic",
+   "model_env": "OBSERVATORY_LLM_MODEL",
+   "api_key_env": "ANTHROPIC_API_KEY"
+  }
+ }
+}

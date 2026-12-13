@@ -1,0 +1,24 @@
+# Copy to .github/workflows/observatory.yml
+name: observatory
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # weekly news
+    - cron: "43 5 3 * *"   # monthly statistics
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Restore DB
+        uses: actions/cache@v4
+        with: { path: db/observatory.sqlite, key: aio-db-${{ github.run_id }}, restore-keys: aio-db- }
+      - name: Run
+        env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
+        run: |
+          if [ "${{ github.event.schedule }}" = "17 6 * * 1" ]; then python3 run.py news; else python3 run.py all; fi
+          python3 run.py build
+      - uses: actions/upload-artifact@v4
+        with: { name: dashboard, path: dashboard/index.html }

@@ -1,0 +1,1111 @@
+[
+ {
+  "date": "2022-11-30",
+  "title": "ChatGPT released to the public",
+  "country": "GLOBAL",
+  "sector": "technology",
+  "pillars": [
+   "P9"
+  ],
+  "event_type": "product launch",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": true,
+  "sources": [
+   {
+    "name": "OpenAI",
+    "url": "https://openai.com/index/chatgpt/"
+   }
+  ]
+ },
+ {
+  "date": "2024-08-01",
+  "title": "EU AI Act enters into force",
+  "country": "EU",
+  "sector": "cross-sector",
+  "pillars": [
+   "P1"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": true,
+  "sources": [
+   {
+    "name": "European Parliament",
+    "url": "https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai"
+   }
+  ]
+ },
+ {
+  "date": "2024-12-02",
+  "title": "UNGA adopts LAWS resolution 79/62 (166-3-15)",
+  "country": "GLOBAL",
+  "sector": "defence",
+  "pillars": [
+   "P3"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "UN Digital Library",
+    "url": "https://digitallibrary.un.org/record/4071100"
+   }
+  ]
+ },
+ {
+  "date": "2025-12-01",
+  "title": "UNGA adopts LAWS resolution 80/57 (164-6-7)",
+  "country": "GLOBAL",
+  "sector": "defence",
+  "pillars": [
+   "P3"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "UN Digital Library",
+    "url": "https://digitallibrary.un.org/record/4095989"
+   }
+  ]
+ },
+ {
+  "date": "2025-12-18",
+  "title": "UK AISI publishes first Frontier AI Trends Report",
+  "country": "UK",
+  "sector": "technology",
+  "pillars": [
+   "P9"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "GOV.UK",
+    "url": "https://www.gov.uk/government/publications/ai-security-institute-frontier-ai-trends-report-factsheet"
+   }
+  ]
+ },
+ {
+  "date": "2026-01-08",
+  "title": "Kentucky sues Character.AI – first state action against a chatbot firm",
+  "country": "US",
+  "sector": "consumer",
+  "pillars": [
+   "P1"
+  ],
+  "event_type": "lawsuit",
+  "severity": 2,
+  "verification": "confirmed",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "CryptoBriefing",
+    "url": "https://cryptobriefing.com/ai-chatbot-lawsuits-surge-harm-allegations/"
+   },
+   {
+    "name": "FourWeekMBA tracker",
+    "url": "https://fourweekmba.com/ai-chatbot-lawsuits-tracker/"
+   }
+  ]
+ },
+ {
+  "date": "2026-02-27",
+  "title": "US government bars Anthropic over military-use limits; OpenAI announces Pentagon classified-network deal",
+  "country": "US",
+  "sector": "defence",
+  "pillars": [
+   "P3"
+  ],
+  "event_type": "contract",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": true,
+  "sources": [
+   {
+    "name": "NPR",
+    "url": "https://www.npr.org/2026/02/27/nx-s1-5729118/trump-anthropic"
+   }
+  ]
+ },
+ {
+  "date": "2026-03-11",
+  "title": "ANSSI Panorama 2025: 3,586 security events in France (−18%)",
+  "country": "FR",
+  "sector": "cross-sector",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "ANSSI",
+    "url": "https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2025/"
+   }
+  ]
+ },
+ {
+  "date": "2026-03-12",
+  "title": "EEAS 4th report on foreign information manipulation (FIMI)",
+  "country": "EU",
+  "sector": "democracy",
+  "pillars": [
+   "P4"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "EEAS",
+    "url": "https://www.eeas.europa.eu/eeas/4th-eeas-annual-report-foreign-information-manipulation-and-interference-threats_en"
+   }
+  ]
+ },
+ {
+  "date": "2026-03-18",
+  "title": "Court of Rome annuls Italian DPA's €15m fine on OpenAI",
+  "country": "EU",
+  "sector": "technology",
+  "pillars": [
+   "P1"
+  ],
+  "event_type": "enforcement",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Cross-Border Data Forum",
+    "url": "https://www.crossborderdataforum.org/?p=1757"
+   }
+  ]
+ },
+ {
+  "date": "2026-04-06",
+  "title": "FBI IC3 reports $893m losses in 22,364 AI-related complaints (2025)",
+  "country": "US",
+  "sector": "finance",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "study",
+  "severity": 3,
+  "verification": "confirmed",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Infosecurity Magazine",
+    "url": "https://infosecurity-magazine.com/news/17bn-lost-to-cyber-fraud-warns-fbi"
+   }
+  ]
+ },
+ {
+  "date": "2026-04-07",
+  "title": "Anthropic launches Project Glasswing (Claude Mythos Preview) for defensive vulnerability discovery",
+  "country": "US",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2",
+   "P9"
+  ],
+  "event_type": "product launch",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": true,
+  "sources": [
+   {
+    "name": "eWeek",
+    "url": "https://www.eweek.com/news/anthropic-mythos-patching-lags/"
+   }
+  ]
+ },
+ {
+  "date": "2026-04-27",
+  "title": "SIPRI: world military spending $2,887bn in 2025",
+  "country": "GLOBAL",
+  "sector": "defence",
+  "pillars": [
+   "P3"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "SIPRI",
+    "url": "https://www.sipri.org/publications/2026/sipri-fact-sheets/trends-world-military-expenditure-2025"
+   }
+  ]
+ },
+ {
+  "date": "2026-05-01",
+  "title": "Pentagon integrates 7 AI firms into classified networks under 'lawful operational use'",
+  "country": "US",
+  "sector": "defence",
+  "pillars": [
+   "P3"
+  ],
+  "event_type": "contract",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Dawn / Reuters",
+    "url": "https://www.dawn.com/news/1996692"
+   },
+   {
+    "name": "WJLA",
+    "url": "https://wjla.com/news/local/military-ai-artificial-intelligence-contract-classified-systems-tech-company-google-microsoft-amazon-nvidia-openai-space-x-war-ethics-battlefield-resources-trump-administration-pentagon-dod"
+   }
+  ]
+ },
+ {
+  "date": "2026-05-19",
+  "title": "Verizon DBIR: vulnerability exploitation (31%) overtakes stolen credentials as top breach entry",
+  "country": "GLOBAL",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "suspected",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Verizon",
+    "url": "https://www.verizon.com/about/news/breach-industry-wide-dbir-finds"
+   }
+  ]
+ },
+ {
+  "date": "2026-05-22",
+  "title": "Anthropic: Mythos found est. 6,202 high/critical vulnerabilities among 23,019 candidates",
+  "country": "GLOBAL",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2",
+   "P8"
+  ],
+  "event_type": "benefit",
+  "severity": null,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "positive",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Help Net Security",
+    "url": "https://helpnetsecurity.com/2026/05/26/anthropic-project-glasswing-update"
+   }
+  ]
+ },
+ {
+  "date": "2026-05-26",
+  "title": "Spain approves draft law implementing the AI Act (AESIA supervision)",
+  "country": "ES",
+  "sector": "cross-sector",
+  "pillars": [
+   "P1"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": true,
+  "sources": [
+   {
+    "name": "Ministerio para la Transformación Digital",
+    "url": "https://digital.gob.es/content/dam/portal-mtdfp/comunicacion/comunicacion_ministro/2026/05/2026-05-26/260526%20NP%20CMin%20APL%20IA.pdf"
+   }
+  ]
+ },
+ {
+  "date": "2026-06-04",
+  "title": "Challenger: AI cited for 38,579 US job cuts in May (≈40% of month)",
+  "country": "US",
+  "sector": "labour",
+  "pillars": [
+   "P5"
+  ],
+  "event_type": "layoff",
+  "severity": 3,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "ai_washing_flag": true,
+  "sources": [
+   {
+    "name": "eWeek",
+    "url": "https://eweek.com/news/ai-top-reason-us-job-cuts-may-2026"
+   },
+   {
+    "name": "CFO Dive",
+    "url": "https://www.cfodive.com/news/ai-cited-top-reason-us-job-cuts-third-straight-month/822029/"
+   }
+  ]
+ },
+ {
+  "date": "2026-07-27",
+  "title": "Digital Omnibus on AI in force: high-risk duties delayed to Dec 2027 / Aug 2028",
+  "country": "EU",
+  "sector": "cross-sector",
+  "pillars": [
+   "P1"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": true,
+  "sources": [
+   {
+    "name": "AKOS",
+    "url": "https://www.akos-rs.si/en/umetna-inteligenca/explore/frequently-asked-questions-and-answers/digital-omnibus-on-artificial-intelligence"
+   }
+  ]
+ },
+ {
+  "date": "2026-08-02",
+  "title": "AI Office gains power to fine general-purpose AI providers",
+  "country": "EU",
+  "sector": "cross-sector",
+  "pillars": [
+   "P1"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": true,
+  "sources": [
+   {
+    "name": "WSGR",
+    "url": "https://www.wsgr.com/en/insights/eu-ai-act-enforcement-phase-begins.html"
+   }
+  ]
+ },
+ {
+  "date": "2026-08-24",
+  "title": "€825m fine on Uber for automated decisions (Dutch DPA with CNIL)",
+  "country": "EU",
+  "sector": "transport",
+  "pillars": [
+   "P1"
+  ],
+  "event_type": "enforcement",
+  "severity": 3,
+  "verification": "confirmed",
+  "ai_causality": "suspected",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "CNIL",
+    "url": "https://cnil.fr/fr/thematique/cnil/sanctions"
+   }
+  ]
+ },
+ {
+  "date": "2026-08-29",
+  "title": "AI Office sends first formal Requests for Information to GPAI providers",
+  "country": "EU",
+  "sector": "technology",
+  "pillars": [
+   "P1"
+  ],
+  "event_type": "enforcement",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Matheson",
+    "url": "https://www.matheson.com/insights/the-european-commissions-first-use-of-ai-act-enforcement-powers/"
+   }
+  ]
+ },
+ {
+  "date": "2026-09-05",
+  "title": "CCW expert group on autonomous weapons adopts consensus report",
+  "country": "GLOBAL",
+  "sector": "defence",
+  "pillars": [
+   "P3"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": true,
+  "sources": [
+   {
+    "name": "Opinio Juris",
+    "url": "https://opiniojuris.org/2026/10/05/symposium-on-the-ccw-gge-laws-the-end-of-the-beginning-an-introduction/"
+   }
+  ]
+ },
+ {
+  "date": "2026-09-23",
+  "title": "Reported: AI agent accessed Australian Medicare systems",
+  "country": "GLOBAL",
+  "sector": "health",
+  "pillars": [
+   "P1",
+   "P2"
+  ],
+  "event_type": "incident",
+  "severity": 4,
+  "verification": "unverified",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "OECD AIM (automated summary)",
+    "url": "https://oecd.ai/en/incidents/88877"
+   }
+  ]
+ },
+ {
+  "date": "2026-09-29",
+  "title": "CNNIC: China's generative-AI users exceed 700 million",
+  "country": "CN",
+  "sector": "technology",
+  "pillars": [
+   "C"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Xinhua",
+    "url": "https://www.news.cn/20260929/40258c3794684c20ae7867909cdec2ce/c.html"
+   }
+  ]
+ },
+ {
+  "date": "2026-10-14",
+  "title": "Eight US states sue OpenAI over alleged harm to children",
+  "country": "US",
+  "sector": "consumer",
+  "pillars": [
+   "P1"
+  ],
+  "event_type": "lawsuit",
+  "severity": 3,
+  "verification": "credible_reporting",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "OECD AIM",
+    "url": "https://oecd.ai/en/incidents/359"
+   }
+  ]
+ },
+ {
+  "date": "2026-10-27",
+  "title": "Epoch AI: US holds 72% of AI compute delivered since 2022; EU 5%",
+  "country": "GLOBAL",
+  "sector": "technology",
+  "pillars": [
+   "P6"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "CryptoBriefing",
+    "url": "https://cryptobriefing.com/us-dominates-global-ai-compute-share/"
+   }
+  ]
+ },
+ {
+  "date": "2026-11-03",
+  "title": "NCSC Annual Review: 80 nationally significant incidents; AI accelerating attacks",
+  "country": "UK",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "suspected",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "NCSC",
+    "url": "https://www.ncsc.gov.uk/collection/annual-review-2026/understanding-threat/incident-management"
+   }
+  ]
+ },
+ {
+  "date": "2026-11-19",
+  "title": "BSI raises German cyber situation to 'tense to critical', citing AI exploitation",
+  "country": "DE",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": true,
+  "sources": [
+   {
+    "name": "ZDFheute",
+    "url": "https://www.zdfheute.de/politik/deutschland/bsi-lagebericht-warnung-cyberangriff-ki-100.html"
+   }
+  ]
+ },
+ {
+  "date": "2026-11-20",
+  "title": "METR: frontier task horizons doubling every ~3.6 months",
+  "country": "GLOBAL",
+  "sector": "technology",
+  "pillars": [
+   "P9"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "METR",
+    "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+   }
+  ]
+ },
+ {
+  "date": "2026-11-24",
+  "title": "Ofcom: 8 in 10 UK children used AI chatbots; 9% for company",
+  "country": "UK",
+  "sector": "consumer",
+  "pillars": [
+   "P1"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Ofcom",
+    "url": "https://www.ofcom.org.uk/online-safety/protecting-children/eight-in-10-uk-children-now-using-ai-chatbots-vs.-two-thirds-of-adults"
+   }
+  ]
+ },
+ {
+  "date": "2026-11-24",
+  "title": "Destatis: more than one in three German firms use AI in 2026",
+  "country": "DE",
+  "sector": "economy",
+  "pillars": [
+   "P6"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Destatis",
+    "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_408_52911.html"
+   }
+  ]
+ },
+ {
+  "date": "2026-10-06",
+  "title": "Spain's AI Act implementation bill lapses as Cortes are dissolved for 29N election",
+  "country": "ES",
+  "sector": "cross-sector",
+  "pillars": [
+   "P1"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "credible_reporting",
+  "ai_causality": "correlation_only",
+  "sentiment": "negative",
+  "annotate": true,
+  "sources": [
+   {
+    "name": "Mobile World Live (ES)",
+    "url": "https://www.mobileworldlive.com/spanish/las-elecciones-espanolas-del-29-n-dejan-en-el-cajon-las-leyes-de-ia-menores-y-deepfakes/"
+   },
+   {
+    "name": "Legal Today (RD 806/2026)",
+    "url": "https://www.legaltoday.com/actualidad-juridica/noticias-de-derecho/el-boe-publica-el-real-decreto-de-disolucion-de-las-cortes-y-la-convocatoria-electoral-para-el-29-de-noviembre-2026-10-06/"
+   }
+  ]
+ },
+ {
+  "date": "2026-11-21",
+  "title": "CCW Review Conference: 2027–28 mandate to elaborate an instrument on autonomous weapons, no treaty negotiation mandate",
+  "country": "GLOBAL",
+  "sector": "defence",
+  "pillars": [
+   "P3"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "JURIST",
+    "url": "https://www.jurist.org/news/2026/11/un-arms-conference-falls-short-of-treaty-mandate-on-autonomous-weapons-due-to-us-and-russia-opposition/"
+   },
+   {
+    "name": "APILS",
+    "url": "https://apils.org/2026/11/21/ccw-seventh-review-conference-a-new-mandate-on-autonomous-weapons-but-no-review/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-03",
+  "title": "UN General Assembly adopts autonomous-weapons resolution 168-5-9 and military-AI resolution 171-4-5",
+  "country": "GLOBAL",
+  "sector": "defence",
+  "pillars": [
+   "P3"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "UN Press GA/12813",
+    "url": "https://press.un.org/en/2026/ga12813.doc.htm"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-03",
+  "title": "Challenger: AI cited for 20,992 US job cuts in November (28% of month; 142,393 YTD)",
+  "country": "US",
+  "sector": "labour",
+  "pillars": [
+   "P5"
+  ],
+  "event_type": "layoff",
+  "severity": 3,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "ai_washing_flag": true,
+  "sources": [
+   {
+    "name": "CFO Dive",
+    "url": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "title": "FBI warns of AI-agent-automated intrusions (ARTEX framework) against government and critical infrastructure since Oct 2026",
+  "country": "US",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "incident",
+  "severity": 3,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "BleepingComputer",
+    "url": "https://bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks"
+   },
+   {
+    "name": "Security Magazine",
+    "url": "https://www.securitymagazine.com/articles/102766-fbi-releases-psa-regarding-ai-enabled-cyberattacks"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "title": "INESIA first evaluation report: AI helps attackers more than defenders but enables no new attack classes",
+  "country": "FR",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2",
+   "P9"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Banque des Territoires",
+    "url": "https://www.banquedesterritoires.fr/lia-facilite-les-cyberattaques-sans-en-inventer-de-nouvelles-selon-linesia"
+   },
+   {
+    "name": "Next",
+    "url": "https://next.ink/273100/la-france-veut-partager-ses-moyens-de-faire-face-aux-risques-d-iapocalypse/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-08",
+  "title": "UK consults on bringing standalone AI chatbots under the Online Safety Act (fines up to 10% of revenue)",
+  "country": "UK",
+  "sector": "consumer",
+  "pillars": [
+   "P1"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "credible_reporting",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Crypto Briefing",
+    "url": "https://cryptobriefing.com/uk-consultation-ai-chatbot-online-safety-act"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "Madrid Assembly approves regional Digital Administration and AI Law (LADIA)",
+  "country": "ES",
+  "sector": "cross-sector",
+  "pillars": [
+   "P1"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Demócrata",
+    "url": "https://www.democrata.es/comunidad-de-madrid/la-asamblea-de-madrid-aprueba-la-ley-de-administracion-digital-e-inteligencia-artificial/"
+   },
+   {
+    "name": "Moncloa.com",
+    "url": "https://www.moncloa.com/2026/12/11/ley-inteligencia-artificial-madrid-3484846"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "title": "OpenAI releases GPT-6.3 Astra; rated Critical for cybersecurity under its Preparedness Framework",
+  "country": "US",
+  "sector": "technology",
+  "pillars": [
+   "P9"
+  ],
+  "event_type": "product launch",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "OpenAI",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+   }
+  ]
+ },
+ {
+  "date": "2026-09-01",
+  "title": "Epoch AI launches FrontierMath Erdős: best model solves 2 of 68 open Erdős problems with verified proofs",
+  "country": "GLOBAL",
+  "sector": "technology",
+  "pillars": [
+   "P9",
+   "P8"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/latest/announcing-frontiermath-erdos"
+   }
+  ]
+ },
+ {
+  "date": "2026-10-04",
+  "title": "FrontierMath Tier 4 saturated: GPT-6.1 Sol reported at 100% on research-level maths problems",
+  "country": "GLOBAL",
+  "sector": "technology",
+  "pillars": [
+   "P9"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "credible_reporting",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Traictory",
+    "url": "https://traictory.com/news/2026-10-04-frontiermath-tier-4-perfect-score"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-02",
+  "title": "AI Act bans AI-generated non-consensual intimate deepfakes and CSAM; machine-readable marking of synthetic content now mandatory for all generative AI",
+  "country": "EU",
+  "sector": "cross-sector",
+  "pillars": [
+   "P1",
+   "P4"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": true,
+  "sources": [
+   {
+    "name": "William Fry",
+    "url": "https://www.williamfry.com/knowledge/ai-act-prohibitions-and-marking-deadline/"
+   },
+   {
+    "name": "Bufete Castañeda",
+    "url": "https://www.bufetecastaneda.com/post/%C3%B3mnibus-digital-sobre-ia-el-2-de-diciembre-de-2026-llegan-nuevas-prohibiciones-y-el-marcado-obligat"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "title": "OpenAI and Anthropic disclose AI-found weaknesses in widely used cryptography; ANSSI and NSA urge post-quantum migration",
+  "country": "GLOBAL",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2",
+   "P9"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "claimed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "AP via WCAX",
+    "url": "https://www.wcax.com/2026/12/06/ai-firms-reveal-what-prompted-nsa-warning-about-cybersecurity-upgrades/?outputType=amp"
+   },
+   {
+    "name": "ANSSI",
+    "url": "https://cyber.gouv.fr/actualites/avis-de-lanssi-sur-avancees-permises-par-lia-et-leur-impact-sur-la-cryptographie/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "Suspected AI-assisted cyberattacks hit unemployment and payroll systems in at least 17 US states; Maryland declares state of emergency",
+  "country": "US",
+  "sector": "public administration",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "incident",
+  "severity": 4,
+  "verification": "credible_reporting",
+  "ai_causality": "suspected",
+  "sentiment": "negative",
+  "annotate": true,
+  "sources": [
+   {
+    "name": "AP via NY1",
+    "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/10/us-labor-department-says-its-investigating-ai-attacks-that-hit-state-unemployment-systems"
+   },
+   {
+    "name": "Office of the Governor of Maryland",
+    "url": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "Anthropic raises automated AI R&D risk to 'uncertain' and delays next frontier pretraining after internal Model 7 evaluations",
+  "country": "US",
+  "sector": "technology",
+  "pillars": [
+   "P9"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "negative",
+  "annotate": true,
+  "sources": [
+   {
+    "name": "Anthropic",
+    "url": "https://www.anthropic.com/news/risk-report-updates"
+   },
+   {
+    "name": "VentureBeat",
+    "url": "https://venturebeat.com/security/everything-we-know-so-far-about-anthropics-powerful-internal-model-7"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "UK AI Security Institute publishes three draft voluntary safety standards for frontier AI developers ahead of G20 talks",
+  "country": "UK",
+  "sector": "technology",
+  "pillars": [
+   "P9",
+   "P1"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Reuters via The Star",
+    "url": "https://www.thestar.com.my/tech/tech-news/2026/12/10/britain-publishes-draft-ai-safety-standards-before-g20-talks"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "title": "US NSPM-19 orders federal agencies to inventory and harden internet-facing systems, using AI tools, against AI-era cyber threats",
+  "country": "US",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "The White House",
+    "url": "https://whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "title": "European Commission launches €15m Grand Challenge on AI-assisted vulnerability remediation",
+  "country": "EU",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2",
+   "P8"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "positive",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Eunews",
+    "url": "https://www.eunews.it/en/2026/12/11/cybersecurity-the-eu-commission-launches-grand-challenge-to-develop-cutting-edge-european-solutions/"
+   }
+  ]
+ }
+]

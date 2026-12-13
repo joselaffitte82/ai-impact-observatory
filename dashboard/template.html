@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI impact observatory</title>
+<meta name="claude:search" content="A dashboard that tracks how AI's impact evolves over time across safety, cybersecurity, military use, information integrity, labour, economy, environment, benefits and frontier capabilities. Readers compare pillar scores against a baseline, open KPI time series with sources and confidence labels, filter news signals, and adjust scoring weights. Styled like a newspaper data desk: a dark masthead with a large risk readout and chart, white pages with fine rules, diverging red and blue score bars, one orange signal colour.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a data desk for a policy reader
+   IDEA the front page of a newspaper's data desk, a dark masthead with one live readout
+   PICTURE the risk index chart in the masthead, then a diverging scoreboard of pillars against baseline
+   COLOUR white ground, near-black ink and masthead, signal orange #ff4f00 for the index, red/blue diverging for scores
+   TYPE Hanken Grotesk 800 for display and figures, Hanken Grotesk 400/500 for text
+   LAYOUT masthead: headline + readouts left, chart right; phone: headline, readouts, chart stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1013);--card:light-dark(#f3f3f1,#171a1e);--ink:light-dark(#0d0f12,#eef0f2);--mute:light-dark(#5a5f67,#9ca2aa);--line:light-dark(#dcddd9,#2a2e34);--acc:#ff4f00;
+--mast:light-dark(#0d0f12,#07080a);--mast-ink:#f3f3f0;--mast-mute:#a2a8b0;--mast-line:#2b2f36;
+--g-ES:light-dark(#257de0,#338ced);--g-EU:light-dark(#f47230,#e76624);--g-US:light-dark(#00b894,#00a888);--g-CN:light-dark(#f2a600,#d28e05);--g-DE:light-dark(#ee7fac,#e24d8b);--g-FR:light-dark(#008a17,#0aac23);--g-UK:light-dark(#6a4ce2,#9887ef);--g-BE:light-dark(#8a6d00,#c9a227);--g-GLOBAL:light-dark(#ec4647,#eb6263);--g-OTHER:light-dark(#8a8f98,#7d838c);
+--up:light-dark(#d63a3b,#ec5a5b);--down:light-dark(#2a6fd6,#4c8ff0);--neutral:light-dark(#e4e5e2,#30343a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:color-mix(in oklab,var(--acc) 70%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--acc)}
+h1,h2,h3{line-height:1.05;margin:0 0 .45em;font-weight:800;letter-spacing:-.022em}
+h1{font-size:clamp(32px,4.6vw,54px)}h2{font-size:clamp(22px,2.5vw,30px)}h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}.small{font-size:13px}
+pre,.scroll{overflow-x:auto}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:8px 12px}
+select{padding-right:28px}
+button{cursor:pointer;font-weight:600;background:var(--ink);color:var(--bg);border-color:var(--ink)}button:hover{opacity:.88}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mute);font-size:13px;border-bottom:1.5px solid var(--ink)}
+.tag{display:inline-block;font-size:12px;line-height:1.5;padding:1px 8px;border-radius:4px;background:color-mix(in oklab,var(--ink) 6%,transparent);color:var(--mute);margin:2px 4px 2px 0;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--mast);color:var(--mast-ink);border-bottom:1px solid var(--mast-line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--mast);z-index:6}
+nav .row{display:flex;align-items:center;gap:8px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav .brand{flex:none;display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:-.01em;padding-right:10px;border-right:1px solid var(--mast-line);margin-right:4px;text-decoration:none;white-space:nowrap}
+nav .brand i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px color-mix(in oklab,var(--acc) 30%,transparent)}
+nav .scroll{display:flex;gap:2px;padding:6px 0;scrollbar-width:none}
+nav .scroll::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:10px 11px;border-radius:6px;text-decoration:none;font-size:14.5px;color:var(--mast-mute)}
+nav a:hover{color:var(--mast-ink)}
+nav a[aria-current=page]{color:var(--mast-ink);box-shadow:inset 0 -2px 0 var(--acc)}
+@media(max-width:600px){nav .brand span{display:none}}
+</style>
+<nav aria-label="Pages"><div class="row"><a class="brand" href="#overview"><i></i><span>AI Impact Observatory</span></a><div class="scroll" id="nav"></div></div></nav>
+
+<style>
+#app>.wrap{padding-block:clamp(28px,4vw,56px)}
+#app>.wrap,.mast>.wrap,#app>.body{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));box-sizing:content-box}
+.mast{background:var(--mast);color:var(--mast-ink);--ink:var(--mast-ink);--mute:var(--mast-mute);--line:var(--mast-line);--card:#16191d;--bg:var(--mast);color-scheme:dark}
+.mast>.wrap{padding-block:clamp(28px,4vw,56px) clamp(24px,3vw,40px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(24px,4vw,56px);align-items:end}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);align-items:start}}
+.hero h1{max-width:13em;margin-bottom:.6em}
+.read{font-size:clamp(64px,9.5vw,118px);font-weight:800;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.read.na{color:var(--mute);font-weight:500}
+.pair{display:flex;gap:clamp(20px,3vw,40px);flex-wrap:wrap;margin:4px 0 0}
+.pair>div{flex:1 1 150px}
+.pair .label{margin-bottom:6px}
+.label{font-size:14px;color:var(--mute);font-weight:500}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px;background:color-mix(in oklab,var(--acc) 22%,transparent);color:var(--ink);margin-top:10px}
+.method-note{margin-top:clamp(20px,3vw,32px);padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);columns:2 340px;column-gap:40px}
+.note{border-left:3px solid var(--acc);padding:4px 0 4px 12px;margin:14px 0;font-size:15px}
+.chart{width:100%;position:relative}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px;max-width:280px;box-shadow:0 6px 20px rgb(0 0 0/.14);z-index:3}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:6px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin:clamp(36px,5vw,56px) 0 14px;padding-top:14px;border-top:2px solid var(--ink)}
+.sec h2{margin:0}.sec p{margin:0;font-size:13px;color:var(--mute);max-width:46em}
+</style>
+<main id="app"><div class="wrap"><h1>AI impact observatory</h1><p class="mute">Loading data…</p></div></main>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--card);border-radius:10px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-1px);box-shadow:0 0 0 1.5px var(--ink)}
+.card .k{font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.card .k b{font-weight:600;color:var(--ink)}
+.card h3{font-size:16px;margin:0;line-height:1.25}
+.card .src{margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+.big{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.delta{font-size:13px;color:var(--mute)}
+.up{color:var(--up);font-weight:600}.dn{color:var(--down);font-weight:600}
+.spk svg{display:block;width:100%;height:38px}
+.board{border-top:1.5px solid var(--ink)}
+.prow{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 5.5em minmax(0,9.5em);gap:6px 20px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.prow:hover{background:color-mix(in oklab,var(--ink) 4%,transparent)}
+.prow .nm b{display:block;font-weight:600;font-size:15.5px;line-height:1.25}
+.prow .nm span{font-size:12.5px;color:var(--mute)}
+.trk{position:relative;height:22px}
+.trk::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.trk .mid{position:absolute;left:50%;top:-4px;bottom:-4px;width:1.5px;background:var(--ink)}
+.trk .bar{position:absolute;top:3px;bottom:3px;border-radius:3px}
+.trk .na{position:absolute;left:0;right:0;top:6px;bottom:6px;border-radius:3px;background:repeating-linear-gradient(135deg,var(--neutral) 0 4px,transparent 4px 8px);opacity:.8}
+.prow .v{font-size:28px;font-weight:800;letter-spacing:-.03em;text-align:right;font-variant-numeric:tabular-nums;line-height:1}
+.prow .v.na{font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0}
+.prow .c{font-size:13px;color:var(--mute);line-height:1.35}
+.scale{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 5.5em minmax(0,9.5em);gap:0 20px;font-size:12px;color:var(--mute);padding:6px 4px 0}
+.scale div:nth-child(2){display:flex;justify-content:space-between}
+@media(max-width:720px){.prow,.scale{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.prow .nm{grid-column:1/-1}.prow .trk{grid-column:1}.prow .v{grid-column:2;grid-row:2}.prow .c{grid-column:1/-1}.scale div:first-child,.scale div:nth-child(n+3){display:none}.scale div:nth-child(2){grid-column:1}}
+.heat{border-collapse:separate;border-spacing:3px}
+.heat th{border:0;text-align:center}.heat th:first-child{text-align:left}
+.heat td{text-align:center;font-variant-numeric:tabular-nums;min-width:56px;border:0;border-radius:4px;font-weight:600;padding:8px 6px}
+.heat td:first-child{text-align:left;font-weight:400;white-space:nowrap;padding-left:0}
+.heat tr.tot td{border-top:1.5px solid var(--ink)}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0 18px;padding:14px;background:var(--card);border-radius:10px}
+.ctrls label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px;font-weight:500}
+.ev{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ev .d{font-variant-numeric:tabular-nums;font-size:14px;font-weight:600}
+.ev b{font-weight:600;font-size:16px;line-height:1.35;display:block;margin-bottom:4px}
+.ev .sv{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:1px}
+@media(max-width:600px){.ev{grid-template-columns:minmax(0,1fr);gap:2px}}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+footer{background:var(--mast);color:var(--mast-mute)}
+footer a{color:var(--mast-ink)}
+</style>
+<footer class="band small mute"><div class="wrap" id="foot"></div></footer>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const PN = {P1:'Safety & harm',P2:'Cybersecurity',P3:'Military & security',P4:'Information integrity',P5:'Labour market',P6:'Economy & concentration',P7:'Environment',P8:'Benefits',P9:'Frontier capabilities & safety',C:'Context layer'};
+const PILLARS = ['P1','P2','P3','P4','P5','P6','P7','P9','P8'];
+const GEOS = ['ES','EU','US','CN','DE','FR','BE','UK','GLOBAL'];
+const GEO_NAME = {ES:'Spain',EU:'EU-27',US:'United States',CN:'China',DE:'Germany',FR:'France',BE:'Belgium',UK:'United Kingdom',GLOBAL:'Global',IT:'Italy',NL:'Netherlands',IE:'Ireland'};
+const LABELS = {
+ data_type:{official_statistic:'Official statistic',institutional_report:'Institutional report',peer_reviewed:'Peer-reviewed',company_disclosure:'Company disclosure',vendor_estimate:'Vendor estimate',news_derived:'News-derived'},
+ verification:{confirmed:'Confirmed',credible_reporting:'Credible reporting',claim_by_interested_party:'Claim by interested party',unverified:'Unverified'},
+ ai_causality:{confirmed_cause:'AI confirmed cause',claimed_cause:'AI claimed cause',suspected:'AI suspected',correlation_only:'Correlation only'}};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = v => v == null || isNaN(v) ? '—' : Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en-GB') : (+v.toFixed(2)).toString();
+const geoVar = g => `var(--g-${GEOS.includes(g) ? g : 'OTHER'})`;
+const KP = Object.fromEntries(D.kpis.map(k => [k.id, k]));
+
+// ---------- time axis
+function px(p){ // period -> decimal year
+  const y = +p.slice(0,4);
+  if (p.length === 4) return y + .5;
+  if (p.includes('Q')) return y + (3 * +p.slice(-1) - 1.5) / 12;
+  const m = +p.slice(5,7);
+  if (p.length === 7) return y + (m - .5) / 12;
+  return y + (m - 1 + (+p.slice(8,10) - 1) / 30) / 12;
+}
+
+// ---------- settings (editable weights)
+const DEF = {pw: Object.fromEntries(Object.entries(D.cfg.pillars).map(([p,m]) => [p, m.weight])), cm: {...D.cfg.scoring.confidence_multipliers}, core: D.cfg.scoring.core_weight, non: D.cfg.scoring.noncore_weight};
+let S = structuredClone(DEF);
+try { const s = JSON.parse(localStorage.getItem('aio-weights') || 'null'); if (s && s.pw) S = s; } catch (e) {}
+const save = () => { try { localStorage.setItem('aio-weights', JSON.stringify(S)); } catch (e) {} };
+
+// ---------- scoring (mirrors observatory/scoring.py)
+function computeScores(){
+  // Chain-linked: each later year moves from the previous scored year using only KPIs (or pillars) observed in both years.
+  const wm = arr => arr.reduce((a, [w, v]) => a + w * v, 0) / arr.reduce((a, [w]) => a + w, 0);
+  const minK = D.cfg.scoring.min_kpis_per_pillar_year, vn = D.cfg.scoring.vendor_news_alone_cannot_score;
+  const byP = {};
+  for (const [id, c] of Object.entries(D.ch)) {
+    if (!c.scored) continue;
+    const k = KP[id]; const w = (k.core ? S.core : S.non) * (S.cm[k.conf] ?? 0);
+    if (w) (byP[c.p] ??= []).push({id, w, o: c.o, x: c.x, weak: c.weak});
+  }
+  const ok = (items, y) => items.length >= minK && (!vn || items.some(i => !i.weak[y]));
+  const out = {};
+  for (const [p, cs] of Object.entries(byP)) {
+    out[p] = {}; let prev = null;
+    for (const y of [...new Set(cs.flatMap(c => Object.keys(c.x)))].sort()) {
+      const items = cs.filter(c => y in c.x), ids = items.map(i => i.id);
+      const common = prev == null ? [] : items.filter(c => prev in c.x);
+      let l, m;
+      if (prev != null && ok(common, y)) { l = out[p][prev].l + wm(common.map(c => [c.w, c.o * (c.x[y] - c.x[prev])])); m = {method: 'linked', from: prev, link: common.map(c => c.id)}; }
+      else if (ok(items, y)) { l = wm(items.map(c => [c.w, c.o * c.x[y]])); m = {method: prev == null ? 'level' : 'rebased', link: []}; }
+      else { out[p][y] = {s: null, n: items.length, ids}; continue; }
+      out[p][y] = {s: 100 * Math.exp(l), l, n: items.length, ids, ...m}; prev = y;
+    }
+  }
+  const years = [...new Set(Object.values(out).flatMap(o => Object.keys(o)))].sort();
+  out.RISK = {};
+  const riskP = PILLARS.filter(p => D.cfg.pillars[p]?.index === 'risk');
+  const totW = riskP.reduce((a, p) => a + (+S.pw[p] || 0), 0);
+  const minP = D.cfg.scoring.min_pillars_risk_index ?? 3, minL = D.cfg.scoring.min_common_pillars_risk_link ?? 2;
+  let prev = null;
+  for (const y of years) {
+    const used = riskP.filter(p => out[p]?.[y]?.s != null && +S.pw[p]);
+    if (used.length < minP) continue;
+    const common = prev == null ? [] : used.filter(p => out[p]?.[prev]?.s != null);
+    const cov = used.reduce((a, p) => a + +S.pw[p], 0) / totW;
+    let l, m;
+    if (prev != null && common.length >= minL) { l = out.RISK[prev].l + wm(common.map(p => [+S.pw[p], out[p][y].l - out[p][prev].l])); m = {method: 'linked', from: prev, link: common}; }
+    else { l = wm(used.map(p => [+S.pw[p], out[p][y].l])); m = {method: prev == null ? 'level' : 'rebased', link: []}; }
+    out.RISK[y] = {s: 100 * Math.exp(l), l, n: used.length, ids: used, cov, ...m}; prev = y;
+  }
+  return out;
+}
+const linkNote = v => !v || v.s == null ? '' : v.method === 'linked' ? `compared with ${v.from} on ${v.link.join(', ')}` : v.method === 'rebased' ? 'new basket – not comparable with earlier years' : 'first scored year';
+
+// ---------- series helpers
+const seriesOf = id => D.series[id] || [];
+function primary(id){
+  const ss = seriesOf(id); const g = D.ch[id]?.geo;
+  return ss.find(s => s.geo === g && !s.br) || ss.find(s => !s.br) || ss[0];
+}
+function lastTwo(id){ const s = primary(id); if (!s) return []; return s.pts.slice(-2); }
+function freshness(ids){ let d = ''; for (const id of ids) for (const s of seriesOf(id)) for (const p of s.pts) if (p[0] > d) d = p[0]; return d; }
+
+// ---------- SVG charts
+function lineChart(el, cfg){
+  el.innerHTML = ''; el.classList.add('chart');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.append(svg);
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+  const H = cfg.h || 260, pad = {l: 48, r: 14, t: 14, b: 26};
+  const draw = () => {
+    const W = el.clientWidth || 600; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+    const all = cfg.series.flatMap(s => s.pts.filter(p => p[0] >= (cfg.from || 0)));
+    if (!all.length) { svg.innerHTML = `<text x="0" y="20" fill="currentColor" font-size="14">No data in this range</text>`; return; }
+    let x0 = Math.min(...all.map(p => p[0])), x1 = Math.max(...all.map(p => p[0]));
+    if (cfg.annual) { x0 = Math.floor(x0); x1 = Math.ceil(x1); } else { x0 = Math.floor(x0); x1 = Math.max(x1, x0 + 1); } if (x1 - x0 < 1) { x0 -= .5; x1 += .5; }
+    let y0 = Math.min(...all.map(p => p[1]), cfg.ref ?? Infinity), y1 = Math.max(...all.map(p => p[1]), cfg.ref ?? -Infinity);
+    if (y0 >= 0 && y0 / (y1 || 1) < .6) y0 = 0; if (y1 === y0) { y1 += Math.abs(y1) * .1 || 1; y0 -= y0 > 0 ? 0 : 1; }
+    const raw = (y1 - y0) / 4, mag = 10 ** Math.floor(Math.log10(raw)), stp = [1, 2, 2.5, 5, 10].map(m => m * mag).find(m => m >= raw);
+    y0 = Math.floor(y0 / stp) * stp; y1 = Math.ceil(y1 / stp) * stp; const nT = Math.round((y1 - y0) / stp);
+    const X = v => pad.l + (v - x0) / (x1 - x0) * (W - pad.l - pad.r), Y = v => H - pad.b - (v - y0) / (y1 - y0) * (H - pad.t - pad.b);
+    let g = '';
+    for (let i = 0; i <= nT; i++) { const v = y0 + stp * i; g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1" ${i ? 'stroke-dasharray="1 3"' : ''}/><text x="${pad.l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${esc(fmt(v))}</text>`; }
+    const step = (x1 - x0) > 6 ? 2 : 1;
+    if (cfg.annual) for (let yr = Math.floor(x0); yr < x1; yr++) g += `<text x="${X(yr + .5)}" y="${H - 6}" text-anchor="middle" font-size="12" fill="var(--mute)">${yr}</text>`;
+    else for (let yr = Math.ceil(x0); yr <= x1; yr += step) g += `<text x="${X(yr)}" y="${H - 6}" text-anchor="middle" font-size="12" fill="var(--mute)">${yr}</text><line x1="${X(yr)}" x2="${X(yr)}" y1="${H - pad.b}" y2="${H - pad.b + 4}" stroke="var(--line)"/>`;
+    if (cfg.ref != null) g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(cfg.ref)}" y2="${Y(cfg.ref)}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${pad.l + 6}" y="${Y(cfg.ref) - 6}" text-anchor="start" font-size="12" fill="var(--mute)">baseline ${cfg.ref}</text>`;
+    for (const e of (cfg.events || [])) if (e.x >= x0 && e.x <= x1) g += `<line x1="${X(e.x)}" x2="${X(e.x)}" y1="${H - pad.b - 12}" y2="${H - pad.b}" stroke="var(--acc)" stroke-width="2" stroke-opacity=".8"/>`;
+    for (const s of cfg.series) {
+      const pts = s.pts.filter(p => p[0] >= x0); if (!pts.length) continue;
+      let d = '';
+      pts.forEach((p, i) => { d += i ? (s.step ? `H${X(p[0])}V${Y(p[1])}` : `L${X(p[0])},${Y(p[1])}`) : `M${X(p[0])},${Y(p[1])}`; });
+      if (cfg.area && pts.length > 1) g += `<path d="${d}V${H - pad.b}H${X(pts[0][0])}Z" fill="${s.color}" fill-opacity=".16"/>`;
+      g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${cfg.area ? 3 : 2}" stroke-linejoin="round" stroke-linecap="round"/>`;
+      if (pts.length < 40) for (const p of pts) g += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${cfg.area ? 5 : 4}" fill="${s.color}" stroke="var(--bg)" stroke-width="2"/>`;
+      if (cfg.endLabel) { const q = pts.at(-1); g += `<text x="${X(q[0])}" y="${Y(q[1]) - 14}" text-anchor="${X(q[0]) > W - 60 ? 'end' : 'middle'}" font-size="15" font-weight="800" fill="var(--ink)">${esc(fmt(Math.round(q[1])))}</text>`; }
+    }
+    g += `<line id="xh" x1="0" x2="0" y1="${pad.t}" y2="${H - pad.b}" stroke="var(--ink)" stroke-opacity=".35" visibility="hidden"/>`;
+    svg.innerHTML = g;
+    svg.onpointermove = ev => {
+      const r = svg.getBoundingClientRect(); const mx = (ev.clientX - r.left) * (W / r.width); const xv = x0 + (mx - pad.l) / (W - pad.l - pad.r) * (x1 - x0);
+      let rows = []; let best = null;
+      for (const s of cfg.series) { let n = null; for (const p of s.pts) if (p[0] >= x0 && (!n || Math.abs(p[0] - xv) < Math.abs(n[0] - xv))) n = p; if (n && Math.abs(n[0] - xv) < (x1 - x0) / 12) { rows.push([s, n]); best = n; } }
+      const evs = (cfg.events || []).filter(e => Math.abs(e.x - xv) < (x1 - x0) / 60);
+      if (!rows.length && !evs.length) { tip.hidden = true; svg.querySelector('#xh').setAttribute('visibility', 'hidden'); return; }
+      const xl = best ? X(best[0]) : mx; const xh = svg.querySelector('#xh'); xh.setAttribute('x1', xl); xh.setAttribute('x2', xl); xh.setAttribute('visibility', 'visible');
+      tip.innerHTML = rows.map(([s, p]) => `<div><span style="color:${s.color}">●</span> ${esc(s.name)} · <b>${esc(fmt(p[1]))}</b> <span class="mute">${esc(p[2]?.period || '')}</span>${p[2]?.extra ? '<br><span class="mute">' + esc(p[2].extra) + '</span>' : ''}</div>`).join('') + evs.map(e => `<div style="margin-top:4px"><span style="color:var(--acc)">▲</span> ${esc(e.label)}</div>`).join('');
+      tip.hidden = false; const tx = Math.min(xl / W * r.width + 12, r.width - 290); tip.style.left = Math.max(0, tx) + 'px'; tip.style.top = '8px';
+    };
+    svg.onpointerleave = () => { tip.hidden = true; const xh = svg.querySelector('#xh'); if (xh) xh.setAttribute('visibility', 'hidden'); };
+  };
+  draw(); const ro = new ResizeObserver(draw); ro.observe(el);
+  if (cfg.series.length > 1) { const lg = document.createElement('div'); lg.className = 'legend'; lg.innerHTML = cfg.series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join(''); el.prepend(lg); }
+}
+function spark(el, pts, color){
+  const W = 120, H = 32; if (pts.length < 2) { el.innerHTML = '<span class="small mute">single data point</span>'; return; }
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); const a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys);
+  const X = v => (v - a) / ((b - a) || 1) * (W - 4) + 2, Y = v => H - 3 - (v - c) / ((d - c) || 1) * (H - 6);
+  const path = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]) + ',' + Y(p[1])).join('');
+  el.classList.add('spk'); el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${path}V${H}H${X(xs[0])}Z" fill="${color}" fill-opacity=".12"/><path d="${path}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+const toPts = s => s.pts.map(p => [px(p[0]), p[1], {period: p[0], extra: [LABELS.data_type[p[2]], p[5] + ' confidence', p[7]].filter(Boolean).join(' · ')}]);
+const evMarks = pillar => D.events.filter(e => pillar ? e.p.includes(pillar) : e.ann).map(e => ({x: px(e.d), label: e.d + ' – ' + e.t}));
+
+// ---------- badges
+const confBadge = c => `<span class="tag" title="Confidence">${esc(c)} confidence</span>`;
+const labelTags = k => `<span class="tag">${esc(LABELS.data_type[k.dtype] || k.dtype)}</span>${confBadge(k.conf)}<span class="tag">${esc(LABELS.ai_causality[k.caus] || k.caus)}</span><span class="tag">${esc(k.timing)}</span>`;
+function heatColor(s, benefit){
+  if (s == null) return 'transparent';
+  const t = Math.max(-1, Math.min(1, Math.log(s / 100) / Math.log(2.5))); const worse = benefit ? -t : t;
+  const pole = worse > 0 ? 'var(--up)' : 'var(--down)';
+  return `color-mix(in oklab, ${pole} ${Math.round(Math.abs(worse) * 70)}%, var(--neutral))`;
+}
+
+// ---------- pages
+const PAGES = [['overview','Overview'],...PILLARS.map(p => [p.toLowerCase(), p + ' ' + PN[p]]),['context','Context'],['signals','Signals'],['timeline','Timeline'],['compare','Compare'],['changelog','Changelog'],['method','Methodology']];
+document.getElementById('nav').innerHTML = PAGES.map(([h, t]) => `<a href="#${h}" data-h="${h}">${esc(t)}</a>`).join('');
+const app = document.getElementById('app');
+
+function kpiCard(id){
+  const k = KP[id]; const s = primary(id); const [a, b] = lastTwo(id).length === 2 ? lastTwo(id) : [null, lastTwo(id)[0]];
+  const chg = a && b && a[1] ? ((b[1] - a[1]) / Math.abs(a[1]) * 100) : null;
+  return `<div class="card"><div class="k"><b>${esc(id)}</b><span>${esc(s ? (GEO_NAME[s.geo] || s.geo) : 'no data')}${k.core ? ' · core' : ''}</span></div><h3>${esc(k.name)}</h3>
+  ${b ? `<div class="big">${esc(fmt(b[1]))}</div><div class="delta">${esc(s.unit)} · ${esc(b[0])}${chg != null ? ` · ${chg >= 0 ? '+' : ''}${chg.toFixed(0)}% vs ${esc(a[0])}` : ''}</div>` : `<div class="big mute">no data</div><div class="delta">${esc(k.latest).slice(0, 140)}</div>`}
+  <div data-spark="${esc(id)}"></div><div>${labelTags(k)}</div>
+  <div class="small src"><a href="${esc(k.url)}" rel="noopener">${esc(k.src)}</a> · <a href="#kpi-${esc(id.toLowerCase())}">open series</a></div></div>`;
+}
+function fillSparks(){ for (const el of app.querySelectorAll('[data-spark]')) { const s = primary(el.dataset.spark); if (s) spark(el, toPts(s), geoVar(s.geo)); else el.innerHTML = ''; } }
+
+function overview(){
+  const sc = computeScores(); const ry = Object.keys(sc.RISK).sort(); const ly = ry.at(-1); const r = sc.RISK[ly];
+  const by = Object.keys(sc.P8 || {}).filter(y => sc.P8[y].s != null).sort(); const b = by.length ? sc.P8[by.at(-1)] : null;
+  const head = r ? `AI risk pressure is ${Math.round(r.s) >= 100 ? 'above' : 'below'} baseline, on thin data` : 'Not enough data yet for a risk index';
+  const years = [...new Set(Object.values(sc).flatMap(o => Object.keys(o)))].sort().filter(y => +y >= 2019);
+  const core = D.kpis.filter(k => k.core);
+  const lg = v => Math.max(-2, Math.min(2, Math.log2(v / 100)));
+  const prow = p => { const ys = Object.keys(sc[p] || {}).filter(y => sc[p][y].s != null).sort(); const last = ys.at(-1), prev = ys.at(-2); const v = last ? sc[p][last] : null;
+    const ids = D.kpis.filter(k => k.p === p).map(k => k.id); const nsc = ids.filter(i => D.ch[i]?.scored).length; const ben = p === 'P8';
+    let bar = '<span class="na"></span>';
+    if (v) { const t = lg(v.s), worse = ben ? -t : t, w = Math.abs(t) / 2 * 50; bar = `<span class="bar" style="${t >= 0 ? 'left:50%' : 'right:50%'};width:max(3px,${w}%);background:${worse > 0 ? 'var(--up)' : 'var(--down)'}"></span>`; }
+    const dv = v && prev ? Math.round(v.s - sc[p][prev].s) : null;
+    return `<a class="prow" href="#${p.toLowerCase()}"><div class="nm"><b>${esc(PN[p])}</b><span>${p}${ben ? ' · benefit' : ''} · ${ids.length} KPIs · ${nsc} with trend · data to ${esc((freshness(ids) || '—').slice(0, 7))}</span></div>
+     <div class="trk"><span class="mid"></span>${bar}</div>
+     <div class="v${v ? '' : ' na'}">${v ? Math.round(v.s) : 'no score'}</div>
+     <div class="c">${v ? `${esc(last)}${dv != null ? ` · <span class="${(ben ? -dv : dv) > 0 ? 'up' : 'dn'}">${dv >= 0 ? '+' : ''}${dv}</span> vs ${esc(prev)}` : ' · first scored year'}` : 'insufficient data to score'}</div></a>`; };
+  app.innerHTML = `<section class="mast"><div class="wrap">
+  <div class="hero"><div>
+   <h1>${esc(head)}</h1>
+   <div class="pair"><div><div class="label">Risk index ${esc(ly || '')}</div><div class="read${r ? '' : ' na'}">${r ? Math.round(r.s) : '—'}</div><div class="small mute" style="margin-top:8px">baseline 100 · ${r ? r.n : 0} of 8 risk pillars, ${r ? Math.round(r.cov * 100) : 0}% of weight${r ? '<br>' + esc(linkNote(r)) : ''}</div></div>
+   <div><div class="label">Benefit index ${esc(by.at(-1) || '')}</div><div class="read${b ? '' : ' na'}">${b ? Math.round(b.s) : '—'}</div><div class="small mute" style="margin-top:8px">${b ? 'baseline 100 · ' + b.n + ' KPIs' : 'insufficient data: benefits are under-measured'}</div></div></div>
+  </div><div><div class="label" style="margin-bottom:6px">Risk index by year, baseline 100 · <span style="color:var(--acc)">▮</span> key events</div><div id="heroChart"></div></div></div>
+  <p class="method-note">The risk index needs at least 3 scored pillars in a year. Year-to-year changes are like-for-like: each year is compared with the previous one only on indicators (and pillars) measured in both, so a series entering or dropping out does not move the score. Shown side by side with benefits, never merged. Above 100 means more adverse than the KPIs' own baseline (2022, or first year observed). Most series start in 2023–2025, so these are short-history readings: check each pillar's coverage before drawing conclusions.</p>
+  </div></section>
+  <div class="wrap body" style="padding-bottom:clamp(36px,5vw,64px)">
+  <div class="sec"><h2>Pillars against baseline</h2><p>Latest scored year. Bars run right when a pillar is more adverse than its baseline (red), left when better (blue), on a log scale. For benefits, more benefit is blue.</p></div>
+  <div class="board">${PILLARS.map(prow).join('')}</div>
+  <div class="scale"><div></div><div><span>÷4</span><span>÷2</span><span>baseline</span><span>×2</span><span>×4</span></div><div></div><div></div></div>
+
+  <div class="sec"><h2>Pillar × year</h2><p>Red is more adverse than baseline, blue is better (for benefits, blue is more benefit). Empty means insufficient data.</p></div>
+  <div class="scroll"><table class="heat"><thead><tr><th>Pillar</th>${years.map(y => `<th>${y}</th>`).join('')}</tr></thead><tbody>
+  ${[...PILLARS, 'RISK'].map(p => `<tr${p === 'RISK' ? ' class="tot"' : ''}><td>${p === 'RISK' ? '<b>Risk index</b>' : esc(p + ' ' + PN[p])}</td>${years.map(y => { const v = sc[p]?.[y]; return `<td style="background:${heatColor(v?.s, p === 'P8')}" title="${v ? esc((v.ids || []).join(', ')) : ''}">${v?.s != null ? Math.round(v.s) : ''}</td>`; }).join('')}</tr>`).join('')}
+  </tbody></table></div>
+
+  <div class="sec"><h2>Core KPIs</h2>${D.alerts.length ? `<p>${D.alerts.length} data alert${D.alerts.length > 1 ? 's' : ''} this run · <a href="#changelog">see Changelog</a></p>` : ''}</div>
+  <div class="grid">${core.map(k => kpiCard(k.id)).join('')}</div></div>`;
+  fillSparks();
+  lineChart(document.getElementById('heroChart'), {h: 320, ref: 100, annual: true, area: true, endLabel: true, events: evMarks(null),
+    series: [{name: 'Risk index', color: 'var(--acc)', step: false, pts: ry.map(y => [+y + .5, sc.RISK[y].s, {period: y, extra: sc.RISK[y].ids.join(', ') + ' · ' + linkNote(sc.RISK[y])}])},
+             ...(by.length ? [{name: 'Benefit index', color: 'var(--down)', pts: by.map(y => [+y + .5, sc.P8[y].s, {period: y}])}] : [])]});
+}
+
+function pillarPage(p){
+  const sc = computeScores(); const ks = D.kpis.filter(k => k.p === p);
+  const ys = Object.keys(sc[p] || {}).sort();
+  app.innerHTML = `<div class="wrap"><div class="label" style="margin-bottom:6px">${p === 'C' ? 'not scored' : esc(p + ' · ' + D.cfg.pillars[p].index + ' index · weight ' + S.pw[p])}</div><h1>${esc(PN[p])}</h1>
+  ${p !== 'C' ? `<div class="label">Pillar score by year (baseline = 100)</div><div id="pchart"></div><p class="small mute">${ys.map(y => `${y}: ${sc[p][y].s != null ? Math.round(sc[p][y].s) + ' – ' + linkNote(sc[p][y]) + ' (in basket: ' + sc[p][y].ids.join(', ') + ')' : 'insufficient (' + sc[p][y].ids.join(', ') + ')'}`).join(' · ') || 'No KPI in this pillar has two or more years of data yet.'}</p>` : '<p>Context series normalise harm KPIs and are never scored.</p>'}
+  <div class="ctrls"><label for="from">Show from<select id="from"><option value="2019">All years</option><option value="2022">2022</option><option value="2024">2024</option><option value="2026">2026</option></select></label>
+  <label for="roll">Monthly series<select id="roll"><option value="0">as published</option><option value="3">3-month average</option></select></label></div>
+  <div id="kpis"></div></div>`;
+  if (p !== 'C' && !ys.some(y => sc[p][y].s != null)) document.getElementById('pchart').innerHTML = `<p class="mute">Not scored yet: a pillar needs at least ${D.cfg.scoring.min_kpis_per_pillar_year} indicators with two or more years of data, and not only vendor or press figures.</p>`;
+  else if (p !== 'C') lineChart(document.getElementById('pchart'), {h: 240, ref: 100, annual: true, area: true, endLabel: true, events: evMarks(p), series: [{name: PN[p], color: 'var(--acc)', pts: ys.filter(y => sc[p][y].s != null).map(y => [+y + .5, sc[p][y].s, {period: y}])}]});
+  const render = () => {
+    const from = +document.getElementById('from').value, roll = +document.getElementById('roll').value;
+    document.getElementById('kpis').innerHTML = ks.map(k => `<section style="margin:40px 0 0;padding-top:16px;border-top:2px solid var(--ink)" id="kpi-${esc(k.id.toLowerCase())}"><div class="small mute">${esc(k.id)}${k.core ? ' · core' : ''} · ${esc(k.dir)}</div><h2>${esc(k.name)}</h2>
+      <p>${esc(k.def_)}</p><div>${labelTags(k)}</div><div class="chartbox" data-k="${esc(k.id)}"></div>
+      <details><summary>Source, labels and limitations</summary><p class="small"><b>Source:</b> <a href="${esc(k.url)}" rel="noopener">${esc(k.src)}</a> · ${esc(k.freq)} · history since ${esc(k.since)}<br><b>Latest (catalogue):</b> ${esc(k.latest)}<br><b>Baseline:</b> ${esc(k.base)}<br><b>Biases / limitations:</b> ${esc(k.bias)}</p>
+      <div class="scroll">${tableOf(k.id)}</div></details></section>`).join('');
+    for (const el of document.querySelectorAll('.chartbox')) {
+      const ss = seriesOf(el.dataset.k);
+      if (!ss.length) { el.innerHTML = '<p class="mute">No data in the store yet – see the catalogue value above and the Gaps list.</p>'; continue; }
+      const units = [...new Set(ss.map(s => s.unit))];
+      const use = ss.filter(s => s.unit === units[0] && (GEOS.includes(s.geo)));
+      if (use.reduce((a, s) => a + s.pts.length, 0) <= 1) { const s1 = use[0] || ss[0]; const q = s1.pts.at(-1); el.innerHTML = `<p><span class="big">${esc(fmt(q[1]))}</span> <span class="mute">${esc(s1.unit)} · ${esc(GEO_NAME[s1.geo] || s1.geo)} · ${esc(q[0])}</span></p><p class="small mute">Single data point – no trend yet.${units.length > 1 ? ' Other measures in the table below.' : ''}</p>`; continue; }
+      const monthly = use.some(s => s.pts.length > 12 && s.pts[0][0].length === 7);
+      lineChart(el, {h: 240, from, annual: use.every(s => s.pts.every(q => q[0].length === 4)), events: evMarks(p), series: use.map((s, i) => ({name: (GEO_NAME[s.geo] || s.geo) + (s.br ? ' – ' + s.br : (KP[el.dataset.k]?.main && use.length > 1 ? ' – ' + KP[el.dataset.k].main : '')), color: use.findIndex(u => u.geo === s.geo) < i ? 'var(--g-OTHER)' : geoVar(s.geo), step: false,
+        pts: (roll && monthly ? rolling(s.pts, roll) : s.pts).map(q => [px(q[0]), q[1], {period: q[0], extra: [LABELS.data_type[q[2]], q[5] + ' confidence', q[7]].filter(Boolean).join(' · ')}])}))});
+      if (units.length > 1) el.insertAdjacentHTML('beforeend', `<p class="small mute">Other units in the table below: ${esc(units.slice(1).join(', '))}</p>`);
+      const ann = use.every(s => s.pts.every(q => q[0].length === 4)); if (ann) el.insertAdjacentHTML('beforeend', `<p class="small mute">Annual data, one point per year · last data: ${esc(use.map(s => s.pts.at(-1)[0]).sort().at(-1))}</p>`);
+    }
+  };
+  document.getElementById('from').onchange = render; document.getElementById('roll').onchange = render; render();
+}
+function rolling(pts, n){ return pts.map((p, i) => { const w = pts.slice(Math.max(0, i - n + 1), i + 1); return [p[0], w.reduce((a, q) => a + q[1], 0) / w.length, ...p.slice(2)]; }); }
+function tableOf(id){
+  const rows = seriesOf(id).flatMap(s => s.pts.map(p => ({s, p}))).sort((a, b) => a.p[0] < b.p[0] ? 1 : -1).slice(0, 60);
+  if (!rows.length) return '';
+  return `<table class="stack"><thead><tr><th>Period</th><th>Value</th><th>Unit</th><th>Geography</th><th>Labels</th><th>Source</th></tr></thead><tbody>${rows.map(({s, p}) => `<tr><td>${esc(p[0])}</td><td>${esc(fmt(p[1]))}</td><td>${esc(s.unit)}${s.br ? ' · ' + esc(s.br) : ''}</td><td>${esc(GEO_NAME[s.geo] || s.geo)}</td><td>${esc(LABELS.data_type[p[2]] || p[2])}, ${esc(LABELS.verification[p[3]] || p[3])}, ${esc(LABELS.ai_causality[p[4]] || p[4])}, ${esc(p[5])}${p[7] ? '<br><span class="mute">' + esc(p[7]) + '</span>' : ''}</td><td><a href="${esc(p[6])}" rel="noopener">link</a> <span class="mute">retrieved ${esc(p[8])}</span></td></tr>`).join('')}</tbody></table>`;
+}
+
+function signals(){
+  const opts = (key, vals) => `<option value="">All</option>` + vals.map(v => `<option>${esc(v)}</option>`).join('');
+  const uniq = f => [...new Set(D.events.flatMap(f))].filter(Boolean).sort();
+  app.innerHTML = `<div class="wrap"><h1>News & press signals</h1><p>Events measure attention and early warnings, not impact. Stories about the same event are merged into one record with several sources. Claims by parties to a conflict never count toward scores.</p>
+  <div class="ctrls">
+   <label for="fp">Pillar<select id="fp">${opts('p', uniq(e => e.p))}</select></label>
+   <label for="fc">Country<select id="fc">${opts('c', uniq(e => [e.c]))}</select></label>
+   <label for="ft">Event type<select id="ft">${opts('t', uniq(e => [e.type]))}</select></label>
+   <label for="fs">Min. severity<select id="fs"><option value="">Any</option>${[1,2,3,4,5].map(v => `<option>${v}</option>`).join('')}</select></label>
+   <label for="fv">Verification<select id="fv">${opts('v', uniq(e => [e.ver]))}</select></label></div>
+  <div class="label">Events per month</div><div id="evbars"></div>
+  <p class="small mute">Counts are not yet normalised by total AI news volume: the GDELT volume series is collected once the news collector runs on your server.</p>
+  <div id="evlist"></div></div>`;
+  const render = () => {
+    const f = id => document.getElementById(id).value;
+    const ev = D.events.filter(e => (!f('fp') || e.p.includes(f('fp'))) && (!f('fc') || e.c === f('fc')) && (!f('ft') || e.type === f('ft')) && (!f('fs') || (e.sev || 0) >= +f('fs')) && (!f('fv') || e.ver === f('fv')));
+    const months = {}; for (const e of ev) months[e.d.slice(0, 7)] = (months[e.d.slice(0, 7)] || 0) + 1;
+    const ks = Object.keys(months).sort(); const mx = Math.max(1, ...Object.values(months));
+    document.getElementById('evbars').innerHTML = `<div class="scroll"><div style="display:flex;align-items:flex-end;gap:3px;height:120px;min-width:${ks.length * 22}px">${ks.map(k => `<div title="${esc(k)}: ${months[k]}" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><div style="height:${months[k] / mx * 100}%;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px"></div><div class="small mute" style="text-align:center">${esc(k.slice(2))}</div></div>`).join('')}</div></div>`;
+    document.getElementById('evlist').innerHTML = `<p class="small mute">${ev.length} events</p>` + ev.slice().reverse().map(evRow).join('');
+  };
+  for (const id of ['fp','fc','ft','fs','fv']) document.getElementById(id).onchange = render; render();
+}
+const SEVC = ['', 'var(--neutral)', 'color-mix(in oklab,var(--up) 35%,var(--neutral))', 'color-mix(in oklab,var(--up) 60%,var(--neutral))', 'var(--up)', 'var(--ink)'];
+const evRow = e => `<div class="ev"><div class="d">${esc(e.d)}</div><div><b>${e.sev ? `<span class="sv" style="background:${SEVC[e.sev]}" title="severity ${e.sev}"></span>` : ''}${esc(e.t)}</b><div>${e.p.map(p => `<span class="tag">${esc(p)}</span>`).join('')}<span class="tag">${esc(e.type)}</span><span class="tag">${esc(GEO_NAME[e.c] || e.c)}</span>${e.sev ? `<span class="tag">severity ${e.sev}</span>` : ''}<span class="tag">${esc(LABELS.verification[e.ver] || e.ver)}</span><span class="tag">${esc(LABELS.ai_causality[e.caus] || e.caus)}</span>${e.aw ? '<span class="tag">AI-washing flag</span>' : ''}${e.pr ? '<span class="tag">propaganda flag</span>' : ''}</div><div class="small">${e.src.map(s => `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>`).join(' · ')}</div></div></div>`;
+
+function timeline(){
+  const ev = D.events.filter(e => e.ann || ['regulation','product launch','incident','contract'].includes(e.type));
+  const years = [...new Set(ev.map(e => e.d.slice(0, 4)))].sort().reverse();
+  app.innerHTML = `<div class="wrap"><h1>Key events</h1><p>Model releases, regulation milestones, conflicts and major incidents. Orange markers on the overview chart show landmark events; on pillar pages they show that pillar's own events.</p>
+  ${years.map(y => `<h2 style="margin-top:28px">${y}</h2>${ev.filter(e => e.d.startsWith(y)).reverse().map(evRow).join('')}`).join('')}</div>`;
+}
+
+function compare(){
+  const ids = D.kpis.filter(k => seriesOf(k.id).length).map(k => k.id);
+  app.innerHTML = `<div class="wrap"><h1>Compare</h1><p>Pick a KPI, two geographies and two periods. Only values that exist are compared – nothing is interpolated.</p>
+  <div class="ctrls"><label for="ck">KPI<select id="ck">${ids.map(i => `<option value="${esc(i)}">${esc(i + ' ' + KP[i].name)}</option>`).join('')}</select></label>
+  <label for="cg1">Geography A<select id="cg1"></select></label><label for="cg2">Geography B<select id="cg2"></select></label>
+  <label for="cp">Preset<select id="cp"><option value="post">Pre vs post ChatGPT (≤2022 vs latest)</option><option value="yoy">Year on year (latest)</option><option value="mom">Month on month (latest)</option><option value="custom">Custom</option></select></label>
+  <label for="c1">Period 1<select id="c1"></select></label><label for="c2">Period 2<select id="c2"></select></label></div><div id="cout"></div></div>`;
+  const $ = id => document.getElementById(id);
+  const setK = () => { const ss = seriesOf($('ck').value); const geos = [...new Set(ss.map(s => s.geo + '|' + s.br))];
+    $('cg1').innerHTML = geos.map(g => `<option value="${esc(g)}">${esc((GEO_NAME[g.split('|')[0]] || g.split('|')[0]) + (g.split('|')[1] ? ' – ' + g.split('|')[1] : ''))}</option>`).join('');
+    $('cg2').innerHTML = '<option value="">—</option>' + $('cg1').innerHTML; if (geos[1]) $('cg2').value = geos[1];
+    const per = [...new Set(ss.flatMap(s => s.pts.map(p => p[0])))].sort(); $('c1').innerHTML = $('c2').innerHTML = per.map(p => `<option>${esc(p)}</option>`).join(''); preset(); };
+  const preset = () => { const per = [...$('c1').options].map(o => o.value); if (!per.length) return; const last = per.at(-1); let first = per[0];
+    if ($('cp').value === 'post') first = per.filter(p => p <= '2022-12').at(-1) || per[0];
+    if ($('cp').value === 'yoy') first = per.filter(p => p.slice(0, 4) === String(+last.slice(0, 4) - 1) && (p.length === last.length)).at(-1) || per.at(-2) || first;
+    if ($('cp').value === 'mom') first = per.at(-2) || first;
+    if ($('cp').value !== 'custom') { $('c1').value = first; $('c2').value = last; } out(); };
+  const val = (g, p) => { if (!g) return null; const [geo, br] = g.split('|'); const s = seriesOf($('ck').value).find(s => s.geo === geo && s.br === br); const q = s?.pts.find(q => q[0] === p); return q ? {v: q[1], unit: s.unit, q} : null; };
+  const out = () => { const rows = [$('cg1').value, $('cg2').value].filter(Boolean).map(g => { const a = val(g, $('c1').value), b = val(g, $('c2').value);
+      return `<tr><td>${esc((GEO_NAME[g.split('|')[0]] || g.split('|')[0]) + (g.split('|')[1] ? ' – ' + g.split('|')[1] : ''))}</td><td>${a ? esc(fmt(a.v)) : 'no data'}</td><td>${b ? esc(fmt(b.v)) : 'no data'}</td><td>${a && b ? esc((b.v - a.v >= 0 ? '+' : '') + fmt(b.v - a.v)) + (a.v ? ` (${((b.v - a.v) / Math.abs(a.v) * 100).toFixed(0)}%)` : '') : '—'}</td><td>${esc((a || b)?.unit || '')}</td></tr>`; }).join('');
+    $('cout').innerHTML = `<div class="scroll"><table class="stack"><thead><tr><th>Geography</th><th>${esc($('c1').value)}</th><th>${esc($('c2').value)}</th><th>Change</th><th>Unit</th></tr></thead><tbody>${rows}</tbody></table></div><p class="small mute">Correlation, not causation: a change in a KPI after a date does not show that AI caused it. Labels for each value are on the pillar page.</p>`; };
+  $('ck').onchange = setK; $('cp').onchange = preset; $('cg1').onchange = $('cg2').onchange = out; $('c1').onchange = $('c2').onchange = () => { $('cp').value = 'custom'; out(); }; setK();
+}
+
+function changelog(){
+  app.innerHTML = `<div class="wrap"><h1>What changed</h1><p class="mute">Run ${esc(D.run_id)}. The largest movements between the last two observations of each KPI's main series, weighted towards core KPIs.</p>
+  <ol>${D.changelog.map(c => `<li style="margin:10px 0">${esc(c.text)} <span class="tag">${esc(LABELS.data_type[c.data_type] || c.data_type)}</span><span class="tag">${esc(c.confidence)} confidence</span><span class="tag">${esc(LABELS.ai_causality[c.causality] || c.causality)}</span> <a href="#${esc(KP[c.kpi_id].p.toLowerCase())}">${esc(c.kpi_id)}</a> · <a href="${esc(c.source)}" rel="noopener">source</a></li>`).join('')}</ol>
+  <h2 style="margin-top:28px">Alerts</h2>${D.alerts.length ? `<div class="scroll"><table class="stack"><thead><tr><th>KPI</th><th>Alert</th><th>Detail</th></tr></thead><tbody>${D.alerts.map(a => `<tr><td>${esc(a.kpi_id)}</td><td>${esc(a.kind.replace('_', ' '))}</td><td>${esc(a.detail)}</td></tr>`).join('')}</tbody></table></div>` : '<p>No alerts.</p>'}
+  <h2 style="margin-top:28px">Run log</h2>${D.runs.map(r => `<details><summary>${esc(r.run_id)} · ${esc(r.stage)} · ${r.new_rows} new rows, ${r.revisions} revisions, ${r.sources_failed} sources failed</summary><pre class="small">${esc(JSON.parse(r.log || '[]').join('\n'))}</pre></details>`).join('')}</div>`;
+}
+
+function method(){
+  const glos = Object.entries(LABELS).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${Object.values(v).map(esc).join(', ')}</td></tr>`).join('');
+  app.innerHTML = `<div class="wrap"><h1>Methodology</h1>
+  <h2>Weights</h2><p>Edit and the scores across the dashboard recompute. Your changes are kept in this browser only.</p>
+  <div class="ctrls">${Object.keys(S.pw).map(p => `<label for="w-${p}">${esc(p + ' ' + PN[p])}<input id="w-${p}" type="number" min="0" max="100" step="1" value="${esc(S.pw[p])}" style="width:120px"></label>`).join('')}</div>
+  <div class="ctrls">${Object.keys(S.cm).map(c => `<label for="m-${c}">${esc(c)} confidence × <input id="m-${c}" type="number" min="0" max="1" step="0.1" value="${esc(S.cm[c])}" style="width:110px"></label>`).join('')}
+  <label for="m-core">Core KPI weight<input id="m-core" type="number" min="0" step="1" value="${esc(S.core)}" style="width:110px"></label><label for="m-non">Other KPI weight<input id="m-non" type="number" min="0" step="1" value="${esc(S.non)}" style="width:110px"></label>
+  <button id="reset" type="button">Reset to proposed</button></div><p class="small mute" id="wsum"></p>
+  <h2 style="margin-top:28px">How scores work</h2>
+  <p>Each KPI's main series is reduced to one value per year (the last one published that year; no interpolation or forward-fill). Its change against the baseline – 2022 when observed, otherwise the latest year up to 2022, otherwise the first year observed ("short history") – is taken as a log ratio, capped at ×10, and oriented so that positive means more adverse (risk pillars) or more benefit (P8). In the first scored year, pillar score = 100 × exp(weighted mean), weights = core/other weight × confidence multiplier. Later years are chain-linked: the score moves from the previous scored year by the weighted mean change of the KPIs measured in both years, so changes in which KPIs are available do not move the score. If no comparable set exists the year is re-based and flagged. Each step needs at least ${D.cfg.scoring.min_kpis_per_pillar_year} KPIs in a year, and vendor estimates or news-derived values cannot carry it alone. Neutral, context, ambiguous and event KPIs, and series with a single year, are shown but not scored. The risk index needs ${D.cfg.scoring.min_pillars_risk_index ?? 3} scored pillars in a year and is chain-linked the same way on pillars scored in both years (at least ${D.cfg.scoring.min_common_pillars_risk_link ?? 2}); the benefit index is P8; they are never combined.</p>
+  <h2 style="margin-top:28px">Labels</h2><div class="scroll"><table><tbody>${glos}<tr><td>confidence</td><td>high, medium, low</td></tr><tr><td>indicator timing</td><td>leading, lagging</td></tr><tr><td>severity (events)</td><td>1 minor/isolated · 2 limited harm to individuals or one organisation · 3 significant harm to many people or a sector · 4 serious national-level or large financial impact · 5 loss of life or systemic impact</td></tr></tbody></table></div>
+  <h2 style="margin-top:28px">Country coverage</h2><div class="scroll"><table><thead><tr><th>Pillar</th>${GEOS.map(g => `<th>${esc(GEO_NAME[g])}</th>`).join('')}</tr></thead><tbody>${[...PILLARS, 'C'].map(p => `<tr><td>${esc(p + ' ' + PN[p])}</td>${GEOS.map(g => `<td>${D.kpis.filter(k => k.p === p && (D.coverage[k.id] || '').split(' ').includes(g)).length}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <h2 style="margin-top:28px">KPI catalogue</h2><label for="q" class="label">Search</label><input id="q" type="search" placeholder="e.g. Spain, deepfake, official" style="width:100%;max-width:420px"><div class="scroll" id="cat"></div>
+  <h2 style="margin-top:28px">Data gaps</h2><div class="scroll"><table class="stack"><thead><tr><th>Pillar</th><th>Missing KPI</th><th>Why</th><th>Candidate</th><th>Priority</th></tr></thead><tbody>${D.gaps.map(g => `<tr><td>${esc(g.pillar)}</td><td>${esc(g.missing)}</td><td>${esc(g.why)}</td><td>${esc(g.candidate)}</td><td>${esc(g.priority)}</td></tr>`).join('')}</tbody></table></div>
+  <h2 style="margin-top:28px">Sources</h2><div class="scroll"><table class="stack"><thead><tr><th>Source</th><th>Tier</th><th>Access</th><th>Cadence</th><th>KPIs</th></tr></thead><tbody>${D.sources.map(s => `<tr><td><a href="${esc(s.url)}" rel="noopener">${esc(s.source)}</a></td><td>${esc(s.tier)}</td><td>${esc(s.access)}</td><td>${esc(s.cadence)}</td><td>${esc(s.kpis)}</td></tr>`).join('')}</tbody></table></div>
+  <h2 style="margin-top:28px">Limitations</h2><ul><li>Most AI-specific series start after 2022; the 2019 and pre-ChatGPT baselines are "no data" for many KPIs.</li><li>News-based counts (incidents, deepfakes, lawsuits) track attention as much as harm; they are down-weighted.</li><li>The US publishes the most harm data; countries are compared only on KPIs where each has data.</li><li>Chinese official figures carry a state-source flag; China publishes no AI harm statistics.</li><li>Every narrative line separates evidence, estimate and claim; a change after an event is correlation, not causation.</li></ul></div>`;
+  const recompute = () => { for (const p of Object.keys(S.pw)) S.pw[p] = +document.getElementById('w-' + p).value || 0; for (const c of Object.keys(S.cm)) S.cm[c] = +document.getElementById('m-' + c).value || 0; S.core = +document.getElementById('m-core').value || 0; S.non = +document.getElementById('m-non').value || 0; save(); const r = computeScores().RISK; const ly = Object.keys(r).sort().at(-1); document.getElementById('wsum').textContent = ly ? `Risk index ${ly} with these weights: ${Math.round(r[ly].s)}` : 'No risk index with these weights'; };
+  for (const el of app.querySelectorAll('.ctrls input')) el.oninput = recompute;
+  document.getElementById('reset').onclick = () => { S = structuredClone(DEF); save(); method(); };
+  const cat = () => { const q = document.getElementById('q').value.toLowerCase(); const ks = D.kpis.filter(k => !q || JSON.stringify(k).toLowerCase().includes(q));
+    document.getElementById('cat').innerHTML = `<table class="stack"><thead><tr><th>KPI</th><th>Direction</th><th>Source</th><th>Labels</th><th>Latest (catalogue)</th></tr></thead><tbody>${ks.map(k => `<tr><td><b>${esc(k.id)}</b> ${esc(k.name)}${k.core ? ' · core' : ''}</td><td>${esc(k.dir)}</td><td><a href="${esc(k.url)}" rel="noopener">${esc(k.src)}</a></td><td>${esc(k.dtype)}, ${esc(k.conf)}</td><td>${esc(k.latest)}</td></tr>`).join('')}</tbody></table>`; };
+  document.getElementById('q').oninput = cat; cat(); recompute();
+}
+
+function route(){
+  let h = location.hash.slice(1) || 'overview'; let target = null;
+  if (h.startsWith('kpi-')) { const id = h.slice(4).toUpperCase(); target = h; h = (KP[id]?.p || 'overview').toLowerCase(); if (h === 'c') h = 'context'; }
+  for (const a of document.querySelectorAll('nav a')) { if (a.dataset.h === h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  if (h === 'overview') overview(); else if (/^p\d$/.test(h)) pillarPage(h.toUpperCase()); else if (h === 'context') pillarPage('C');
+  else if (h === 'signals') signals(); else if (h === 'timeline') timeline(); else if (h === 'compare') compare(); else if (h === 'changelog') changelog(); else if (h === 'method') method(); else overview();
+  if (target) requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView()); else window.scrollTo(0, 0);
+}
+document.getElementById('foot').innerHTML = `AI Impact Observatory · run ${esc(D.run_id)} · ${D.kpis.length} KPIs, ${Object.values(D.series).reduce((a, s) => a + s.reduce((b, x) => b + x.pts.length, 0), 0)} observations, ${D.events.length} events. Every value links to its source. Indeed Hiring Lab data CC BY 4.0.`;
+addEventListener('hashchange', route); route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+kpi_id,period,value,unit,geography,breakdown,source_url,data_type,verification,ai_causality,confidence,note
+P1-01,2026-04-07,14245,cumulative incidents & hazards,GLOBAL,,https://oecd.ai/en/incidents/69893,institutional_report,credible_reporting,claimed_cause,medium,Result counter shown on AIM page
+P1-01,2026-07-14,16379,cumulative incidents & hazards,GLOBAL,,https://oecd.ai/en/incidents/15730,institutional_report,credible_reporting,claimed_cause,medium,Result counter shown on AIM page
+P1-01,2026-08-09,16894,cumulative incidents & hazards,GLOBAL,,https://oecd.ai/en/incidents/85731,institutional_report,credible_reporting,claimed_cause,medium,Result counter shown on AIM page
+P1-01,2026-09-23,17846,cumulative incidents & hazards,GLOBAL,,https://oecd.ai/en/incidents/88877,institutional_report,credible_reporting,claimed_cause,medium,Result counter shown on AIM page
+P1-01,2026-10-14,18370,cumulative incidents & hazards,GLOBAL,,https://oecd.ai/en/incidents/359,institutional_report,credible_reporting,claimed_cause,medium,Result counter shown on AIM page
+P1-01,2026-11-10,18935,cumulative incidents & hazards,GLOBAL,,https://www.oecd.ai/en/incidents,institutional_report,credible_reporting,claimed_cause,medium,Result counter shown on AIM page
+P1-01,2026-12-06,19672,cumulative incidents & hazards,GLOBAL,,https://oecd.ai/en/incidents/66582,institutional_report,credible_reporting,claimed_cause,medium,Result counter shown on AIM page
+P1-02,2024,265,incidents per year,GLOBAL,,https://www.thenationalnews.com/news/2025/07/02/when-ai-goes-wrong/,news_derived,credible_reporting,claimed_cause,medium,
+P1-02,2025,346,incidents per year,GLOBAL,,https://techround.co.uk/news/ai-incidents-2025-ai-incident-database/,news_derived,credible_reporting,claimed_cause,medium,Third-party tally of AIID (Cybernews)
+P1-03,2025,57,% of incidents,GLOBAL,,https://airisk.mit.edu/ai-incident-tracker/risk-classification,institutional_report,credible_reporting,claimed_cause,medium,
+P1-04,2024,359,USD m,GLOBAL,,https://surfshark.com/research/chart/deepfake-fraud-losses,vendor_estimate,credible_reporting,confirmed_cause,low,Surfshark compilation (AIID + Resemble)
+P1-04,2025,1280,USD m,GLOBAL,,https://resemble.ai/resources/2025-deepfake-threat-report,vendor_estimate,credible_reporting,confirmed_cause,low,Resemble AI annual report – different vendor from 2024 point (series splice)
+P1-05,2025,517,cumulative crash reports,US,system=ADS,https://www.foley.com/insights/publications/2026/12/autonomous-vehicles-and-advanced-driver-assistance-systems-nhtsa-safety-regulation/,official_statistic,confirmed,suspected,low,Scope of count to verify against raw SGO CSV
+P1-05,2025,787,cumulative crash reports,US,system=L2 ADAS,https://www.foley.com/insights/publications/2026/12/autonomous-vehicles-and-advanced-driver-assistance-systems-nhtsa-safety-regulation/,official_statistic,confirmed,suspected,low,Scope of count to verify against raw SGO CSV
+P1-06,2026-02,58,lawsuits,US,,https://cryptobriefing.com/chatbot-companies-lawsuits-ai-violence-teen-safety/,news_derived,credible_reporting,claimed_cause,low,cumulative; 'At least 58' by early 2026
+P1-07,2026-06,3500,USD m cumulative,GLOBAL,,https://surfshark.com/research/chart/ai-related-fines,vendor_estimate,confirmed,confirmed_cause,medium,10 sanctions on 7 firms since 2022
+P1-09,2026-10,152,lawsuits tracked,US,,https://www.theglobalstatistics.com/ai-lawsuit-statistics-in-us/,news_derived,credible_reporting,claimed_cause,low,cumulative; Aggregator
+P1-10,2026,81,% of children 8-17,UK,,https://www.resultsense.com/news/2026-11-25-ofcom-children-ai-chatbots-survey/,official_statistic,confirmed,correlation_only,high,Tried an AI chatbot in last 6 months (Ofcom)
+P1-10,2026,64,% of adults,UK,group=adults,https://www.resultsense.com/news/2026-11-25-ofcom-children-ai-chatbots-survey/,official_statistic,confirmed,correlation_only,high,Great Britain adults
+P1-11,2026,90,% of young people,FR,,https://cnil.fr/fr/actualites?page=1,institutional_report,credible_reporting,correlation_only,medium,approximate; 'Près de 9 jeunes sur 10' – approximate
+P2-01,2025,22364,complaints,US,measure=complaints,https://www.adamsandreese.com/the-ledger/fbi-releases-2025-internet-crime-report-key-takeaways-for-the-payments-industry,official_statistic,confirmed,claimed_cause,high,
+P2-01,2025,893,USD m losses,US,measure=losses,https://www.bitdefender.com/en-us/blog/hotforsecurity/fbi-cybercrime-losses-21-billion-2025-ai,official_statistic,confirmed,claimed_cause,high,
+P2-02,2024,2770,USD m,US,,https://spycloud.com/blog/fbi-internet-crime-report-2025/,official_statistic,confirmed,correlation_only,high,
+P2-02,2025,3046,USD m,US,,https://dmarcian.com/?p=21750,official_statistic,confirmed,correlation_only,high,
+P2-03,2025,80,% of social-engineering activity,EU,,https://www.infosecurity-magazine.com/news/phishing-dominates-euwide/,institutional_report,claim_by_interested_party,claimed_cause,medium,Lower bound ('over 80%'); global activity relayed by ENISA
+P2-04,2025,60,% of intrusions,EU,,https://www.enisa.europa.eu/news/eu-consistently-targeted-by-diverse-yet-convergent-threat-groups,institutional_report,confirmed,correlation_only,high,Jul 2024–Jun 2025
+P2-05,2018,63,days,GLOBAL,,https://www.snaresolutions.com/the-investigation-window-is-closing/,vendor_estimate,confirmed,suspected,medium,
+P2-05,2023,5,days,GLOBAL,,https://www.techrepublic.com/de/article/threat-actors-mandiant-report-2024/,vendor_estimate,confirmed,suspected,medium,
+P2-05,2025,-7,days,GLOBAL,,https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026?hl=en,vendor_estimate,confirmed,suspected,medium,
+P2-06,2025,31,% of breaches,GLOBAL,,https://www.verizon.com/about/news/breach-industry-wide-dbir-finds,vendor_estimate,confirmed,correlation_only,medium,DBIR 2026 (incidents Nov 2024–Oct 2025)
+P2-07,2025,45,% of employees,GLOBAL,,https://www.verizon.com/about/news/breach-industry-wide-dbir-finds,vendor_estimate,confirmed,confirmed_cause,medium,
+P2-08,2024,1583,CVEs,GLOBAL,,https://trendmicro.com/vinfo/es/security/news/threat-landscape/fault-lines-in-the-ai-ecosystem-trendai-state-of-ai-security-report,vendor_estimate,confirmed,confirmed_cause,medium,
+P2-08,2025,2130,CVEs,GLOBAL,,https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/fault-lines-in-the-ai-ecosystem-trendai-state-of-ai-security-report,vendor_estimate,confirmed,confirmed_cause,medium,
+P2-09,2026-01,5045,CVEs per month,GLOBAL,,https://www.securityweek.com/google-ai-is-changing-the-pace-and-profile-of-vulnerability-discovery/amp/,vendor_estimate,confirmed,suspected,medium,
+P2-09,2026-07,10477,CVEs per month,GLOBAL,,https://www.securityweek.com/google-ai-is-changing-the-pace-and-profile-of-vulnerability-discovery/amp/,vendor_estimate,confirmed,suspected,medium,
+P2-09,2026-08,10740,CVEs per month,GLOBAL,,https://www.securityweek.com/google-ai-is-changing-the-pace-and-profile-of-vulnerability-discovery/amp/,vendor_estimate,confirmed,suspected,medium,
+P2-10,2026-05,6202,vulnerabilities,GLOBAL,,https://www.eweek.com/news/anthropic-mythos-patching-lags/,company_disclosure,claim_by_interested_party,confirmed_cause,low,est. high/critical; Out of 23019 candidate findings
+P2-11,2026-06,1.3,% exploited,GLOBAL,,https://thenextweb.com/news/ai-discovered-vulnerabilities-exploitation-vulncheck-anthropic-ledger,vendor_estimate,confirmed,correlation_only,medium,H1 2026
+P2-13,2025,113,index points,DE,,https://www.cio.de/article/4250659/bsi-it-sicherheitslage-ist-kritisch.html,official_statistic,confirmed,claimed_cause,high,Derived: 170 is +50% on previous period
+P2-13,2026,170,index points,DE,,https://www.cio.de/article/4250659/bsi-it-sicherheitslage-ist-kritisch.html,official_statistic,confirmed,claimed_cause,high,Average Jul 2025–Jun 2026
+P2-14,2025,53,days,DE,,https://silicon-saxony.de/bsi-bsi-jahreslagebericht-cybersicherheitslage-in-deutschland-ist-angespannt-bis-kritisch/,official_statistic,confirmed,suspected,high,Previous reporting period
+P2-14,2026,25,days,DE,,https://silicon-saxony.de/bsi-bsi-jahreslagebericht-cybersicherheitslage-in-deutschland-ist-angespannt-bis-kritisch/,official_statistic,confirmed,suspected,high,Jul 2025–Jun 2026 (Q2 2026: 8 days)
+P2-15,2025,204,incidents,UK,,https://www.expressandstar.com/uk-news/uks-cyber-security-agency-warns-of-sophisticated-threat-from-chinese-hackers-5662110,official_statistic,confirmed,correlation_only,medium,Year to Aug 2025
+P2-15,2026,80,incidents,UK,,https://www.ncsc.gov.uk/collection/annual-review-2026/understanding-threat/incident-management,official_statistic,confirmed,correlation_only,medium,Year to Aug 2026 – definition not restated (possible break)
+P2-16,2025,3586,security events,FR,,https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2025/,official_statistic,confirmed,correlation_only,high,
+P3-01,2025,2887,USD bn,GLOBAL,,https://www.sipri.org/publications/2026/sipri-fact-sheets/trends-world-military-expenditure-2025,institutional_report,confirmed,correlation_only,high,
+P3-02,2026,13.4,USD bn,US,,https://defensescoop.com/2025/06/26/dod-fy26-budget-request-autonomy-unmanned-systems/,official_statistic,confirmed,confirmed_cause,medium,request; FY2026 request – first dedicated AI & autonomy line
+P3-03,2024,27.2,USD bn,GLOBAL,,https://www.defensenews.com/?p=71249,vendor_estimate,confirmed,correlation_only,medium,
+P3-03,2025,49.1,USD bn,GLOBAL,,https://www.defensenews.com/?p=71249,vendor_estimate,confirmed,correlation_only,medium,
+P3-04,2024,166,states in favour,GLOBAL,,https://digitallibrary.un.org/record/4071100,official_statistic,confirmed,correlation_only,high,166-3-15
+P3-04,2025,164,states in favour,GLOBAL,,https://digitallibrary.un.org/record/4095989,official_statistic,confirmed,correlation_only,high,164-6-7
+P3-06,2023-11,47,states,GLOBAL,,https://www.jbsa.mil/News/News/Article/3597476/us-endorses-responsible-ai-measures-for-global-militaries/,official_statistic,confirmed,correlation_only,medium,
+P3-06,2024-03,60,states,GLOBAL,,https://defensescoop.com/?p=100385,official_statistic,credible_reporting,correlation_only,medium,approx.; 'close to 60'
+P4-01,2024,28,incidents,US,,https://surfshark.com/research/chart/election-deepfakes,news_derived,credible_reporting,confirmed_cause,low,
+P4-01,2026-09,34,incidents,US,,https://surfshark.com/research/chart/election-deepfakes,news_derived,credible_reporting,confirmed_cause,low,Jan–Sep; Partial year
+P4-03,2025,540,FIMI cases,EU,,https://android.com.pl/tech/1030029-ai-dezinformacja-raport-ue-fake-news/,official_statistic,credible_reporting,claimed_cause,medium,Via secondary source – verify in EEAS report
+P4-04,2023-11,35.9,% of new articles,GLOBAL,,https://axios.com/2026/05/15/human-vs-ai-written-articles,vendor_estimate,confirmed,correlation_only,low,
+P4-04,2024-11,48,% of new articles,GLOBAL,,https://axios.com/2026/05/15/human-vs-ai-written-articles,vendor_estimate,confirmed,correlation_only,low,
+P4-04,2026-05,50,% of new articles,GLOBAL,,https://axios.com/2026/05/15/human-vs-ai-written-articles,vendor_estimate,confirmed,correlation_only,low,approx.; 'around half'
+P4-05,2026-08,180,organisations,EU,,https://www.helpnetsecurity.com/2026/08/04/eu-ai-act-enforcement/,official_statistic,confirmed,correlation_only,high,lower bound; 'over 180'
+P5-02,2025,54836,job cuts,US,,https://cryptobriefing.com/us-companies-ai-layoffs-november-2026/,institutional_report,claim_by_interested_party,claimed_cause,medium,≈5% of all cuts
+P5-02,2026-11,142393,job cuts,US,,https://cryptobriefing.com/us-companies-ai-layoffs-november-2026/,institutional_report,claim_by_interested_party,claimed_cause,medium,Jan–Nov; ≈21% of all cuts; partial year
+P5-03,2025-08,16,% relative employment gap,US,,https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine,peer_reviewed,confirmed,correlation_only,medium,Ages 22–25
+P5-03,2026-06,19,% relative employment gap,US,,https://digitaleconomy.stanford.edu/news/canariesaug26/,peer_reviewed,confirmed,correlation_only,medium,Ages 22–25
+P5-04,2023,21,% using AI a few times a year+,US,,https://www.aol.com/articles/americans-using-ai-according-gallup-130123164.html,institutional_report,confirmed,correlation_only,high,2023 wording: 'at least occasionally'
+P5-04,2026-01,50,% using AI a few times a year+,US,,https://gallup.com/workplace/704225/rising-adoption-spurs-workplace-changes.aspx,institutional_report,confirmed,correlation_only,high,
+P5-04,2026-08,53,% using AI a few times a year+,US,,https://www.gallup.com/699797/indicator-artificial-intelligence.aspx,institutional_report,confirmed,correlation_only,high,
+P5-05,2025,15.1,% of individuals 16-74,EU,,https://ec.europa.eu/eurostat/web/products-eurostat-news/w/edn-20260210-1,official_statistic,confirmed,correlation_only,high,
+P5-06,2026-02,18,% of employees,US,,https://www.gallup.com/workplace/704225/rising-ai-adoption-spurs-workforce-changes.aspx,institutional_report,confirmed,claimed_cause,medium,
+P5-08,2025,3.3,% of employment,GLOBAL,,https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure,institutional_report,confirmed,correlation_only,high,Highest exposure gradient
+P5-09,2025-06,45,copyright suits,US,,https://www.theglobalstatistics.com/ai-lawsuit-statistics-in-us/,news_derived,credible_reporting,claimed_cause,medium,cumulative
+P5-09,2026-09,140,copyright suits,US,,https://www.theglobalstatistics.com/ai-lawsuit-statistics-in-us/,news_derived,credible_reporting,claimed_cause,medium,cumulative
+P5-11,2026-09,38,% of AI-using firms,UK,,https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/bulletins/businessinsightsandimpactontheukeconomy/8october2026/pdf,official_statistic,confirmed,claimed_cause,high,Admin/clerical roles most affected
+P6-01,2021,7.7,% of enterprises,EU,,https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2,official_statistic,confirmed,correlation_only,high,
+P6-01,2023,8.1,% of enterprises,EU,,https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2,official_statistic,confirmed,correlation_only,high,
+P6-01,2024,13.5,% of enterprises,EU,,https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2,official_statistic,confirmed,correlation_only,high,
+P6-01,2025,20.0,% of enterprises,EU,,https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2,official_statistic,confirmed,correlation_only,high,
+P6-01,2025,26,% of enterprises,DE,,https://ms-aktuell.de/welt/ki-nutzung-unternehmen-24-11-2026/,official_statistic,confirmed,correlation_only,high,Eurostat value for Germany
+P6-02,2024,12.4,% of enterprises 10+,ES,,https://www.adobe.com/es/acrobat/resources/ai-marketing-trends.html,official_statistic,confirmed,correlation_only,high,INE Q1 2024
+P6-02,2025,21.1,% of enterprises 10+,ES,,https://ine.es/dyngs/Prensa/es/ETICCE20241T2025.htm,official_statistic,confirmed,correlation_only,high,INE Q1 2025
+P6-02,2026,33.6,% of enterprises 10+,ES,,https://www.ine.es/dyngs/Prensa/es/ETICCE20251T2026.htm,official_statistic,confirmed,correlation_only,high,INE Q1 2026
+P6-03,2025-12,18,% of firms,US,,https://www.federalreserve.gov/econres/notes/feds-notes/monitoring-ai-adoption-in-the-u-s-economy-20260403.html,official_statistic,confirmed,correlation_only,high,New question wording from Nov 2025
+P6-03,2026-05,19.8,% of firms,US,,https://dig.watch/?p=253780,official_statistic,confirmed,correlation_only,high,
+P6-04,2024,114,USD bn,GLOBAL,,https://news.crunchbase.com/venture/funding-data-third-largest-year-2025/,vendor_estimate,confirmed,correlation_only,medium,
+P6-04,2025,211,USD bn,GLOBAL,,https://news.crunchbase.com/venture/funding-data-third-largest-year-2025/,vendor_estimate,confirmed,correlation_only,medium,
+P6-05,2025,285.9,USD bn,US,,https://hai.stanford.edu/ai-index/2026-ai-index-report?facet=app&mode=dark,institutional_report,confirmed,correlation_only,high,
+P6-05,2025,12.4,USD bn,CN,,https://hai.stanford.edu/ai-index/2026-ai-index-report?facet=app&mode=dark,institutional_report,confirmed,correlation_only,high,Understates Chinese state funds
+P6-06,2025,410,USD bn,US,,https://www.tomshardware.com/uk/tech-industry/big-tech/big-techs-ai-spending-plans-reach-725-billion,company_disclosure,confirmed,correlation_only,high,
+P6-06,2026,725,USD bn,US,,https://www.tomshardware.com/uk/tech-industry/big-tech/big-techs-ai-spending-plans-reach-725-billion,company_disclosure,confirmed,correlation_only,high,guidance; Guidance – not actuals
+P6-08,2025,13,x decline per year,GLOBAL,,https://epoch.ai/publications/the-plunging-price-of-thought,institutional_report,confirmed,confirmed_cause,medium,Average since 2023
+P6-09,2016,12.5,% of S&P 500,US,,https://www.gate.com/post/status/22578317,vendor_estimate,credible_reporting,correlation_only,medium,
+P6-09,2026-06,32.7,% of S&P 500,US,,https://www.gate.com/post/status/22578317,vendor_estimate,confirmed,correlation_only,high,
+P6-09,2026-11,33.7,% of S&P 500,US,,https://www.fool.com/research/magnificent-seven-sp-500/?facet=app&mode=dark,vendor_estimate,confirmed,correlation_only,high,
+P6-10,2023-Q3,57.5,% of cumulative AI compute since 2022,US,,https://fourweekmba.com/ai-us-holds-72-of-the-worlds-ai-chip-compute-up-from-57-5/,institutional_report,confirmed,correlation_only,medium,
+P6-10,2026-Q2,72.2,% of cumulative AI compute since 2022,US,,https://officechai.com/ai/the-uss-share-of-new-compute-has-risen-from-60-in-2024-to-78-in-first-half-of-2026/,institutional_report,confirmed,correlation_only,medium,
+P6-10,2023-Q3,16.1,% of cumulative AI compute since 2022,CN,,https://fourweekmba.com/ai-us-holds-72-of-the-worlds-ai-chip-compute-up-from-57-5/,institutional_report,confirmed,correlation_only,medium,
+P6-10,2026-Q2,9.6,% of cumulative AI compute since 2022,CN,,https://officechai.com/ai/the-uss-share-of-new-compute-has-risen-from-60-in-2024-to-78-in-first-half-of-2026/,institutional_report,confirmed,correlation_only,medium,
+P6-10,2026-Q2,5.1,% of cumulative AI compute since 2022,EU,,https://officechai.com/ai/the-uss-share-of-new-compute-has-risen-from-60-in-2024-to-78-in-first-half-of-2026/,institutional_report,confirmed,correlation_only,medium,
+P6-12,2023-10,12,% of businesses 10+,UK,,https://cms.law/en/gbr/publication/rising-ai-optimism-untapped-potential-the-latest-uk-data-on-ai-adoption,official_statistic,confirmed,correlation_only,high,
+P6-12,2026-06,35,% of businesses 10+,UK,,https://cms.law/en/gbr/publication/rising-ai-optimism-untapped-potential-the-latest-uk-data-on-ai-adoption,official_statistic,confirmed,correlation_only,high,
+P6-13,2023,12,% of enterprises,DE,,https://www.destatis.de/DE/Presse/Pressemitteilungen/2024/11/PD24_444_52911.htm,official_statistic,confirmed,correlation_only,high,
+P6-13,2024,20,% of enterprises,DE,,https://www.destatis.de/DE/Presse/Pressemitteilungen/2024/11/PD24_444_52911.htm,official_statistic,confirmed,correlation_only,high,
+P6-13,2025,26,% of enterprises,DE,,https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_408_52911.html,official_statistic,confirmed,correlation_only,high,
+P6-13,2026,37,% of enterprises,DE,,https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_408_52911.html,official_statistic,confirmed,correlation_only,high,Derived: 26% + 11 pp ('more than one in three')
+P6-14,2024,900,CNY bn,CN,,https://china.huanqiu.com/article/4PXDgOClLDd,official_statistic,claim_by_interested_party,correlation_only,medium,State source – 'over 900bn'
+P6-14,2025,1200,CNY bn,CN,,https://cn.chinadaily.com.cn/a/202608/03/WS6a709e67a310d709c2fc13ec.html,official_statistic,claim_by_interested_party,correlation_only,medium,State source – 'over 1.2tn'
+P6-15,2026-06,250.1,CNY bn,CN,,https://m.gmw.cn/2026-09/30/content_39029042.htm,official_statistic,claim_by_interested_party,correlation_only,medium,H1; 1255 deals in H1 2026
+P6-16,2026-06,2185,EFLOPS,CN,,https://m.thepaper.cn/newsDetail_forward_34171095,official_statistic,claim_by_interested_party,correlation_only,medium,Precision not stated
+P7-01,2024,415,TWh,GLOBAL,,https://www.iea.org/reports/energy-and-ai/executive-summary,institutional_report,confirmed,correlation_only,high,
+P7-01,2025,485,TWh,GLOBAL,,https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary%C2%A0,institutional_report,confirmed,correlation_only,high,
+P7-02,2025,42,TWh,GLOBAL,company=Google,https://www.spglobal.com/energy/en/technology-ai-research-insights/blogs/googles-search-for-power-sustainability-is-yielding-results-but-ai-slows-progress,company_disclosure,confirmed,correlation_only,high,
+P7-03,2025,10.9,bn gallons,GLOBAL,company=Google,https://www.axios.com/2026/06/30/google-ai-boom-emissions-power-use?stream=top,company_disclosure,confirmed,correlation_only,high,
+P7-05,2026-02,6329,MW,ES,,https://www.datacenterdynamics.com/es/noticias/espa%C3%B1a-afronta-22-gw-de-solicitudes-de-centros-de-datos/,official_statistic,confirmed,correlation_only,high,34.2% of demand access granted on transmission grid
+P8-01,2023,226,devices authorised,US,,https://intuitionlabs.ai/articles/fda-approved-ai-medical-devices-list,official_statistic,confirmed,confirmed_cause,high,By decision date (FDA list Sep 2026)
+P8-01,2024,235,devices authorised,US,,https://intuitionlabs.ai/articles/fda-approved-ai-medical-devices-list,official_statistic,confirmed,confirmed_cause,high,
+P8-01,2025,335,devices authorised,US,,https://intuitionlabs.ai/articles/fda-approved-ai-medical-devices-list,official_statistic,confirmed,confirmed_cause,high,
+P8-02,2026,117,assets in human trials,GLOBAL,,https://www.thepharmaletter.com/insights/ai-drug-discoverys-year-of-evidence,peer_reviewed,confirmed,claimed_cause,medium,ASCO 2026 analysis
+P8-03,2026-05,65,% of employees,US,,https://www.gallup.com/699797/indicator-artificial-intelligence.aspx,institutional_report,confirmed,claimed_cause,medium,In AI-implementing organisations
+P9-01,2025,7,months to double,GLOBAL,,https://metr.org/blog/2026-1-29-time-horizon-1-1,institutional_report,confirmed,confirmed_cause,medium,2019–2025 trend (196 days)
+P9-01,2026-11,3.6,months to double,GLOBAL,,https://metr.org/blog/2026-11-20-q4-2026-capability-update/,institutional_report,confirmed,confirmed_cause,medium,Combined TH1.1+TH2 suite
+P9-02,2023,5,% success on hour-long SWE tasks,GLOBAL,,https://www.computerweekly.com/news/366636655/AI-safeguards-improving-says-UK-government-backed-body,official_statistic,confirmed,confirmed_cause,medium,
+P9-02,2025,40,% success on hour-long SWE tasks,GLOBAL,,https://www.computerweekly.com/news/366636655/AI-safeguards-improving-says-UK-government-backed-body,official_statistic,confirmed,confirmed_cause,medium,'more than 40%'
+P9-04,2026-03,25,Elo points spread,GLOBAL,,https://c3.unu.edu/?p=2760,institutional_report,confirmed,correlation_only,medium,top 6 labs
+C-01,2025,32.7,% of individuals 16-74,EU,,https://ec.europa.eu/eurostat/web/products-eurostat-news/w/edn-20260210-1,official_statistic,confirmed,correlation_only,high,
+C-02,2026,40,% using GenAI at least weekly,EU,,https://htn.co.uk/?p=82838,official_statistic,confirmed,correlation_only,high,
+C-05,2025-12,748,services filed,CN,,https://www.thepaper.cn/newsdetail_forward_32368980,official_statistic,confirmed,correlation_only,high,cumulative
+C-05,2026-02,796,services filed,CN,,https://m.gelonghui.com/live/2351960,official_statistic,confirmed,correlation_only,high,cumulative
+C-05,2026-04,868,services filed,CN,,https://tech.ifeng.com/c/8t6IIqPv19w,official_statistic,confirmed,correlation_only,high,cumulative
+C-05,2026-06,988,services filed,CN,,https://m.gmw.cn/2026-07/10/content_1304528476.htm,official_statistic,confirmed,correlation_only,high,cumulative
+C-05,2026-08,1112,services filed,CN,,https://m.bjnews.com.cn/detail/1789387872129240.html,official_statistic,confirmed,correlation_only,high,cumulative
+C-05,2026-10,1245,services filed,CN,,https://www.cnfin.com/hg-lb/detail/20261120/4498428_1.html,official_statistic,confirmed,correlation_only,high,cumulative
+C-06,2025-12,602,million users,CN,,https://www.news.cn/tech/20260302/66c4ab06b6f34f8d806b416b3acc9f0b/c.html,official_statistic,claim_by_interested_party,correlation_only,medium,State source
+C-06,2026-06,700,million users,CN,,https://www.news.cn/20260929/40258c3794684c20ae7867909cdec2ce/c.html,official_statistic,claim_by_interested_party,correlation_only,medium,lower bound; 'Over 700m' – estimated
+P3-04,2026,168,states in favour,GLOBAL,,https://press.un.org/en/2026/ga12813.doc.htm,official_statistic,confirmed,correlation_only,high,168-5-9 (A/C.1/81/L.37; plenary 3 Dec 2026)
+P9-05,2026-06,87.8,% of problems solved,GLOBAL,,https://www.digitalapplied.com/blog/epoch-frontiermath-v2-error-corrected-ai-benchmark-analysis,news_derived,credible_reporting,confirmed_cause,medium,Claude Fable 5 (±5.2) on LM Council (secondary aggregator); v2 released 12 Jun 2026
+P9-05,2026-09,97.6,% of problems solved,GLOBAL,,https://traictory.com/news/2026-10-04-frontiermath-tier-4-perfect-score,vendor_estimate,claim_by_interested_party,confirmed_cause,low,GPT-6 Astra (±2.4); first claimed in OpenAI's own materials
+P9-05,2026-10,100,% of problems solved,GLOBAL,,https://traictory.com/news/2026-10-04-frontiermath-tier-4-perfect-score,institutional_report,credible_reporting,confirmed_cause,medium,GPT-6.1 Sol (max effort) on Epoch leaderboard; no confidence interval printed; benchmark saturated
+P9-06,2026-09-01,3,% of open problems solved,GLOBAL,,https://epoch.ai/latest/announcing-frontiermath-erdos,institutional_report,confirmed,confirmed_cause,high,2 of 68 (GPT-6 Astra; problems 74 and 126); all other tested models 0%
+P8-05,2026-06-30,69,problems solved (cumulative),GLOBAL,,https://papex.org/blog/how-many-erdos-problems-has-ai-solved,news_derived,credible_reporting,confirmed_cause,medium,Papex count of Tao wiki sections 1a–1d (18 AI standalone; 35 with significant human input)
+P8-05,2025-10-10,397,problems solved (cumulative),GLOBAL,solver=all (human and AI),https://papex.org/blog/how-many-erdos-problems-has-ai-solved,news_derived,credible_reporting,correlation_only,medium,erdosproblems.com total via Internet Archive; 1080 problems listed
+P8-05,2026-01-02,451,problems solved (cumulative),GLOBAL,solver=all (human and AI),https://papex.org/blog/how-many-erdos-problems-has-ai-solved,news_derived,credible_reporting,correlation_only,medium,erdosproblems.com total via Internet Archive; 1133 problems listed
+P8-05,2026-07-01,553,problems solved (cumulative),GLOBAL,solver=all (human and AI),https://papex.org/blog/how-many-erdos-problems-has-ai-solved,news_derived,credible_reporting,correlation_only,medium,erdosproblems.com total via Internet Archive; 1217 problems listed
+P8-05,2026-08-05,565,problems solved (cumulative),GLOBAL,solver=all (human and AI),https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/,news_derived,credible_reporting,correlation_only,medium,erdosproblems.com total; 652 open
+P8-05,2026-10-05,586,problems solved (cumulative),GLOBAL,solver=all (human and AI),https://papex.org/blog/how-many-erdos-problems-has-ai-solved,news_derived,credible_reporting,correlation_only,medium,erdosproblems.com total via Internet Archive; 1221 listed; statuses removed 6 Oct 2026
+P6-01,2024,24.7,% of enterprises,BE,,https://www.dhnet.be/dernieres-depeches/2026/12/03/une-entreprise-belge-sur-deux-utilise-lintelligence-artificielle-P7DZLOH76VERFI4AVEUT5HVNQ4/,official_statistic,confirmed,correlation_only,high,Statbel (Eurostat ICT survey); 10+ persons employed
+P6-01,2025,34.5,% of enterprises,BE,,https://www.dhnet.be/dernieres-depeches/2026/12/03/une-entreprise-belge-sur-deux-utilise-lintelligence-artificielle-P7DZLOH76VERFI4AVEUT5HVNQ4/,official_statistic,confirmed,correlation_only,high,Statbel (Eurostat ICT survey); 10+ persons employed; EU 19.95
+P6-01,2026,50.3,% of enterprises,BE,,https://www.dhnet.be/dernieres-depeches/2026/12/03/une-entreprise-belge-sur-deux-utilise-lintelligence-artificielle-P7DZLOH76VERFI4AVEUT5HVNQ4/,official_statistic,confirmed,correlation_only,high,Statbel release 3 Dec 2026 (Eurostat 2026 figure pending); 10+ persons employed
