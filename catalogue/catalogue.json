@@ -402,7 +402,7 @@
    "KPI": "Vulnerabilities (CVEs) in AI software",
    "core": "Y",
    "latest value & date": "2025: 2,130 AI-related CVEs (+34.6% YoY), 4.42% of all CVEs",
-   "baseline value & date": "2024: 1,583 (3.87% of CVEs)",
+   "baseline value & date": "2022: 569 (2.15% of CVEs); 2018: 178; 2024: 1,583 (3.87%)",
    "unit": "CVEs / year",
    "direction": "higher = worse (also reflects more scrutiny)",
    "definition": "CVEs affecting AI/ML frameworks, model serving, LLM apps, agents, MCP servers.",
@@ -593,6 +593,28 @@
    "history available since": "2021",
    "known biases / limitations": "No AI breakdown; 2024 inflated by the Olympics.",
    "value verified in Phase 1": "Y"
+  },
+  {
+   "id": "P2-17",
+   "pillar": "P2 Cybersecurity (b) AI as target",
+   "KPI": "All published CVEs (all software)",
+   "core": "N",
+   "latest value & date": "2025: 48,164 CVEs (+18% on 2024)",
+   "baseline value & date": "2022: 26,491; 2018: 18,672",
+   "unit": "CVEs / year",
+   "direction": "context (not scored) – denominator for P2-08 (AI share of all CVEs)",
+   "definition": "Total number of CVE vulnerability records published per year, all software. Shown to put AI-related CVEs (P2-08) in proportion.",
+   "source name": "TrendAI State of AI Security (AESIR/MIMIR dataset); replicate with NVD API",
+   "source URL": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/fault-lines-in-the-ai-ecosystem-trendai-state-of-ai-security-report",
+   "geography": "Global",
+   "update frequency": "Annual (vendor); NVD continuous",
+   "leading/lagging": "leading",
+   "data_type": "vendor_estimate",
+   "confidence": "medium",
+   "ai_causality (typical)": "correlation_only",
+   "history available since": "2018",
+   "known biases / limitations": "Counts rise with more vendors and researchers issuing CVEs, not only with more insecure software. Yearly totals differ slightly between databases (NVD, CVE.org).",
+   "value verified in Phase 1": "N"
   },
   {
    "id": "P3-01",
@@ -3224,6 +3246,7 @@
   "P6-20": "G",
   "P7-06": "ES",
   "P7-07": "ES",
-  "P7-08": "ES"
+  "P7-08": "ES",
+  "P2-17": "G"
  }
 }
