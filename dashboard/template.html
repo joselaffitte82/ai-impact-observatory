@@ -254,8 +254,9 @@ function lineChart(el, cfg){
       let d = '';
       pts.forEach((p, i) => { d += i ? (s.step ? `H${X(p[0])}V${Y(p[1])}` : `L${X(p[0])},${Y(p[1])}`) : `M${X(p[0])},${Y(p[1])}`; });
       if (cfg.area && pts.length > 1) g += `<path d="${d}V${H - pad.b}H${X(pts[0][0])}Z" fill="${s.color}" fill-opacity=".16"/>`;
-      g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${cfg.area ? 3 : 2}" stroke-linejoin="round" stroke-linecap="round"/>`;
-      if (pts.length < 40) for (const p of pts) g += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${cfg.area ? 5 : 4}" fill="${s.color}" stroke="var(--bg)" stroke-width="2"/>`;
+      g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${cfg.area ? 3 : 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 5"' : ''}/>`;
+      if (s.dash) { const q = pts.at(-1); g += `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="5" fill="var(--bg)" stroke="${s.color}" stroke-width="2.5"/>`; }
+      else if (pts.length < 40) for (const p of pts) g += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${cfg.area ? 5 : 4}" fill="${s.color}" stroke="var(--bg)" stroke-width="2"/>`;
       if (cfg.endLabel) { const q = pts.at(-1); g += `<text x="${X(q[0])}" y="${Y(q[1]) - 14}" text-anchor="${X(q[0]) > W - 60 ? 'end' : 'middle'}" font-size="15" font-weight="800" fill="var(--ink)">${esc(fmt(Math.round(q[1])))}</text>`; }
     }
     g += `<line id="xh" x1="0" x2="0" y1="${pad.t}" y2="${H - pad.b}" stroke="var(--ink)" stroke-opacity=".35" visibility="hidden"/>`;
@@ -267,13 +268,13 @@ function lineChart(el, cfg){
       const evs = (cfg.events || []).filter(e => Math.abs(e.x - xv) < (x1 - x0) / 60);
       if (!rows.length && !evs.length) { tip.hidden = true; svg.querySelector('#xh').setAttribute('visibility', 'hidden'); return; }
       const xl = best ? X(best[0]) : mx; const xh = svg.querySelector('#xh'); xh.setAttribute('x1', xl); xh.setAttribute('x2', xl); xh.setAttribute('visibility', 'visible');
-      tip.innerHTML = rows.map(([s, p]) => `<div><span style="color:${s.color}">●</span> ${esc(s.name)} · <b>${esc(fmt(p[1]))}</b> <span class="mute">${esc(p[2]?.period || '')}</span>${p[2]?.extra ? '<br><span class="mute">' + esc(p[2].extra) + '</span>' : ''}</div>`).join('') + evs.map(e => `<div style="margin-top:4px"><span style="color:var(--acc)">▲</span> ${esc(e.label)}</div>`).join('');
+      tip.innerHTML = rows.map(([s, p]) => `<div><span style="color:${s.color}">●</span> ${esc(s.name)} · <b>${esc(fmt(p[1]))}</b> <span class="mute">${esc(p[2]?.period || '')}</span>${p[2]?.extra ? '<br><span class="mute">' + esc(p[2].extra) + '</span>' : ''}</div>`).join('') + evs.slice(-3).map(e => `<div style="margin-top:4px"><span style="color:var(--acc)">▲</span> ${esc(e.label)}</div>`).join('') + (evs.length > 3 ? `<div class="mute" style="margin-top:4px">+${evs.length - 3} more events · see Timeline</div>` : '');
       tip.hidden = false; const tx = Math.min(xl / W * r.width + 12, r.width - 290); tip.style.left = Math.max(0, tx) + 'px'; tip.style.top = '8px';
     };
     svg.onpointerleave = () => { tip.hidden = true; const xh = svg.querySelector('#xh'); if (xh) xh.setAttribute('visibility', 'hidden'); };
   };
   draw(); const ro = new ResizeObserver(draw); ro.observe(el);
-  if (cfg.series.length > 1) { const lg = document.createElement('div'); lg.className = 'legend'; lg.innerHTML = cfg.series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join(''); el.prepend(lg); }
+  if (cfg.series.length > 1) { const lg = document.createElement('div'); lg.className = 'legend'; lg.innerHTML = cfg.series.map(s => `<span><i style="background:${s.dash ? `repeating-linear-gradient(90deg,${s.color} 0 4px,transparent 4px 7px)` : s.color}"></i>${esc(s.name)}</span>`).join(''); el.prepend(lg); }
 }
 function spark(el, pts, color){
   const W = 120, H = 32; if (pts.length < 2) { el.innerHTML = '<span class="small mute">single data point</span>'; return; }
@@ -372,14 +373,27 @@ function pillarPage(p){
       const ss = seriesOf(el.dataset.k);
       if (!ss.length) { el.innerHTML = '<p class="mute">No data in the store yet – see the catalogue value above and the Gaps list.</p>'; continue; }
       const units = [...new Set(ss.map(s => s.unit))];
-      const use = ss.filter(s => s.unit === units[0] && (GEOS.includes(s.geo) || (s.br && GEO_NAME[s.geo])));
+      const use0 = ss.filter(s => s.unit === units[0] && (GEOS.includes(s.geo) || (s.br && GEO_NAME[s.geo])));
+      const ytdS = use0.filter(s => /year to date/i.test(s.br || ''));
+      const use = ytdS.length && ytdS.length < use0.length ? use0.filter(s => !ytdS.includes(s)) : use0;
       if (use.reduce((a, s) => a + s.pts.length, 0) <= 1) { const s1 = use[0] || ss[0]; const q = s1.pts.at(-1); el.innerHTML = `<p><span class="big">${esc(fmt(q[1]))}</span> <span class="mute">${esc(s1.unit)} · ${esc(GEO_NAME[s1.geo] || s1.geo)} · ${esc(q[0])}</span></p><p class="small mute">Single data point – no trend yet.${units.length > 1 ? ' Other measures in the table below.' : ''}</p>`; continue; }
       const monthly = use.some(s => s.pts.length > 12 && s.pts[0][0].length === 7);
       const sameGeo = use.length > 1 && new Set(use.map(s => s.geo)).size === 1;
-      lineChart(el, {h: 240, from, annual: use.every(s => s.pts.every(q => q[0].length === 4)), events: evMarks(p), series: use.map((s, i) => ({name: (GEO_NAME[s.geo] || s.geo) + (s.br ? ' – ' + s.br : (KP[el.dataset.k]?.main && use.length > 1 ? ' – ' + KP[el.dataset.k].main : '')), color: sameGeo ? PAL[i % PAL.length] : use.findIndex(u => u.geo === s.geo) < i ? 'var(--g-OTHER)' : geoVar(s.geo), step: false,
-        pts: (roll && monthly ? rolling(s.pts, roll) : s.pts).map(q => [px(q[0]), q[1], {period: q[0], extra: [LABELS.data_type[q[2]], q[5] + ' confidence', q[7]].filter(Boolean).join(' · ')}])}))});
+      const series = use.map((s, i) => ({name: (GEO_NAME[s.geo] || s.geo) + (s.br ? ' – ' + s.br : (KP[el.dataset.k]?.main && use.length > 1 ? ' – ' + KP[el.dataset.k].main : '')), color: sameGeo ? PAL[i % PAL.length] : use.findIndex(u => u.geo === s.geo) < i ? 'var(--g-OTHER)' : geoVar(s.geo), step: false,
+        pts: (roll && monthly ? rolling(s.pts, roll) : s.pts).map(q => [px(q[0]), q[1], {period: q[0], extra: [LABELS.data_type[q[2]], q[5] + ' confidence', q[7]].filter(Boolean).join(' · ')}])}));
+      // A "year to date" line continues its annual series as a provisional (dashed) point for the unfinished year.
+      let prov = '';
+      for (const s of (use === use0 ? [] : ytdS)) {
+        const q = s.pts.at(-1), y = q[0].slice(0, 4);
+        const bi = use.findIndex(b => b.geo === s.geo && !b.br && b.pts.every(r => r[0].length === 4)); if (bi < 0) continue;
+        const b = use[bi], last = b.pts.at(-1); if (b.pts.some(r => r[0] === y) || +last[0] >= +y) continue;
+        series.push({name: `${y} so far (to ${q[0]}, provisional)`, color: series[bi].color, dash: true,
+          pts: [[px(last[0]), last[1], {period: last[0]}], [+y + .5, q[1], {period: q[0] + ' (year to date)', extra: [LABELS.data_type[q[2]], q[5] + ' confidence', q[7]].filter(Boolean).join(' · ')}]]});
+        prov = ` · ${y} is provisional: count to ${q[0]}`;
+      }
+      lineChart(el, {h: 240, from, annual: use.every(s => s.pts.every(q => q[0].length === 4)), events: evMarks(p), series});
       if (units.length > 1) el.insertAdjacentHTML('beforeend', `<p class="small mute">Other units in the table below: ${esc(units.slice(1).join(', '))}</p>`);
-      const ann = use.every(s => s.pts.every(q => q[0].length === 4)); if (ann) el.insertAdjacentHTML('beforeend', `<p class="small mute">Annual data, one point per year · last data: ${esc(use.map(s => s.pts.at(-1)[0]).sort().at(-1))}</p>`);
+      const ann = use.every(s => s.pts.every(q => q[0].length === 4)); if (ann) el.insertAdjacentHTML('beforeend', `<p class="small mute">Annual data, one point per year · last full year: ${esc(use.map(s => s.pts.at(-1)[0]).sort().at(-1))}${esc(prov)}</p>`);
     }
   };
   document.getElementById('from').onchange = render; document.getElementById('roll').onchange = render; render();
