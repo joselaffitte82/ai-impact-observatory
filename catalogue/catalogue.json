@@ -1475,6 +1475,72 @@
    "value verified in Phase 1": "Y"
   },
   {
+   "id": "P6-17",
+   "pillar": "P6 Economy & concentration",
+   "KPI": "Market value of leading AI chip companies (Nvidia, TSMC, ASML)",
+   "core": "N",
+   "latest value & date": "12 Dec 2026: Nvidia $3,060bn (end-2025 $4,638bn); TSMC $1,716bn; ASML $506bn",
+   "baseline value & date": "End-2022: Nvidia $364bn; TSMC $386bn; ASML $220bn",
+   "unit": "USD bn",
+   "direction": "context (not scored) – market valuation of the AI hardware layer",
+   "definition": "Stock-market capitalisation of the main listed companies in the AI chip supply chain: Nvidia (US, AI accelerators), TSMC (Taiwan, chip manufacturing) and ASML (EU/Netherlands, lithography). Year-end values; latest value is the most recent close.",
+   "source name": "CompaniesMarketCap (cross-checked with Nasdaq)",
+   "source URL": "https://companiesmarketcap.com/nvidia/marketcap/",
+   "geography": "US (Nvidia), Taiwan (TSMC), EU (ASML)",
+   "update frequency": "Daily (market data); stored at year end",
+   "leading/lagging": "leading",
+   "data_type": "vendor_estimate",
+   "confidence": "medium",
+   "ai_causality (typical)": "correlation_only",
+   "history available since": "2019",
+   "known biases / limitations": "Market value reflects expectations, not realised impact; moves with interest rates and general market sentiment, not only AI. Not all revenue of these firms is AI-related.",
+   "value verified in Phase 1": "N"
+  },
+  {
+   "id": "P6-18",
+   "pillar": "P6 Economy & concentration",
+   "KPI": "Valuation of leading US AI labs (OpenAI, Anthropic)",
+   "core": "N",
+   "latest value & date": "OpenAI $852bn (Mar 2026 round); Anthropic $965bn (May 2026 round)",
+   "baseline value & date": "OpenAI $157bn (Oct 2024); Anthropic $61.5bn (Mar 2025)",
+   "unit": "USD bn",
+   "direction": "context (not scored) – private-market valuation of frontier AI developers",
+   "definition": "Post-money valuation set in each completed funding round or employee share sale of the two largest independent frontier AI labs. Targets and rounds still in negotiation are not recorded.",
+   "source name": "Company announcements and press reports (Anthropic, Fortune, Bloomberg, AP)",
+   "source URL": "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation",
+   "geography": "US",
+   "update frequency": "Irregular (each funding round)",
+   "leading/lagging": "leading",
+   "data_type": "company_disclosure",
+   "confidence": "medium",
+   "ai_causality (typical)": "correlation_only",
+   "history available since": "2024",
+   "known biases / limitations": "Private valuations are set by a few investors, often with preferential terms, and are not market prices. Share sales by employees are not new funding. Rounds are reported with delays and sometimes only by the press.",
+   "value verified in Phase 1": "N"
+  },
+  {
+   "id": "P6-19",
+   "pillar": "P6 Economy & concentration",
+   "KPI": "Valuation of the leading EU AI lab (Mistral AI)",
+   "core": "N",
+   "latest value & date": "Sep 2026: more than €21bn post-money (Series D, €3bn)",
+   "baseline value & date": "Jun 2024: €5.8bn",
+   "unit": "EUR bn",
+   "direction": "context (not scored) – EU sovereignty lens; compare with P6-18",
+   "definition": "Post-money valuation of Mistral AI (France) set in each completed funding round, in euros as reported.",
+   "source name": "Press reports (Bloomberg, The Next Web)",
+   "source URL": "https://thenextweb.com/news/mistral-3bn-series-d-samsung-21bn-valuation",
+   "geography": "France (EU)",
+   "update frequency": "Irregular (each funding round)",
+   "leading/lagging": "leading",
+   "data_type": "news_derived",
+   "confidence": "medium",
+   "ai_causality (typical)": "correlation_only",
+   "history available since": "2024",
+   "known biases / limitations": "Private valuation set by a small group of investors; reported in euros, so compare with US labs only roughly. One firm does not represent the whole EU AI sector.",
+   "value verified in Phase 1": "N"
+  },
+  {
    "id": "P7-01",
    "pillar": "P7 Environment",
    "KPI": "Data-centre electricity consumption (world)",
@@ -2879,6 +2945,24 @@
    "cadence": "Annual",
    "kpis": "P6-01 (BE)",
    "notes": "Belgian part of the Eurostat ICT survey; national release precedes Eurostat"
+  },
+  {
+   "source": "CompaniesMarketCap",
+   "tier": "3 Market data",
+   "url": "https://companiesmarketcap.com/",
+   "access": "Web pages (market capitalisation history)",
+   "cadence": "Daily",
+   "kpis": "P6-17",
+   "notes": "Latest close cross-checked with Nasdaq"
+  },
+  {
+   "source": "AI lab funding announcements and press reports",
+   "tier": "3 Company / press",
+   "url": "https://www.anthropic.com/news",
+   "access": "Company newsrooms; Bloomberg, Fortune, AP, The Next Web",
+   "cadence": "Each funding round",
+   "kpis": "P6-18, P6-19",
+   "notes": "Only completed rounds; targets excluded"
   }
  ],
  "pillars": [
@@ -3018,6 +3102,9 @@
   "C-07": "G",
   "P9-05": "G",
   "P9-06": "G",
-  "P8-05": "G"
+  "P8-05": "G",
+  "P6-17": "US EU",
+  "P6-18": "US",
+  "P6-19": "FR EU"
  }
 }

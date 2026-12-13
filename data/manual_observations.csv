@@ -146,3 +146,38 @@ P8-05,2026-10-05,586,problems solved (cumulative),GLOBAL,solver=all (human and A
 P6-01,2024,24.7,% of enterprises,BE,,https://www.dhnet.be/dernieres-depeches/2026/12/03/une-entreprise-belge-sur-deux-utilise-lintelligence-artificielle-P7DZLOH76VERFI4AVEUT5HVNQ4/,official_statistic,confirmed,correlation_only,high,Statbel (Eurostat ICT survey); 10+ persons employed
 P6-01,2025,34.5,% of enterprises,BE,,https://www.dhnet.be/dernieres-depeches/2026/12/03/une-entreprise-belge-sur-deux-utilise-lintelligence-artificielle-P7DZLOH76VERFI4AVEUT5HVNQ4/,official_statistic,confirmed,correlation_only,high,Statbel (Eurostat ICT survey); 10+ persons employed; EU 19.95
 P6-01,2026,50.3,% of enterprises,BE,,https://www.dhnet.be/dernieres-depeches/2026/12/03/une-entreprise-belge-sur-deux-utilise-lintelligence-artificielle-P7DZLOH76VERFI4AVEUT5HVNQ4/,official_statistic,confirmed,correlation_only,high,Statbel release 3 Dec 2026 (Eurostat 2026 figure pending); 10+ persons employed
+P6-17,2019-12-31,144.0,USD bn,US,Nvidia,https://companiesmarketcap.com/nvidia/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2020-12-31,323.24,USD bn,US,Nvidia,https://companiesmarketcap.com/nvidia/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2021-12-31,735.27,USD bn,US,Nvidia,https://companiesmarketcap.com/nvidia/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2022-12-31,364.18,USD bn,US,Nvidia,https://companiesmarketcap.com/nvidia/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2023-12-31,1223,USD bn,US,Nvidia,https://companiesmarketcap.com/nvidia/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2024-12-31,3288,USD bn,US,Nvidia,https://companiesmarketcap.com/nvidia/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2025-12-31,4638,USD bn,US,Nvidia,https://companiesmarketcap.com/nvidia/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2026-12-12,3060,USD bn,US,Nvidia,https://companiesmarketcap.com/nvidia/marketcap/,vendor_estimate,confirmed,correlation_only,medium,market capitalisation at close 12 Dec 2026; Nasdaq similar
+P6-17,2019-12-31,286.57,USD bn,TW,TSMC,https://companiesmarketcap.com/tsmc/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2020-12-31,488.12,USD bn,TW,TSMC,https://companiesmarketcap.com/tsmc/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2021-12-31,575.93,USD bn,TW,TSMC,https://companiesmarketcap.com/tsmc/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2022-12-31,386.31,USD bn,TW,TSMC,https://companiesmarketcap.com/tsmc/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2023-12-31,539.38,USD bn,TW,TSMC,https://companiesmarketcap.com/tsmc/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2024-12-31,1045,USD bn,TW,TSMC,https://companiesmarketcap.com/tsmc/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2025-12-31,1570,USD bn,TW,TSMC,https://companiesmarketcap.com/tsmc/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2026-12-12,1716,USD bn,TW,TSMC,https://companiesmarketcap.com/tsmc/marketcap/,vendor_estimate,confirmed,correlation_only,medium,market capitalisation at close 12 Dec 2026; Nasdaq similar
+P6-17,2019-12-31,124.0,USD bn,EU,ASML,https://companiesmarketcap.com/asml/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2020-12-31,205.12,USD bn,EU,ASML,https://companiesmarketcap.com/asml/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2021-12-31,325.23,USD bn,EU,ASML,https://companiesmarketcap.com/asml/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2022-12-31,220.27,USD bn,EU,ASML,https://companiesmarketcap.com/asml/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2023-12-31,298.67,USD bn,EU,ASML,https://companiesmarketcap.com/asml/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2024-12-31,280.61,USD bn,EU,ASML,https://companiesmarketcap.com/asml/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2025-12-31,416.38,USD bn,EU,ASML,https://companiesmarketcap.com/asml/marketcap/,vendor_estimate,confirmed,correlation_only,medium,year-end market capitalisation
+P6-17,2026-12-12,506.09,USD bn,EU,ASML,https://companiesmarketcap.com/asml/marketcap/,vendor_estimate,confirmed,correlation_only,medium,market capitalisation at close 12 Dec 2026; Nasdaq similar
+P6-18,2024-10,157,USD bn,US,OpenAI,https://fortune.com/2024/10/02/openai-officially-raises-6-6-billion-funding-deal-157-billion-valuation-sam-altman-thrive-capital/,news_derived,credible_reporting,correlation_only,medium,post-money; $6.6bn primary round
+P6-18,2025-03,300,USD bn,US,OpenAI,https://fourweekmba.com/ai-openais-valuation-path-157b-to-1-25t-then-a-first-cut/,news_derived,credible_reporting,correlation_only,medium,post-money; $40bn primary round
+P6-18,2025-10,500,USD bn,US,OpenAI,https://www.foxbusiness.com/markets/openai-becomes-worlds-most-valuable-private-company-500b-valuation-report,news_derived,credible_reporting,correlation_only,medium,"employee share sale (secondary), not new funding"
+P6-18,2026-03,852,USD bn,US,OpenAI,https://www.bloomberg.com/news/articles/2026-03-31/openai-valued-at-852-billion-after-completing-122-billion-round,news_derived,credible_reporting,correlation_only,medium,post-money; $122bn round; a $1.25tn round was being sought in Dec 2026 (not closed)
+P6-18,2025-03,61.5,USD bn,US,Anthropic,https://fourweekmba.com/anthropic-valuation/,news_derived,credible_reporting,correlation_only,medium,"post-money; Series E, $3.5bn"
+P6-18,2025-09,183,USD bn,US,Anthropic,https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation,company_disclosure,confirmed,correlation_only,medium,"post-money; Series F, $13bn"
+P6-18,2026-02,380,USD bn,US,Anthropic,https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation,company_disclosure,confirmed,correlation_only,medium,"post-money; Series G, $30bn"
+P6-18,2026-05,965,USD bn,US,Anthropic,https://6abc.com/amp/post/anthropic-san-francisco-ai-company-vaults-965-billion-valuation-new-funding-claude-demand-surges/19188579/,news_derived,credible_reporting,correlation_only,medium,post-money; $65bn round (AP)
+P6-19,2024-06,5.8,EUR bn,FR,Mistral AI,https://www.bloomberg.com/news/articles/2024-06-11/mistral-ai-raises-600-million-from-nvidia-samsung-and-vcs,news_derived,credible_reporting,correlation_only,medium,post-money; €600m round
+P6-19,2025-09,11.7,EUR bn,FR,Mistral AI,https://thenextweb.com/news/mistral-3bn-series-d-samsung-21bn-valuation,news_derived,credible_reporting,correlation_only,medium,post-money; Series C €1.7bn led by ASML
+P6-19,2026-09,21,EUR bn,FR,Mistral AI,https://thenextweb.com/news/mistral-3bn-series-d-samsung-21bn-valuation,news_derived,credible_reporting,correlation_only,medium,"post-money, more than €21bn; Series D €3bn led by Samsung"

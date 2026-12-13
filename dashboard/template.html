@@ -139,7 +139,7 @@ const D = JSON.parse(document.getElementById('data').textContent);
 const PN = {P1:'Safety & harm',P2:'Cybersecurity',P3:'Military & security',P4:'Information integrity',P5:'Labour market',P6:'Economy & concentration',P7:'Environment',P8:'Benefits',P9:'Frontier capabilities & safety',C:'Context layer'};
 const PILLARS = ['P1','P2','P3','P4','P5','P6','P7','P9','P8'];
 const GEOS = ['ES','EU','US','CN','DE','FR','BE','UK','GLOBAL'];
-const GEO_NAME = {ES:'Spain',EU:'EU-27',US:'United States',CN:'China',DE:'Germany',FR:'France',BE:'Belgium',UK:'United Kingdom',GLOBAL:'Global',IT:'Italy',NL:'Netherlands',IE:'Ireland'};
+const GEO_NAME = {ES:'Spain',EU:'EU-27',US:'United States',CN:'China',DE:'Germany',FR:'France',BE:'Belgium',UK:'United Kingdom',GLOBAL:'Global',IT:'Italy',NL:'Netherlands',IE:'Ireland',TW:'Taiwan'};
 const LABELS = {
  data_type:{official_statistic:'Official statistic',institutional_report:'Institutional report',peer_reviewed:'Peer-reviewed',company_disclosure:'Company disclosure',vendor_estimate:'Vendor estimate',news_derived:'News-derived'},
  verification:{confirmed:'Confirmed',credible_reporting:'Credible reporting',claim_by_interested_party:'Claim by interested party',unverified:'Unverified'},
@@ -366,7 +366,7 @@ function pillarPage(p){
       const ss = seriesOf(el.dataset.k);
       if (!ss.length) { el.innerHTML = '<p class="mute">No data in the store yet – see the catalogue value above and the Gaps list.</p>'; continue; }
       const units = [...new Set(ss.map(s => s.unit))];
-      const use = ss.filter(s => s.unit === units[0] && (GEOS.includes(s.geo)));
+      const use = ss.filter(s => s.unit === units[0] && (GEOS.includes(s.geo) || (s.br && GEO_NAME[s.geo])));
       if (use.reduce((a, s) => a + s.pts.length, 0) <= 1) { const s1 = use[0] || ss[0]; const q = s1.pts.at(-1); el.innerHTML = `<p><span class="big">${esc(fmt(q[1]))}</span> <span class="mute">${esc(s1.unit)} · ${esc(GEO_NAME[s1.geo] || s1.geo)} · ${esc(q[0])}</span></p><p class="small mute">Single data point – no trend yet.${units.length > 1 ? ' Other measures in the table below.' : ''}</p>`; continue; }
       const monthly = use.some(s => s.pts.length > 12 && s.pts[0][0].length === 7);
       lineChart(el, {h: 240, from, annual: use.every(s => s.pts.every(q => q[0].length === 4)), events: evMarks(p), series: use.map((s, i) => ({name: (GEO_NAME[s.geo] || s.geo) + (s.br ? ' – ' + s.br : (KP[el.dataset.k]?.main && use.length > 1 ? ' – ' + KP[el.dataset.k].main : '')), color: use.findIndex(u => u.geo === s.geo) < i ? 'var(--g-OTHER)' : geoVar(s.geo), step: false,
