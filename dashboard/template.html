@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI impact observatory</title>
 <meta name="claude:search" content="A dashboard that tracks how AI's impact evolves over time across safety, cybersecurity, military use, information integrity, labour, economy, environment, benefits and frontier capabilities. Readers compare pillar scores against a baseline, open KPI time series with sources and confidence labels, filter news signals, and adjust scoring weights. Styled like a newspaper data desk: a dark masthead with a large risk readout and chart, white pages with fine rules, diverging red and blue score bars, one orange signal colour.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect width="64" height="64" rx="14" fill="#0d0f12"/%3E%3Cg transform="translate(6 4) scale(.82)"%3E%3Cmask id="m"%3E%3Crect width="64" height="64" fill="#fff"/%3E%3Cpath d="M34.71,47.70 L50.61,22.25 L45.18,18.86 L29.29,44.30Z" fill="#000"/%3E%3C/mask%3E%0A%3Cpath d="M10,46 A22,22 0 0 1 54,46 Z" fill="#f3f3f0" mask="url(#m)"/%3E%0A%3Crect x="6" y="50" width="52" height="4" rx="2" fill="#f3f3f0"/%3E%0A%3Ccircle cx="48.69" cy="19.29" r="5.2" fill="#ff4f00"/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
@@ -48,7 +49,8 @@ nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--mast);z-index:6}
 nav .row{display:flex;align-items:center;gap:8px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 nav .brand{flex:none;display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:-.01em;padding-right:10px;border-right:1px solid var(--mast-line);margin-right:4px;text-decoration:none;white-space:nowrap}
-nav .brand i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px color-mix(in oklab,var(--acc) 30%,transparent)}
+nav .brand svg{width:26px;height:26px;flex:none;margin-top:-2px}
+nav a.brand{color:var(--mast-ink);border-radius:0;padding-left:0}
 nav .scroll{display:flex;gap:2px;padding:6px 0;scrollbar-width:none}
 nav .scroll::-webkit-scrollbar{display:none}
 nav a{flex:none;padding:10px 11px;border-radius:6px;text-decoration:none;font-size:14.5px;color:var(--mast-mute)}
@@ -56,7 +58,7 @@ nav a:hover{color:var(--mast-ink)}
 nav a[aria-current=page]{color:var(--mast-ink);box-shadow:inset 0 -2px 0 var(--acc)}
 @media(max-width:600px){nav .brand span{display:none}}
 </style>
-<nav aria-label="Pages"><div class="row"><a class="brand" href="#overview"><i></i><span>AI Impact Observatory</span></a><div class="scroll" id="nav"></div></div></nav>
+<nav aria-label="Pages"><div class="row"><a class="brand" href="#overview"><svg viewBox="0 0 64 64" aria-hidden="true"><mask id="aio-m"><rect width="64" height="64" fill="#fff"/><path d="M34.71,47.70 L50.61,22.25 L45.18,18.86 L29.29,44.30Z" fill="#000"/></mask><path d="M10,46 A22,22 0 0 1 54,46 Z" fill="currentColor" mask="url(#aio-m)"/><rect x="6" y="50" width="52" height="4" rx="2" fill="currentColor"/><circle cx="48.69" cy="19.29" r="5.2" fill="var(--acc)"/></svg><span>AI Impact Observatory</span></a><div class="scroll" id="nav"></div></div></nav>
 
 <style>
 #app>.wrap{padding-block:clamp(28px,4vw,56px)}
@@ -147,6 +149,7 @@ const LABELS = {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = v => v == null || isNaN(v) ? '—' : Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en-GB') : (+v.toFixed(2)).toString();
 const geoVar = g => `var(--g-${GEOS.includes(g) ? g : 'OTHER'})`;
+const PAL = ['var(--g-ES)','var(--g-EU)','var(--g-US)','var(--g-UK)','var(--g-CN)','var(--g-DE)','var(--g-FR)','var(--g-BE)'];
 const KP = Object.fromEntries(D.kpis.map(k => [k.id, k]));
 
 // ---------- time axis
@@ -369,7 +372,8 @@ function pillarPage(p){
       const use = ss.filter(s => s.unit === units[0] && (GEOS.includes(s.geo) || (s.br && GEO_NAME[s.geo])));
       if (use.reduce((a, s) => a + s.pts.length, 0) <= 1) { const s1 = use[0] || ss[0]; const q = s1.pts.at(-1); el.innerHTML = `<p><span class="big">${esc(fmt(q[1]))}</span> <span class="mute">${esc(s1.unit)} · ${esc(GEO_NAME[s1.geo] || s1.geo)} · ${esc(q[0])}</span></p><p class="small mute">Single data point – no trend yet.${units.length > 1 ? ' Other measures in the table below.' : ''}</p>`; continue; }
       const monthly = use.some(s => s.pts.length > 12 && s.pts[0][0].length === 7);
-      lineChart(el, {h: 240, from, annual: use.every(s => s.pts.every(q => q[0].length === 4)), events: evMarks(p), series: use.map((s, i) => ({name: (GEO_NAME[s.geo] || s.geo) + (s.br ? ' – ' + s.br : (KP[el.dataset.k]?.main && use.length > 1 ? ' – ' + KP[el.dataset.k].main : '')), color: use.findIndex(u => u.geo === s.geo) < i ? 'var(--g-OTHER)' : geoVar(s.geo), step: false,
+      const sameGeo = use.length > 1 && new Set(use.map(s => s.geo)).size === 1;
+      lineChart(el, {h: 240, from, annual: use.every(s => s.pts.every(q => q[0].length === 4)), events: evMarks(p), series: use.map((s, i) => ({name: (GEO_NAME[s.geo] || s.geo) + (s.br ? ' – ' + s.br : (KP[el.dataset.k]?.main && use.length > 1 ? ' – ' + KP[el.dataset.k].main : '')), color: sameGeo ? PAL[i % PAL.length] : use.findIndex(u => u.geo === s.geo) < i ? 'var(--g-OTHER)' : geoVar(s.geo), step: false,
         pts: (roll && monthly ? rolling(s.pts, roll) : s.pts).map(q => [px(q[0]), q[1], {period: q[0], extra: [LABELS.data_type[q[2]], q[5] + ' confidence', q[7]].filter(Boolean).join(' · ')}])}))});
       if (units.length > 1) el.insertAdjacentHTML('beforeend', `<p class="small mute">Other units in the table below: ${esc(units.slice(1).join(', '))}</p>`);
       const ann = use.every(s => s.pts.every(q => q[0].length === 4)); if (ann) el.insertAdjacentHTML('beforeend', `<p class="small mute">Annual data, one point per year · last data: ${esc(use.map(s => s.pts.at(-1)[0]).sort().at(-1))}</p>`);

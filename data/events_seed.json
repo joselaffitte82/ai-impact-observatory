@@ -1107,5 +1107,26 @@
     "url": "https://www.eunews.it/en/2026/12/11/cybersecurity-the-eu-commission-launches-grand-challenge-to-develop-cutting-edge-european-solutions/"
    }
   ]
+ },
+ {
+  "date": "2026-08-27",
+  "title": "Spain opens consultation on Royal Decree for data centres: EU data residency, 80% hourly renewable supply, efficiency class A",
+  "country": "ES",
+  "sector": "energy",
+  "pillars": [
+   "P7"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Ministerio para la Transformación Digital",
+    "url": "https://digital.gob.es/content/dam/portal-mtdfp/comunicacion/comunicacion_ministro/2026/08/27-08-26/270826NdP.RD%20Centros%20de%20Datos.pdf"
+   }
+  ]
  }
 ]

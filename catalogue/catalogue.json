@@ -1541,6 +1541,28 @@
    "value verified in Phase 1": "N"
   },
   {
+   "id": "P6-20",
+   "pillar": "P6 Economy & concentration",
+   "KPI": "GPU rental price (Nvidia H100 and other AI accelerators)",
+   "core": "N",
+   "latest value & date": "H100: $3.02/GPU-hour (Ornn index, 12 Dec 2026); median of 53 providers $3.72 (week of 7 Dec 2026). A100 $1.98, H200 $4.59, B200 $8.50",
+   "baseline value & date": "H100 $2.00/GPU-hour (Silicon Data index, 9 Dec 2025)",
+   "unit": "USD per GPU-hour",
+   "direction": "context (not scored) – cost of AI compute; falling price = cheaper access",
+   "definition": "Price to rent one AI accelerator (GPU) for one hour from cloud providers. Each line is one index or one GPU model; indexes use different provider sets and methods, so compare trends within a line, not levels across lines.",
+   "source name": "Ornn Compute Price Index (OCPI-H100); GetDeploying GPU price trends; Silicon Data index (via GPUsmith)",
+   "source URL": "https://data.ornn.com/markets/h100-sxm",
+   "geography": "Global",
+   "update frequency": "Daily/weekly (market data); stored monthly",
+   "leading/lagging": "leading",
+   "data_type": "vendor_estimate",
+   "confidence": "medium",
+   "ai_causality (typical)": "correlation_only",
+   "history available since": "2025",
+   "known biases / limitations": "No official price statistic exists. Indexes differ by provider set (on-demand vs contract, number of clouds); spot and long contracts are cheaper. Purchase prices of GPUs are not published by Nvidia.",
+   "value verified in Phase 1": "N"
+  },
+  {
    "id": "P7-01",
    "pillar": "P7 Environment",
    "KPI": "Data-centre electricity consumption (world)",
@@ -1649,6 +1671,72 @@
    "history available since": "2026",
    "known biases / limitations": "Granted capacity ≠ built or consumed; excludes distribution grid. RD 1032/2026 now regulates data centres.",
    "value verified in Phase 1": "Y"
+  },
+  {
+   "id": "P7-06",
+   "pillar": "P7 Environment",
+   "KPI": "Data-centre electricity consumption (Spain)",
+   "core": "N",
+   "latest value & date": "2025: 2.0 TWh (Pb7 Research for Spain DC; 0.8% of national consumption). DNV reported 6 TWh for 2024",
+   "baseline value & date": "2024: 6 TWh (DNV, as cited by Spain DC)",
+   "unit": "TWh",
+   "direction": "context (not scored) – estimates disagree; compare with P7-01 (world)",
+   "definition": "Annual electricity used by colocation and hyperscale data centres in Spain. Two estimates are shown as separate lines because their methods differ.",
+   "source name": "Spain DC Informe Anual 2025 (Pb7 Research); DNV (cited)",
+   "source URL": "https://spaindc.com/wp-content/uploads/2025/09/SpainDC-Informe-Anual-2025_.pdf",
+   "geography": "Spain",
+   "update frequency": "Annual",
+   "leading/lagging": "leading",
+   "data_type": "institutional_report",
+   "confidence": "low",
+   "ai_causality (typical)": "correlation_only",
+   "history available since": "2024",
+   "known biases / limitations": "No official statistic (REE does not publish data-centre demand separately). Industry association estimate; Spain DC itself notes the DNV figure is much higher than its model. Excludes small and enterprise server rooms.",
+   "value verified in Phase 1": "N"
+  },
+  {
+   "id": "P7-07",
+   "pillar": "P7 Environment",
+   "KPI": "Installed IT capacity of data centres (Spain)",
+   "core": "N",
+   "latest value & date": "End-2025: 439 MW (+24% on 2024); projection 2,537 MW by 2030",
+   "baseline value & date": "End-2024: 355 MW",
+   "unit": "MW",
+   "direction": "context (not scored) – capacity built; compare with P7-05 grid access granted",
+   "definition": "IT power capacity installed in colocation and hyperscale data centres of at least 50 kW in Spain.",
+   "source name": "Spain DC Informe Anual 2025 (Pb7 Research)",
+   "source URL": "https://spaindc.com/wp-content/uploads/2025/09/SpainDC-Informe-Anual-2025_.pdf",
+   "geography": "Spain",
+   "update frequency": "Annual",
+   "leading/lagging": "leading",
+   "data_type": "institutional_report",
+   "confidence": "medium",
+   "ai_causality (typical)": "correlation_only",
+   "history available since": "2024",
+   "known biases / limitations": "Industry association data; IT load, not total facility power (cooling adds more). Capacity is not consumption.",
+   "value verified in Phase 1": "N"
+  },
+  {
+   "id": "P7-08",
+   "pillar": "P7 Environment",
+   "KPI": "Number of data centres (Spain)",
+   "core": "N",
+   "latest value & date": "97 commercial data centres of 50 kW+ (Spain DC, 2025); 263 listed incl. projects (Data Center Map, 23 Nov 2026)",
+   "baseline value & date": "—",
+   "unit": "data centres",
+   "direction": "context (not scored)",
+   "definition": "Count of data centres in Spain. Two definitions are shown as separate lines: commercial facilities of at least 50 kW (Spain DC) and all sites listed on Data Center Map, including projects.",
+   "source name": "Spain DC Informe Anual 2025; Data Center Map via Xataka",
+   "source URL": "https://spaindc.com/wp-content/uploads/2025/09/SpainDC-Informe-Anual-2025_.pdf",
+   "geography": "Spain",
+   "update frequency": "Annual / irregular",
+   "leading/lagging": "leading",
+   "data_type": "institutional_report",
+   "confidence": "medium",
+   "ai_causality (typical)": "correlation_only",
+   "history available since": "2025",
+   "known biases / limitations": "No official register yet (the 2026 draft Royal Decree would require reporting for sites over 500 kW). Counts depend strongly on definition; a count says nothing about size.",
+   "value verified in Phase 1": "N"
   },
   {
    "id": "P8-01",
@@ -2963,6 +3051,33 @@
    "cadence": "Each funding round",
    "kpis": "P6-18, P6-19",
    "notes": "Only completed rounds; targets excluded"
+  },
+  {
+   "source": "GPU rental price indexes (Ornn OCPI, GetDeploying, Silicon Data)",
+   "tier": "3 Market data",
+   "url": "https://data.ornn.com/markets/h100-sxm",
+   "access": "Web pages; full history partly behind subscription",
+   "cadence": "Daily / weekly",
+   "kpis": "P6-20",
+   "notes": "Different provider sets; compare within a line"
+  },
+  {
+   "source": "Spain DC – Informe Anual Centros de Datos en España",
+   "tier": "2 Industry association",
+   "url": "https://spaindc.com/wp-content/uploads/2025/09/SpainDC-Informe-Anual-2025_.pdf",
+   "access": "PDF report (Pb7 Research)",
+   "cadence": "Annual",
+   "kpis": "P7-06, P7-07, P7-08",
+   "notes": "Only commercial sites of 50 kW+"
+  },
+  {
+   "source": "Data Center Map",
+   "tier": "3 Directory",
+   "url": "https://www.xataka.com/magnet/mapa-que-muestra-cuantos-centros-datos-hay-espana",
+   "access": "Directory count reported by Xataka",
+   "cadence": "Irregular",
+   "kpis": "P7-08",
+   "notes": "Includes projects"
   }
  ],
  "pillars": [
@@ -3105,6 +3220,10 @@
   "P8-05": "G",
   "P6-17": "US EU",
   "P6-18": "US",
-  "P6-19": "FR EU"
+  "P6-19": "FR EU",
+  "P6-20": "G",
+  "P7-06": "ES",
+  "P7-07": "ES",
+  "P7-08": "ES"
  }
 }
