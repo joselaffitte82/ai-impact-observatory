@@ -1128,5 +1128,30 @@
     "url": "https://digital.gob.es/content/dam/portal-mtdfp/comunicacion/comunicacion_ministro/2026/08/27-08-26/270826NdP.RD%20Centros%20de%20Datos.pdf"
    }
   ]
+ },
+ {
+  "date": "2026-11-13",
+  "title": "CVEs published in 2026 pass 100,000, more than double 2025; VulnCheck attributes most of the surge to AI-assisted vulnerability hunting",
+  "country": "GLOBAL",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "credible_reporting",
+  "ai_causality": "claimed_cause",
+  "sentiment": "neutral",
+  "annotate": true,
+  "sources": [
+   {
+    "name": "The Register",
+    "url": "https://tollbit.theregister.com/security/2026/11/13/this-years-bug-count-just-passed-100k/5309882"
+   },
+   {
+    "name": "CVE tracker (official CVE List)",
+    "url": "https://www.tryelliot.app/cve-tracker/"
+   }
+  ]
  }
 ]

@@ -599,7 +599,7 @@
    "pillar": "P2 Cybersecurity (b) AI as target",
    "KPI": "All published CVEs (all software)",
    "core": "N",
-   "latest value & date": "2025: 48,164 CVEs (+18% on 2024)",
+   "latest value & date": "2026 to 11 Dec: 117,048 CVEs (official CVE List), more than double 2025 (48,164); passed 100,000 on 13 Nov 2026",
    "baseline value & date": "2022: 26,491; 2018: 18,672",
    "unit": "CVEs / year",
    "direction": "context (not scored) – denominator for P2-08 (AI share of all CVEs)",
@@ -613,7 +613,7 @@
    "confidence": "medium",
    "ai_causality (typical)": "correlation_only",
    "history available since": "2018",
-   "known biases / limitations": "Counts rise with more vendors and researchers issuing CVEs, not only with more insecure software. Yearly totals differ slightly between databases (NVD, CVE.org).",
+   "known biases / limitations": "Counts rise with more vendors and researchers issuing CVEs, not only with more insecure software. Yearly totals differ slightly between databases (NVD, CVE.org). 2026 values are year-to-date counts from other trackers (CVE List, VulnCheck), shown as a separate line.",
    "value verified in Phase 1": "N"
   },
   {
