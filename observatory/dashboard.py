@@ -51,7 +51,7 @@ def payload(con, cfg, changes, scores, changelog, alerts, run_id):
         unit, pts = to_metric(unit, pts)
         series[kid].append(dict(geo=geo, br=br, unit=unit, pts=pts))
     ch = {kid: dict(p=c["pillar"], geo=c["geo"], base=c["base"], short=c["short_history"], o=c["orient"],
-                    scored=c["scored"], x={str(y): round(x, 4) for y, x in c["x"].items()},
+                    scored=c["scored"], scorable=c["scorable"], x={str(y): round(x, 4) for y, x in c["x"].items()},
                     weak={str(y): w for y, w in c["weak"].items()}) for kid, c in changes.items()}
     events = []
     for e in con.execute("SELECT * FROM events ORDER BY date"):
@@ -65,7 +65,7 @@ def payload(con, cfg, changes, scores, changelog, alerts, run_id):
     py_scores = [dict(p=p, y=y, s=r["score"], n=r["n"], k=r["kpis"]) for (p, y), r in scores.items()]
     return dict(run_id=run_id, cfg=dict(pillars=cfg["pillar_weights"], scoring=cfg["scoring"], scope=cfg["scope"]),
                 kpis=kpis, series=series, ch=ch, scores=py_scores, events=events, changelog=changelog,
-                alerts=alerts, gaps=cat["gaps"], sources=cat["sources"], coverage=cat["coverage"], runs=runs)
+                alerts=alerts, briefs=(json.loads((ROOT / "data" / "briefs.json").read_text(encoding="utf-8")) if (ROOT / "data" / "briefs.json").exists() else []), gaps=cat["gaps"], sources=cat["sources"], coverage=cat["coverage"], runs=runs)
 
 
 def build(con, cfg, changes, scores, changelog, alerts, run_id):

@@ -1,16 +1,16 @@
 {
  "scope": {
   "focus": [
-   "ES",
    "EU"
   ],
   "comparison": [
+   "ES",
+   "FR",
+   "DE",
+   "BE",
+   "UK",
    "US",
    "CN",
-   "UK",
-   "DE",
-   "FR",
-   "BE",
    "GLOBAL"
   ],
   "start_year": 2019,

@@ -54,6 +54,11 @@ nav .row{display:flex;align-items:center;gap:8px;padding-left:max(5vw,16px,env(s
 nav .brand{flex:none;display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:-.01em;padding-right:10px;border-right:1px solid var(--mast-line);margin-right:4px;text-decoration:none;white-space:nowrap}
 nav .brand svg{width:26px;height:26px;flex:none;margin-top:-2px}
 nav a.brand{color:var(--mast-ink);border-radius:0;padding-left:0}
+nav .reg{flex:none;margin-right:6px}
+nav .reg select{width:auto;max-width:11.5em}
+nav .reg select{min-height:36px;padding:4px 26px 4px 10px;font-size:14px;font-weight:600;background:#1b1e23;color:var(--mast-ink);border:1px solid var(--mast-line);border-radius:6px}
+body:not([data-region=all]) nav .reg select{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 nav .scroll{display:flex;gap:2px;padding:6px 0;scrollbar-width:none}
 nav .scroll::-webkit-scrollbar{display:none}
 nav a{flex:none;padding:10px 11px;border-radius:6px;text-decoration:none;font-size:14.5px;color:var(--mast-mute)}
@@ -61,7 +66,7 @@ nav a:hover{color:var(--mast-ink)}
 nav a[aria-current=page]{color:var(--mast-ink);box-shadow:inset 0 -2px 0 var(--acc)}
 @media(max-width:600px){nav .brand span{display:none}}
 </style>
-<nav aria-label="Pages"><div class="row"><a class="brand" href="#overview"><svg viewBox="0 0 64 64" aria-hidden="true"><mask id="aio-m"><rect width="64" height="64" fill="#fff"/><path d="M34.71,47.70 L50.61,22.25 L45.18,18.86 L29.29,44.30Z" fill="#000"/></mask><path d="M10,46 A22,22 0 0 1 54,46 Z" fill="currentColor" mask="url(#aio-m)"/><rect x="6" y="50" width="52" height="4" rx="2" fill="currentColor"/><circle cx="48.69" cy="19.29" r="5.2" fill="var(--acc)"/></svg><span>AI Impact Observatory</span></a><div class="scroll" id="nav"></div></div></nav>
+<nav aria-label="Pages"><div class="row"><a class="brand" href="#overview"><svg viewBox="0 0 64 64" aria-hidden="true"><mask id="aio-m"><rect width="64" height="64" fill="#fff"/><path d="M34.71,47.70 L50.61,22.25 L45.18,18.86 L29.29,44.30Z" fill="#000"/></mask><path d="M10,46 A22,22 0 0 1 54,46 Z" fill="currentColor" mask="url(#aio-m)"/><rect x="6" y="50" width="52" height="4" rx="2" fill="currentColor"/><circle cx="48.69" cy="19.29" r="5.2" fill="var(--acc)"/></svg><span>AI Impact Observatory</span></a><label class="reg" for="region"><span class="vh">Region</span><select id="region"></select></label><div class="scroll" id="nav"></div></div></nav>
 
 <style>
 #app>.wrap{padding-block:clamp(28px,4vw,56px)}
@@ -95,6 +100,33 @@ nav a[aria-current=page]{color:var(--mast-ink);box-shadow:inset 0 -2px 0 var(--a
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .card{background:var(--card);border-radius:10px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;transition:transform .15s,box-shadow .15s}
 a.card:hover{transform:translateY(-1px);box-shadow:0 0 0 1.5px var(--ink)}
+.card.na{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.card.na h3{color:var(--mute);font-weight:500}
+.regnote{margin:18px 0 0;padding:10px 14px;border-left:3px solid var(--acc);background:var(--card);font-size:14px}
+.covrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;padding:5px 0;text-decoration:none;color:var(--ink);font-size:14px}
+.covbar{position:relative;height:12px}.covbar i,.covbar b{position:absolute;left:0;top:0;bottom:0;border-radius:3px}.covbar i{background:var(--line)}.covbar b{background:var(--acc)}
+.covn{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.brief{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+@media(max-width:860px){.brief{grid-template-columns:minmax(0,1fr)}}
+.finding{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.finding h2{font-size:22px;margin:0 0 6px}.finding p{margin:0 0 8px}
+.fn{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.cotm{position:sticky;top:76px;background:var(--card);border-radius:10px;padding:18px}
+.kit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.kit{grid-template-columns:minmax(0,1fr)}}
+.kit img{width:100%;border-radius:8px;display:block;box-shadow:0 0 0 1px var(--line)}
+.post{white-space:pre-wrap;font:15px/1.5 "Hanken Grotesk",system-ui,sans-serif;background:var(--card);border-radius:10px;padding:16px;margin:0 0 10px;overflow-wrap:anywhere}
+.also{padding-left:18px}.also li{margin:6px 0}
+body.cardmode nav,body.cardmode footer{display:none}
+body.cardmode{background:var(--mast)}
+.card-img{width:1200px;height:627px;padding:40px 56px 30px;display:flex;flex-direction:column}
+.card-img .ci-top{display:flex;justify-content:space-between;align-items:center;color:var(--mast-mute);font-size:18px;font-weight:500}
+.card-img .ci-brand{display:flex;align-items:center;gap:10px;color:var(--mast-ink);font-weight:800;font-size:20px}.card-img .ci-brand svg{width:34px;height:34px}
+.card-img h1{font-size:44px;margin:26px 0 6px;max-width:22em}
+.card-img .ci-sub{color:var(--mast-mute);font-size:18px;margin:0 0 8px}
+.card-img #cchart{flex:1}
+.card-img .ci-foot{display:flex;justify-content:space-between;color:var(--mast-mute);font-size:15px;border-top:1px solid var(--mast-line);padding-top:10px}
+.nodata{padding-left:18px;columns:2 320px;column-gap:32px;font-size:14px}.nodata li{margin:4px 0;break-inside:avoid}
 .card .k{font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
 .card .k b{font-weight:600;color:var(--ink)}
 .card h3{font-size:16px;margin:0;line-height:1.25}
@@ -155,6 +187,38 @@ const geoVar = g => `var(--g-${GEOS.includes(g) ? g : 'OTHER'})`;
 const PAL = ['var(--g-ES)','var(--g-EU)','var(--g-US)','var(--g-UK)','var(--g-CN)','var(--g-DE)','var(--g-FR)','var(--g-BE)'];
 const KP = Object.fromEntries(D.kpis.map(k => [k.id, k]));
 
+// ---------- region filter (All = every geography, as the published scores)
+const GEO_PRIORITY = ['GLOBAL','EU','US','UK','DE','FR','ES','BE','IT','NL','IE','CN'];
+const REGIONS = [['all','All regions'],['europe','Europe'],['us','United States'],['cn','China'],['global','Global figures'],['ES','Spain'],['FR','France'],['DE','Germany'],['BE','Belgium'],['UK','United Kingdom']];
+const REGION_GEOS = {europe:['EU','ES','FR','DE','BE','UK','IT','NL','IE'], us:['US'], cn:['CN'], global:['GLOBAL'], ES:['ES'], FR:['FR'], DE:['DE'], BE:['BE'], UK:['UK']};
+let REGION = 'all';
+try { const r = localStorage.getItem('aio-region'); if (r && REGION_GEOS[r]) REGION = r; } catch (e) {}
+const RG = () => REGION_GEOS[REGION] || null;
+const inRegion = g => !RG() || RG().includes(g);
+const regionName = () => (REGIONS.find(r => r[0] === REGION) || REGIONS[0])[1];
+const CH_CACHE = {};
+function chFor(){ // mirrors observatory/scoring.py kpi_changes, restricted to the region's geographies
+  if (!RG()) return D.ch;
+  if (CH_CACHE[REGION]) return CH_CACHE[REGION];
+  const cap = D.cfg.scoring.log_change_cap, weakT = new Set(['vendor_estimate', 'news_derived']), out = {};
+  for (const [id, c0] of Object.entries(D.ch)) {
+    const geo = GEO_PRIORITY.find(g => RG().includes(g) && (D.series[id] || []).some(s => s.geo === g && !s.br)); if (!geo) continue;
+    const pts = (D.series[id] || []).filter(s => s.geo === geo && !s.br).flatMap(s => s.pts).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+    const ann = {}; for (const q of pts) ann[+q[0].slice(0, 4)] = [q[1], q[0], q[2]];
+    const years = Object.keys(ann).map(Number).sort((a, b) => a - b);
+    const base = ann[2022] ? 2022 : (years.filter(y => y <= 2022).pop() ?? years[0]);
+    const vb = ann[base][0], x = {}, weak = {};
+    for (const y of years) {
+      weak[y] = weakT.has(ann[y][2]); if (y < base || vb === 0) continue;
+      const v = ann[y][0]; let l;
+      if (v > 0 && vb > 0) l = Math.log(v / vb); else l = Math.log(1 + Math.max(-0.9, Math.min(9, (v - vb) / Math.abs(vb))));
+      x[y] = Math.max(-cap, Math.min(cap, l));
+    }
+    out[id] = {...c0, geo, base, x, weak, scored: !!c0.scorable && years.length >= 2};
+  }
+  return CH_CACHE[REGION] = out;
+}
+
 // ---------- time axis
 function px(p){ // period -> decimal year
   const y = +p.slice(0,4);
@@ -177,7 +241,7 @@ function computeScores(){
   const wm = arr => arr.reduce((a, [w, v]) => a + w * v, 0) / arr.reduce((a, [w]) => a + w, 0);
   const minK = D.cfg.scoring.min_kpis_per_pillar_year, vn = D.cfg.scoring.vendor_news_alone_cannot_score;
   const byP = {};
-  for (const [id, c] of Object.entries(D.ch)) {
+  for (const [id, c] of Object.entries(chFor())) {
     if (!c.scored) continue;
     const k = KP[id]; const w = (k.core ? S.core : S.non) * (S.cm[k.conf] ?? 0);
     if (w) (byP[c.p] ??= []).push({id, w, o: c.o, x: c.x, weak: c.weak});
@@ -219,11 +283,11 @@ const linkNote = v => !v || v.s == null ? '' : v.method === 'linked' ? `compared
 // ---------- series helpers
 const seriesOf = id => D.series[id] || [];
 function primary(id){
-  const ss = seriesOf(id); const g = D.ch[id]?.geo;
+  const ss = seriesOf(id).filter(s => inRegion(s.geo)); const g = chFor()[id]?.geo;
   return ss.find(s => s.geo === g && !s.br) || ss.find(s => !s.br) || ss[0];
 }
 function lastTwo(id){ const s = primary(id); if (!s) return []; return s.pts.slice(-2); }
-function freshness(ids){ let d = ''; for (const id of ids) for (const s of seriesOf(id)) for (const p of s.pts) if (p[0] > d) d = p[0]; return d; }
+function freshness(ids){ let d = ''; for (const id of ids) for (const s of seriesOf(id).filter(s => inRegion(s.geo))) for (const p of s.pts) if (p[0] > d) d = p[0]; return d; }
 
 // ---------- SVG charts
 function lineChart(el, cfg){
@@ -284,7 +348,8 @@ function spark(el, pts, color){
   el.classList.add('spk'); el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${path}V${H}H${X(xs[0])}Z" fill="${color}" fill-opacity=".12"/><path d="${path}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
 }
 const toPts = s => s.pts.map(p => [px(p[0]), p[1], {period: p[0], extra: [LABELS.data_type[p[2]], p[5] + ' confidence', p[7]].filter(Boolean).join(' · ')}]);
-const evMarks = pillar => D.events.filter(e => pillar ? e.p.includes(pillar) : e.ann).map(e => ({x: px(e.d), label: e.d + ' – ' + e.t}));
+const evIn = e => !RG() || RG().includes(e.c);
+const evMarks = pillar => D.events.filter(e => evIn(e) && (pillar ? e.p.includes(pillar) : e.ann)).map(e => ({x: px(e.d), label: e.d + ' – ' + e.t}));
 
 // ---------- badges
 const confBadge = c => `<span class="tag" title="Confidence">${esc(c)} confidence</span>`;
@@ -297,14 +362,20 @@ function heatColor(s, benefit){
 }
 
 // ---------- pages
-const PAGES = [['overview','Overview'],...PILLARS.map(p => [p.toLowerCase(), p + ' ' + PN[p]]),['context','Context'],['signals','Signals'],['timeline','Timeline'],['compare','Compare'],['changelog','Changelog'],['method','Methodology']];
+const PAGES = [['overview','Overview'],['brief','Monthly brief'],...PILLARS.map(p => [p.toLowerCase(), p + ' ' + PN[p]]),['context','Context'],['signals','Signals'],['timeline','Timeline'],['compare','Compare'],['changelog','Changelog'],['method','Methodology']];
 document.getElementById('nav').innerHTML = PAGES.map(([h, t]) => `<a href="#${h}" data-h="${h}">${esc(t)}</a>`).join('');
 const app = document.getElementById('app');
+{ const sel = document.getElementById('region');
+  sel.innerHTML = `<option value="all">All regions</option><optgroup label="Areas">${REGIONS.slice(1, 5).map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</optgroup><optgroup label="Countries">${REGIONS.slice(5).map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</optgroup>`;
+  sel.value = REGION;
+  sel.onchange = () => { REGION = sel.value; try { localStorage.setItem('aio-region', REGION); } catch (e) {} document.body.dataset.region = REGION; route(); };
+  document.body.dataset.region = REGION; }
 
 function kpiCard(id){
   const k = KP[id]; const s = primary(id); const [a, b] = lastTwo(id).length === 2 ? lastTwo(id) : [null, lastTwo(id)[0]];
   const chg = a && b && a[1] ? ((b[1] - a[1]) / Math.abs(a[1]) * 100) : null;
-  return `<div class="card"><div class="k"><b>${esc(id)}</b><span>${esc(s ? (GEO_NAME[s.geo] || s.geo) : 'no data')}${k.core ? ' · core' : ''}</span></div><h3>${esc(k.name)}</h3>
+  if (!s && RG()) return `<div class="card na"><div class="k"><b>${esc(id)}</b><span>no data for ${esc(regionName())}</span></div><h3>${esc(k.name)}</h3><div class="small src"><a href="#kpi-${esc(id.toLowerCase())}">open indicator</a></div></div>`;
+  return `<div class="card"><div class="k"><b>${esc(id)}</b><span>${esc(s ? (GEO_NAME[s.geo] || s.geo) : RG() ? 'no data for ' + regionName() : 'no data')}${k.core ? ' · core' : ''}</span></div><h3>${esc(k.name)}</h3>
   ${b ? `<div class="big">${esc(fmt(b[1]))}</div><div class="delta">${esc(s.unit)} · ${esc(b[0])}${chg != null ? ` · ${chg >= 0 ? '+' : ''}${chg.toFixed(0)}% vs ${esc(a[0])}` : ''}</div>` : `<div class="big mute">no data</div><div class="delta">${esc(k.latest).slice(0, 140)}</div>`}
   <div data-spark="${esc(id)}"></div><div>${labelTags(k)}</div>
   <div class="small src"><a href="${esc(k.url)}" rel="noopener">${esc(k.src)}</a> · <a href="#kpi-${esc(id.toLowerCase())}">open series</a></div></div>`;
@@ -314,12 +385,13 @@ function fillSparks(){ for (const el of app.querySelectorAll('[data-spark]')) { 
 function overview(){
   const sc = computeScores(); const ry = Object.keys(sc.RISK).sort(); const ly = ry.at(-1); const r = sc.RISK[ly];
   const by = Object.keys(sc.P8 || {}).filter(y => sc.P8[y].s != null).sort(); const b = by.length ? sc.P8[by.at(-1)] : null;
-  const head = r ? `AI risk pressure is ${Math.round(r.s) >= 100 ? 'above' : 'below'} baseline, on thin data` : 'Not enough data yet for a risk index';
+  const where = RG() ? ' in ' + (['us', 'UK'].includes(REGION) ? 'the ' : '') + regionName() : '';
+  const head = r ? `AI risk pressure${where} is ${Math.round(r.s) >= 100 ? 'above' : 'below'} baseline, on thin data` : `Not enough data yet for a risk index${where}`;
   const years = [...new Set(Object.values(sc).flatMap(o => Object.keys(o)))].sort().filter(y => +y >= 2019);
-  const core = D.kpis.filter(k => k.core);
+  const core = D.kpis.filter(k => k.core).sort((a, b) => !!primary(b.id) - !!primary(a.id));
   const lg = v => Math.max(-2, Math.min(2, Math.log2(v / 100)));
   const prow = p => { const ys = Object.keys(sc[p] || {}).filter(y => sc[p][y].s != null).sort(); const last = ys.at(-1), prev = ys.at(-2); const v = last ? sc[p][last] : null;
-    const ids = D.kpis.filter(k => k.p === p).map(k => k.id); const nsc = ids.filter(i => D.ch[i]?.scored).length; const ben = p === 'P8';
+    const ids = D.kpis.filter(k => k.p === p).map(k => k.id); const nsc = ids.filter(i => chFor()[i]?.scored).length; const ben = p === 'P8';
     let bar = '<span class="na"></span>';
     if (v) { const t = lg(v.s), worse = ben ? -t : t, w = Math.abs(t) / 2 * 50; bar = `<span class="bar" style="${t >= 0 ? 'left:50%' : 'right:50%'};width:max(3px,${w}%);background:${worse > 0 ? 'var(--up)' : 'var(--down)'}"></span>`; }
     const dv = v && prev ? Math.round(v.s - sc[p][prev].s) : null;
@@ -332,7 +404,8 @@ function overview(){
    <h1>${esc(head)}</h1>
    <div class="pair"><div><div class="label">Risk index ${esc(ly || '')}</div><div class="read${r ? '' : ' na'}">${r ? Math.round(r.s) : '—'}</div><div class="small mute" style="margin-top:8px">baseline 100 · ${r ? r.n : 0} of 8 risk pillars, ${r ? Math.round(r.cov * 100) : 0}% of weight${r ? '<br>' + esc(linkNote(r)) : ''}</div></div>
    <div><div class="label">Benefit index ${esc(by.at(-1) || '')}</div><div class="read${b ? '' : ' na'}">${b ? Math.round(b.s) : '—'}</div><div class="small mute" style="margin-top:8px">${b ? 'baseline 100 · ' + b.n + ' KPIs' : 'insufficient data: benefits are under-measured'}</div></div></div>
-  </div><div><div class="label" style="margin-bottom:6px">Risk index by year, baseline 100 · <span style="color:var(--acc)">▮</span> key events</div><div id="heroChart"></div></div></div>
+  </div><div><div class="label" style="margin-bottom:6px">${!ry.length && RG() ? `Data coverage for ${esc(regionName())}` : 'Risk index by year, baseline 100 · <span style="color:var(--acc)">▮</span> key events'}</div><div id="heroChart"></div></div></div>
+  ${RG() ? `<p class="regnote" style="color:var(--ink);background:#16191d">Region: <b>${esc(regionName())}</b>. Scores here use only indicators measured for ${esc(regionName())}, so many pillars cannot be scored: most AI statistics are published only for the US or worldwide. Charts and cards below show every ${esc(regionName())} figure available. Choose “All regions” at the top left for the full picture.</p>` : ''}
   <p class="method-note">The risk index needs at least 3 scored pillars in a year. Year-to-year changes are like-for-like: each year is compared with the previous one only on indicators (and pillars) measured in both, so a series entering or dropping out does not move the score. Shown side by side with benefits, never merged. Above 100 means more adverse than the KPIs' own baseline (2022, or first year observed). Most series start in 2023–2025, so these are short-history readings: check each pillar's coverage before drawing conclusions.</p>
   </div></section>
   <div class="wrap body" style="padding-bottom:clamp(36px,5vw,64px)">
@@ -348,7 +421,11 @@ function overview(){
   <div class="sec"><h2>Core KPIs</h2>${D.alerts.length ? `<p>${D.alerts.length} data alert${D.alerts.length > 1 ? 's' : ''} this run · <a href="#changelog">see Changelog</a></p>` : ''}</div>
   <div class="grid">${core.map(k => kpiCard(k.id)).join('')}</div></div>`;
   fillSparks();
-  lineChart(document.getElementById('heroChart'), {h: 320, ref: 100, annual: true, area: true, endLabel: true, events: evMarks(null),
+  if (!ry.length && RG()) {
+    const cov = [...PILLARS, 'C'].map(p => [p, D.kpis.filter(k => k.p === p && seriesOf(k.id).some(s => inRegion(s.geo))).length, D.kpis.filter(k => k.p === p).length]);
+    const mx = Math.max(1, ...cov.map(c => c[2]));
+    document.getElementById('heroChart').innerHTML = `<p class="small mute" style="margin:0 0 10px">Indicators with ${esc(regionName())} data, by pillar (of all indicators tracked)</p>` + cov.map(([p, n, t]) => `<a class="covrow" href="#${p === 'C' ? 'context' : p.toLowerCase()}"><span>${esc(p === 'C' ? 'Context' : p + ' ' + PN[p])}</span><span class="covbar"><i style="width:${t / mx * 100}%"></i><b style="width:${n / mx * 100}%"></b></span><span class="covn">${n} / ${t}</span></a>`).join('');
+  } else lineChart(document.getElementById('heroChart'), {h: 320, ref: 100, annual: true, area: true, endLabel: true, events: evMarks(null),
     series: [{name: 'Risk index', color: 'var(--acc)', step: false, pts: ry.map(y => [+y + .5, sc.RISK[y].s, {period: y, extra: sc.RISK[y].ids.join(', ') + ' · ' + linkNote(sc.RISK[y])}])},
              ...(by.length ? [{name: 'Benefit index', color: 'var(--down)', pts: by.map(y => [+y + .5, sc.P8[y].s, {period: y}])}] : [])]});
 }
@@ -365,15 +442,17 @@ function pillarPage(p){
   else if (p !== 'C') lineChart(document.getElementById('pchart'), {h: 240, ref: 100, annual: true, area: true, endLabel: true, events: evMarks(p), series: [{name: PN[p], color: 'var(--acc)', pts: ys.filter(y => sc[p][y].s != null).map(y => [+y + .5, sc[p][y].s, {period: y}])}]});
   const render = () => {
     const from = +document.getElementById('from').value, roll = +document.getElementById('roll').value;
-    document.getElementById('kpis').innerHTML = ks.map(k => `<section style="margin:40px 0 0;padding-top:16px;border-top:2px solid var(--ink)" id="kpi-${esc(k.id.toLowerCase())}"><div class="small mute">${esc(k.id)}${k.core ? ' · core' : ''} · ${esc(k.dir)}</div><h2>${esc(k.name)}</h2>
+    const has = k => seriesOf(k.id).some(s => inRegion(s.geo)), ksIn = ks.filter(has), ksOut = ks.filter(k => !has(k));
+    document.getElementById('kpis').innerHTML = (RG() ? `<p class="regnote">Showing data for <b>${esc(regionName())}</b> only. ${ksIn.length} of ${ks.length} indicators have data for it; the others are listed at the end. Choose “All regions” at the top left to see everything.</p>` : '') + ksIn.map(k => `<section style="margin:40px 0 0;padding-top:16px;border-top:2px solid var(--ink)" id="kpi-${esc(k.id.toLowerCase())}"><div class="small mute">${esc(k.id)}${k.core ? ' · core' : ''} · ${esc(k.dir)}</div><h2>${esc(k.name)}</h2>
       <p>${esc(k.def_)}</p><div>${labelTags(k)}</div><div class="chartbox" data-k="${esc(k.id)}"></div>
       <details><summary>Source, labels and limitations</summary><p class="small"><b>Source:</b> <a href="${esc(k.url)}" rel="noopener">${esc(k.src)}</a> · ${esc(k.freq)} · history since ${esc(k.since)}<br><b>Latest (catalogue):</b> ${esc(k.latest)}<br><b>Baseline:</b> ${esc(k.base)}<br><b>Biases / limitations:</b> ${esc(k.bias)}</p>
-      <div class="scroll">${tableOf(k.id)}</div></details></section>`).join('');
+      <div class="scroll">${tableOf(k.id)}</div></details></section>`).join('') + (ksOut.length ? `<section style="margin:40px 0 0;padding-top:16px;border-top:2px solid var(--ink)"><h2>No data for ${esc(regionName())}</h2><ul class="nodata">${ksOut.map(k => `<li><b>${esc(k.id)}</b> ${esc(k.name)} <span class="mute">· available for ${esc([...new Set(seriesOf(k.id).map(s => GEO_NAME[s.geo] || s.geo))].join(', ') || 'none yet')}</span></li>`).join('')}</ul></section>` : '');
     for (const el of document.querySelectorAll('.chartbox')) {
       const ss = seriesOf(el.dataset.k);
       if (!ss.length) { el.innerHTML = '<p class="mute">No data in the store yet – see the catalogue value above and the Gaps list.</p>'; continue; }
       const units = [...new Set(ss.map(s => s.unit))];
-      const use0 = ss.filter(s => s.unit === units[0] && (GEOS.includes(s.geo) || (s.br && GEO_NAME[s.geo])));
+      const ssR = ss.filter(s => inRegion(s.geo)); if (!ssR.length) continue;
+      const use0 = ssR.filter(s => s.unit === units[0] && (GEOS.includes(s.geo) || (s.br && GEO_NAME[s.geo])));
       const ytdS = use0.filter(s => /year to date/i.test(s.br || ''));
       const use = ytdS.length && ytdS.length < use0.length ? use0.filter(s => !ytdS.includes(s)) : use0;
       if (use.reduce((a, s) => a + s.pts.length, 0) <= 1) { const s1 = use[0] || ss[0]; const q = s1.pts.at(-1); el.innerHTML = `<p><span class="big">${esc(fmt(q[1]))}</span> <span class="mute">${esc(s1.unit)} · ${esc(GEO_NAME[s1.geo] || s1.geo)} · ${esc(q[0])}</span></p><p class="small mute">Single data point – no trend yet.${units.length > 1 ? ' Other measures in the table below.' : ''}</p>`; continue; }
@@ -400,14 +479,14 @@ function pillarPage(p){
 }
 function rolling(pts, n){ return pts.map((p, i) => { const w = pts.slice(Math.max(0, i - n + 1), i + 1); return [p[0], w.reduce((a, q) => a + q[1], 0) / w.length, ...p.slice(2)]; }); }
 function tableOf(id){
-  const rows = seriesOf(id).flatMap(s => s.pts.map(p => ({s, p}))).sort((a, b) => a.p[0] < b.p[0] ? 1 : -1).slice(0, 60);
+  const rows = seriesOf(id).filter(s => inRegion(s.geo)).flatMap(s => s.pts.map(p => ({s, p}))).sort((a, b) => a.p[0] < b.p[0] ? 1 : -1).slice(0, 60);
   if (!rows.length) return '';
   return `<table class="stack"><thead><tr><th>Period</th><th>Value</th><th>Unit</th><th>Geography</th><th>Labels</th><th>Source</th></tr></thead><tbody>${rows.map(({s, p}) => `<tr><td>${esc(p[0])}</td><td>${esc(fmt(p[1]))}</td><td>${esc(s.unit)}${s.br ? ' · ' + esc(s.br) : ''}</td><td>${esc(GEO_NAME[s.geo] || s.geo)}</td><td>${esc(LABELS.data_type[p[2]] || p[2])}, ${esc(LABELS.verification[p[3]] || p[3])}, ${esc(LABELS.ai_causality[p[4]] || p[4])}, ${esc(p[5])}${p[7] ? '<br><span class="mute">' + esc(p[7]) + '</span>' : ''}</td><td><a href="${esc(p[6])}" rel="noopener">link</a> <span class="mute">retrieved ${esc(p[8])}</span></td></tr>`).join('')}</tbody></table>`;
 }
 
 function signals(){
   const opts = (key, vals) => `<option value="">All</option>` + vals.map(v => `<option>${esc(v)}</option>`).join('');
-  const uniq = f => [...new Set(D.events.flatMap(f))].filter(Boolean).sort();
+  const uniq = f => [...new Set(D.events.filter(evIn).flatMap(f))].filter(Boolean).sort();
   app.innerHTML = `<div class="wrap"><h1>News & press signals</h1><p>Events measure attention and early warnings, not impact. Stories about the same event are merged into one record with several sources. Claims by parties to a conflict never count toward scores.</p>
   <div class="ctrls">
    <label for="fp">Pillar<select id="fp">${opts('p', uniq(e => e.p))}</select></label>
@@ -420,7 +499,7 @@ function signals(){
   <div id="evlist"></div></div>`;
   const render = () => {
     const f = id => document.getElementById(id).value;
-    const ev = D.events.filter(e => (!f('fp') || e.p.includes(f('fp'))) && (!f('fc') || e.c === f('fc')) && (!f('ft') || e.type === f('ft')) && (!f('fs') || (e.sev || 0) >= +f('fs')) && (!f('fv') || e.ver === f('fv')));
+    const ev = D.events.filter(e => evIn(e) && (!f('fp') || e.p.includes(f('fp'))) && (!f('fc') || e.c === f('fc')) && (!f('ft') || e.type === f('ft')) && (!f('fs') || (e.sev || 0) >= +f('fs')) && (!f('fv') || e.ver === f('fv')));
     const months = {}; for (const e of ev) months[e.d.slice(0, 7)] = (months[e.d.slice(0, 7)] || 0) + 1;
     const ks = Object.keys(months).sort(); const mx = Math.max(1, ...Object.values(months));
     document.getElementById('evbars').innerHTML = `<div class="scroll"><div style="display:flex;align-items:flex-end;gap:3px;height:120px;min-width:${ks.length * 22}px">${ks.map(k => `<div title="${esc(k)}: ${months[k]}" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><div style="height:${months[k] / mx * 100}%;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px"></div><div class="small mute" style="text-align:center">${esc(k.slice(2))}</div></div>`).join('')}</div></div>`;
@@ -432,7 +511,7 @@ const SEVC = ['', 'var(--neutral)', 'color-mix(in oklab,var(--up) 35%,var(--neut
 const evRow = e => `<div class="ev"><div class="d">${esc(e.d)}</div><div><b>${e.sev ? `<span class="sv" style="background:${SEVC[e.sev]}" title="severity ${e.sev}"></span>` : ''}${esc(e.t)}</b><div>${e.p.map(p => `<span class="tag">${esc(p)}</span>`).join('')}<span class="tag">${esc(e.type)}</span><span class="tag">${esc(GEO_NAME[e.c] || e.c)}</span>${e.sev ? `<span class="tag">severity ${e.sev}</span>` : ''}<span class="tag">${esc(LABELS.verification[e.ver] || e.ver)}</span><span class="tag">${esc(LABELS.ai_causality[e.caus] || e.caus)}</span>${e.aw ? '<span class="tag">AI-washing flag</span>' : ''}${e.pr ? '<span class="tag">propaganda flag</span>' : ''}</div><div class="small">${e.src.map(s => `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>`).join(' · ')}</div></div></div>`;
 
 function timeline(){
-  const ev = D.events.filter(e => e.ann || ['regulation','product launch','incident','contract'].includes(e.type));
+  const ev = D.events.filter(e => evIn(e) && (e.ann || ['regulation','product launch','incident','contract'].includes(e.type)));
   const years = [...new Set(ev.map(e => e.d.slice(0, 4)))].sort().reverse();
   app.innerHTML = `<div class="wrap"><h1>Key events</h1><p>Model releases, regulation milestones, conflicts and major incidents. Orange markers on the overview chart show landmark events; on pillar pages they show that pillar's own events.</p>
   ${years.map(y => `<h2 style="margin-top:28px">${y}</h2>${ev.filter(e => e.d.startsWith(y)).reverse().map(evRow).join('')}`).join('')}</div>`;
@@ -472,6 +551,7 @@ function changelog(){
 function method(){
   const glos = Object.entries(LABELS).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${Object.values(v).map(esc).join(', ')}</td></tr>`).join('');
   app.innerHTML = `<div class="wrap"><h1>Methodology</h1>
+  <p class="regnote" style="margin-bottom:24px">The full method is also available as a citable document: <a href="docs/AI-Impact-Observatory-methodology.pdf">Methodology note (PDF, 4 pages)</a>.</p>
   <h2>Weights</h2><p>Edit and the scores across the dashboard recompute. Your changes are kept in this browser only.</p>
   <div class="ctrls">${Object.keys(S.pw).map(p => `<label for="w-${p}">${esc(p + ' ' + PN[p])}<input id="w-${p}" type="number" min="0" max="100" step="1" value="${esc(S.pw[p])}" style="width:120px"></label>`).join('')}</div>
   <div class="ctrls">${Object.keys(S.cm).map(c => `<label for="m-${c}">${esc(c)} confidence × <input id="m-${c}" type="number" min="0" max="1" step="0.1" value="${esc(S.cm[c])}" style="width:110px"></label>`).join('')}
@@ -493,15 +573,66 @@ function method(){
   document.getElementById('q').oninput = cat; cat(); recompute();
 }
 
+// ---------- monthly brief
+function chartOfKpi(id){ // all regions; a 'year to date' line continues its annual series as a provisional point
+  const ss = seriesOf(id); const units = [...new Set(ss.map(s => s.unit))];
+  const use0 = ss.filter(s => s.unit === units[0] && (GEOS.includes(s.geo) || (s.br && GEO_NAME[s.geo])));
+  const ytd = use0.filter(s => /year to date/i.test(s.br || '')); const use = ytd.length && ytd.length < use0.length ? use0.filter(s => !ytd.includes(s)) : use0;
+  const sameGeo = use.length > 1 && new Set(use.map(s => s.geo)).size === 1;
+  const series = use.map((s, i) => ({name: (GEO_NAME[s.geo] || s.geo) + (s.br ? ' – ' + s.br : ''), color: sameGeo ? PAL[i % PAL.length] : use.findIndex(u => u.geo === s.geo) < i ? 'var(--g-OTHER)' : (use.length === 1 ? 'var(--acc)' : geoVar(s.geo)),
+    pts: s.pts.map(q => [px(q[0]), q[1], {period: q[0], extra: [LABELS.data_type[q[2]], q[7]].filter(Boolean).join(' · ')}])}));
+  for (const s of (use === use0 ? [] : ytd)) {
+    const q = s.pts.at(-1), y = q[0].slice(0, 4); const bi = use.findIndex(b => b.geo === s.geo && !b.br && b.pts.every(r => r[0].length === 4)); if (bi < 0) continue;
+    const b = use[bi], last = b.pts.at(-1); if (b.pts.some(r => r[0] === y) || +last[0] >= +y) continue;
+    series.push({name: `${y} so far (to ${q[0]})`, color: series[bi].color, dash: true, pts: [[px(last[0]), last[1], {period: last[0]}], [+y + .5, q[1], {period: q[0] + ' (year to date)'}]]});
+  }
+  return {series, annual: use.every(s => s.pts.every(q => q[0].length === 4))};
+}
+function briefPage(m){
+  const bs = (D.briefs || []).slice().sort((a, b) => a.month < b.month ? 1 : -1);
+  if (!bs.length) { app.innerHTML = `<div class="wrap"><h1>Monthly brief</h1><p>The first brief has not been published yet.</p></div>`; return; }
+  const b = bs.find(x => x.month === m) || bs[0];
+  const st = b.status === 'preview' ? `preview, data to ${b.data_to}` : `published ${b.published}`;
+  app.innerHTML = `<section class="mast"><div class="wrap"><div class="label" style="margin-bottom:10px">Monthly brief · ${esc(b.label)} · ${esc(st)}</div><h1 style="max-width:20em">${esc(b.headline)}</h1></div></section>
+  <div class="wrap body" style="padding-bottom:clamp(36px,5vw,64px)">
+   ${RG() ? `<p class="regnote">The brief covers all regions; the region filter does not apply here.</p>` : ''}
+   <div class="brief">
+    <div class="findings">${b.findings.map((f, i) => `<article class="finding"><div class="fn">${i + 1}</div><div><h2>${esc(f.title)}</h2><p>${esc(f.text)}</p>
+      <p class="small mute">Sources: ${f.sources.map(s => `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>`).join(' · ')}${f.kpis.length ? ' · Indicators: ' + f.kpis.map(k => `<a href="#kpi-${esc(k.toLowerCase())}">${esc(k)}</a>`).join(', ') : ''}</p></div></article>`).join('')}</div>
+    <aside class="cotm"><div class="label">Chart of the month</div><h3 style="font-size:20px;margin:4px 0 2px">${esc(b.chart.title)}</h3><p class="small mute" style="margin:0 0 8px">${esc(b.chart.subtitle)}</p><div id="bchart"></div><p class="small mute">Source: ${esc(b.chart.source)} · <a href="#kpi-${esc(b.chart.kpi.toLowerCase())}">open indicator</a></p></aside>
+   </div>
+   <div class="sec"><h2>For LinkedIn</h2><p>Save the image and paste the text. Replace [link] with the dashboard address.</p></div>
+   <div class="kit"><figure><img src="${esc(b.image)}" alt="${esc(b.chart.title)}" onerror="this.closest('figure').innerHTML='<p class=&quot;small mute&quot;>Image not available in this copy of the page.</p>'"><figcaption class="small mute">Right-click (or press and hold) the image to save it · <a href="${esc(b.image)}" rel="noopener">open full size</a></figcaption></figure>
+    <div><pre class="post" id="post">${esc(b.linkedin)}</pre><button type="button" id="copy">Copy text</button> <span class="small mute" id="copied" aria-live="polite"></span></div></div>
+   <div class="sec"><h2>Also this month</h2></div><ul class="also">${b.changes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+   ${bs.length > 1 ? `<div class="sec"><h2>Earlier briefs</h2></div><ul class="also">${bs.filter(x => x !== b).map(x => `<li><a href="#brief-${esc(x.month)}">${esc(x.label)}</a> – ${esc(x.headline)}</li>`).join('')}</ul>` : ''}
+  </div>`;
+  const c = chartOfKpi(b.chart.kpi); if (c.series.some(x => x.dash)) c.series[0].name = 'Full year';
+  lineChart(document.getElementById('bchart'), {h: 280, annual: c.annual, endLabel: true, series: c.series});
+  document.getElementById('copy').onclick = async () => { const t = document.getElementById('post').textContent; const o = document.getElementById('copied');
+    try { await navigator.clipboard.writeText(t); o.textContent = 'Copied.'; } catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById('post')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); o.textContent = 'Text selected: press Cmd+C or Ctrl+C.'; } };
+}
+function cardPage(m){ // 1200×627 image for LinkedIn, rendered by tools/render_card.js
+  const b = (D.briefs || []).find(x => x.month === m) || (D.briefs || [])[0]; if (!b) return;
+  app.innerHTML = `<section class="mast card-img"><div class="ci-top"><span class="ci-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><mask id="cm"><rect width="64" height="64" fill="#fff"/><path d="M34.71,47.70 L50.61,22.25 L45.18,18.86 L29.29,44.30Z" fill="#000"/></mask><path d="M10,46 A22,22 0 0 1 54,46 Z" fill="currentColor" mask="url(#cm)"/><rect x="6" y="50" width="52" height="4" rx="2" fill="currentColor"/><circle cx="48.69" cy="19.29" r="5.2" fill="var(--acc)"/></svg>AI Impact Observatory</span><span>Chart of the month · ${esc(b.label)}</span></div>
+   <h1>${esc(b.chart.title)}</h1><p class="ci-sub">${esc(b.chart.subtitle)}</p><div id="cchart"></div>
+   <div class="ci-foot"><span>Source: ${esc(b.chart.source)}</span><span>joselaffitte82.github.io/ai-impact-observatory</span></div></section>`;
+  const c = chartOfKpi(b.chart.kpi); if (c.series.some(x => x.dash)) c.series[0].name = 'Full year';
+  lineChart(document.getElementById('cchart'), {h: 300, annual: c.annual, area: c.series.length === 1, endLabel: true, series: c.series});
+}
+
 function route(){
   let h = location.hash.slice(1) || 'overview'; let target = null;
   if (h.startsWith('kpi-')) { const id = h.slice(4).toUpperCase(); target = h; h = (KP[id]?.p || 'overview').toLowerCase(); if (h === 'c') h = 'context'; }
-  for (const a of document.querySelectorAll('nav a')) { if (a.dataset.h === h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
-  if (h === 'overview') overview(); else if (/^p\d$/.test(h)) pillarPage(h.toUpperCase()); else if (h === 'context') pillarPage('C');
+  document.body.classList.toggle('cardmode', h.startsWith('card-'));
+  if (h.startsWith('card-')) { cardPage(h.slice(5)); return; }
+  const navH = h.startsWith('brief') ? 'brief' : h;
+  for (const a of document.querySelectorAll('nav a')) { if (a.dataset.h === navH) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  if (h === 'brief' || h.startsWith('brief-')) briefPage(h.slice(6)); else if (h === 'overview') overview(); else if (/^p\d$/.test(h)) pillarPage(h.toUpperCase()); else if (h === 'context') pillarPage('C');
   else if (h === 'signals') signals(); else if (h === 'timeline') timeline(); else if (h === 'compare') compare(); else if (h === 'changelog') changelog(); else if (h === 'method') method(); else overview();
   if (target) requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView()); else window.scrollTo(0, 0);
 }
-document.getElementById('foot').innerHTML = `AI Impact Observatory · run ${esc(D.run_id)} · ${D.kpis.length} KPIs, ${Object.values(D.series).reduce((a, s) => a + s.reduce((b, x) => b + x.pts.length, 0), 0)} observations, ${D.events.length} events. Every value links to its source. Indeed Hiring Lab data CC BY 4.0.`;
+document.getElementById('foot').innerHTML = `AI Impact Observatory · run ${esc(D.run_id)} · ${D.kpis.length} KPIs, ${Object.values(D.series).reduce((a, s) => a + s.reduce((b, x) => b + x.pts.length, 0), 0)} observations, ${D.events.length} events. Every value links to its source. <a href="docs/AI-Impact-Observatory-methodology.pdf">Methodology note (PDF)</a>. Indeed Hiring Lab data CC BY 4.0.`;
 addEventListener('hashchange', route); route();
 }
 </script>

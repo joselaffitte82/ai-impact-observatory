@@ -25,7 +25,7 @@ import json
 import math
 from collections import defaultdict
 
-GEO_PRIORITY = ["GLOBAL", "EU", "ES", "US", "UK", "DE", "FR", "CN", "BE", "IT", "NL", "IE"]
+GEO_PRIORITY = ["GLOBAL", "EU", "US", "UK", "DE", "FR", "ES", "BE", "IT", "NL", "IE", "CN"]
 WEAK_TYPES = {"vendor_estimate", "news_derived"}
 
 

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>AI Impact Observatory – Methodology note</title>
+<style>
+/*FONTS*/
+@page{size:A4;margin:18mm 18mm 18mm 18mm}
+*{box-sizing:border-box}
+body{font:10.6pt/1.5 HG,Helvetica,Arial,sans-serif;color:#0d0f12;margin:0}
+h1{font-weight:800;font-size:25pt;line-height:1.05;letter-spacing:-.02em;margin:0 0 4pt}
+h2{font-weight:800;font-size:13pt;letter-spacing:-.01em;margin:14pt 0 4pt;padding-top:6pt;border-top:1.5pt solid #0d0f12;break-after:avoid}
+h3{font-weight:500;font-size:10.6pt;margin:8pt 0 2pt;break-after:avoid}
+p{margin:0 0 6pt}ul,ol{margin:0 0 6pt;padding-left:14pt}li{margin:1.5pt 0}
+.mast{display:flex;gap:14pt;align-items:flex-start;padding-bottom:10pt;margin-bottom:6pt}
+.mast svg{width:46pt;height:46pt;flex:none}
+.sub{color:#5a5f67;font-size:10pt}
+.lead{font-size:11.4pt;margin:6pt 0 8pt}
+table{border-collapse:collapse;width:100%;font-size:9.4pt;margin:4pt 0 8pt;break-inside:avoid}
+th,td{text-align:left;vertical-align:top;padding:3.5pt 6pt 3.5pt 0;border-bottom:.6pt solid #d6d7d3}
+th{font-weight:500;color:#5a5f67;border-bottom:1pt solid #0d0f12}
+.f{font-family:HG,monospace;background:#f3f3f1;padding:6pt 8pt;border-radius:3pt;margin:4pt 0 8pt;font-size:9.6pt}
+.box{border-left:2.5pt solid #ff4f00;padding:2pt 0 2pt 9pt;margin:6pt 0 8pt}
+.small{font-size:9pt;color:#5a5f67}
+.two{columns:2;column-gap:18pt}
+.two>*{break-inside:avoid}
+</style></head><body>
+<div class="mast">
+<svg viewBox="0 0 64 64"><mask id="m"><rect width="64" height="64" fill="#fff"/><path d="M34.71,47.70 L50.61,22.25 L45.18,18.86 L29.29,44.30Z" fill="#000"/></mask><path d="M10,46 A22,22 0 0 1 54,46 Z" fill="#0d0f12" mask="url(#m)"/><rect x="6" y="50" width="52" height="4" rx="2" fill="#0d0f12"/><circle cx="48.69" cy="19.29" r="5.2" fill="#ff4f00"/></svg>
+<div><h1>AI Impact Observatory<br>Methodology note</h1><div class="sub">Version 1.0 · 13 December 2026 · José Laffitte</div></div>
+</div>
+
+<p class="lead">The AI Impact Observatory tracks how the impact of artificial intelligence changes over time, using published evidence only. It covers nine areas ("pillars"), takes a European view (the EU as a whole and its member states) and compares it with the United States, the United Kingdom, China and global figures, from 2019 to today. This note explains what is measured, how values are labelled and scored, and where the limits are.</p>
+
+<div class="box"><b>Three principles.</b> Every value links to its source. A value that is not published is recorded as "no data": nothing is estimated, interpolated or carried forward. A change after an event is treated as correlation, not causation, unless the source shows otherwise.</div>
+
+<h2>1. Scope</h2>
+<table><thead><tr><th style="width:12%">Pillar</th><th style="width:30%">Area</th><th>Examples of indicators</th><th style="width:9%">Weight</th></tr></thead><tbody>
+<tr><td>P1</td><td>Safety &amp; harm</td><td>AI incidents logged, deepfake fraud, lawsuits and enforcement</td><td>15</td></tr>
+<tr><td>P2</td><td>Cybersecurity</td><td>AI-related vulnerabilities (CVEs), AI-assisted cybercrime, national cyber agencies' assessments</td><td>15</td></tr>
+<tr><td>P3</td><td>Military &amp; security</td><td>Military AI budgets and contracts, UN votes, drone patents, police facial recognition</td><td>12</td></tr>
+<tr><td>P4</td><td>Information integrity</td><td>Election deepfakes, foreign information manipulation</td><td>12</td></tr>
+<tr><td>P5</td><td>Labour</td><td>AI in job postings, layoffs attributed to AI, early-career employment, freelance demand</td><td>15</td></tr>
+<tr><td>P6</td><td>Economy &amp; concentration</td><td>Enterprise adoption, investment, market concentration, compute, prices</td><td>10</td></tr>
+<tr><td>P7</td><td>Environment</td><td>Data-centre electricity and water use, grid capacity</td><td>8</td></tr>
+<tr><td>P9</td><td>Frontier capabilities &amp; safety</td><td>Benchmark results, task horizons, government model evaluations</td><td>13</td></tr>
+<tr><td>P8</td><td>Benefits</td><td>Approved AI medical devices, AI-discovered drugs in trials, mathematical results</td><td>separate</td></tr>
+</tbody></table>
+<p>A context layer (for example, how many people use generative AI) is shown to help interpret the pillars but is never scored. Weights are the proposed defaults; readers can change them on the dashboard's Methodology page.</p>
+
+<h2>2. How indicators are chosen</h2>
+<ul>
+<li><b>Relevance:</b> the indicator measures an impact of AI, an exposure to it, or a condition for it (such as compute or adoption).</li>
+<li><b>Repeatability:</b> the source publishes, or is likely to publish, comparable values over time. One-off figures are kept as context.</li>
+<li><b>Traceability:</b> each value has a public source page. Official statistics are preferred; institutional reports, peer-reviewed studies, company disclosures, vendor estimates and press figures follow, in that order, and are labelled as such.</li>
+<li><b>Coverage:</b> European and national values are added whenever a source publishes them, so the region filter can compare countries.</li>
+</ul>
+<p>Each indicator has a catalogue entry with its definition, unit, direction (whether higher is worse, better, or neutral), source, update frequency, typical causality, and known biases.</p>
+
+<h2>3. Labels on every value</h2>
+<div class="two">
+<div><h3>Data type</h3><p>Official statistic · Institutional report · Peer-reviewed · Company disclosure · Vendor estimate · News-derived.</p></div>
+<div><h3>Verification</h3><p>Confirmed · Credible reporting · Claim by interested party · Unverified.</p></div>
+<div><h3>AI causality</h3><p>AI confirmed cause · AI claimed cause · AI suspected · Correlation only.</p></div>
+<div><h3>Confidence</h3><p>High · Medium · Low. Vendor and press figures are never high.</p></div>
+</div>
+<p>The store is append-only. A revised figure is added as a new vintage of the same period; the old value is kept. Claims by a party to a conflict, or by a company about itself, are labelled as such and never count alone.</p>
+
+<h2>4. Scoring</h2>
+<h3>Step 1 – one value per year</h3>
+<p>Each scored indicator uses one main series (no breakdown, first available geography in the order Global, EU, US, UK, then individual countries). Its value for a year is the last value published for that year.</p>
+<h3>Step 2 – change against a baseline</h3>
+<p>The baseline is 2022 (the last full year before ChatGPT). If 2022 is missing, the latest year before it is used; if there is none, the first observed year is used and the indicator is flagged "short history".</p>
+<div class="f">x<sub>t</sub> = ln( v<sub>t</sub> / v<sub>baseline</sub> ), capped at ± ln 10</div>
+<p>The sign is oriented so that a positive value means more adverse (risk pillars) or more benefit (P8).</p>
+<h3>Step 3 – weights</h3>
+<p>Core indicators weigh 2 and others 1, multiplied by confidence: high 1.0, medium 0.6, low 0.3. Neutral, context, ambiguous and event indicators, and any series with only one year, are shown but weigh 0.</p>
+<h3>Step 4 – pillar scores, chain-linked</h3>
+<p>In its first scored year, a pillar's score is 100 × exp(weighted mean of x). In later years the score moves from the previous scored year by the weighted mean change of the indicators measured in <i>both</i> years. An indicator entering or leaving the data therefore does not move the score by itself. A year needs at least two indicators, and at least one that is not a vendor or press figure. If no comparable set exists, the year is re-based and flagged.</p>
+<h3>Step 5 – risk index and benefit index</h3>
+<p>The risk index combines the risk pillars with their weights, once at least three pillars are scored in a year, and is chain-linked the same way on pillars scored in both years (at least two). The benefit index is P8 alone. The two are always shown side by side and never merged.</p>
+<div class="box"><b>Reading a score.</b> 100 means the same as the indicators' own baseline. 200 means the weighted indicators are on average about twice their baseline level, in the adverse direction. Scores rest on few indicators with short histories and should be read together with the charts and the coverage shown for each pillar.</div>
+
+<h2>5. Region filter</h2>
+<p>By default the dashboard shows all geographies, as in the scores above. When a region is chosen (Europe, United States, China, global figures, or a single country), the scores are recalculated in the browser with the same rules, using only that region's series. Many pillars cannot be scored for a single country, because most AI statistics are published only for the US or worldwide; the page then shows how many indicators the region has in each pillar.</p>
+
+<h2>6. Events and news signals</h2>
+<p>Events (incidents, regulation, contracts, model releases, studies) are recorded with date, country, pillars, type, severity, verification and causality, and every source. Severity follows a five-step rubric: 1 minor or isolated; 2 limited harm to individuals or one organisation; 3 significant harm to many people or a sector; 4 serious national-level or large financial impact; 5 loss of life or systemic impact. Reports of the same event are merged. Layoffs attributed to AI without evidence carry an "AI-washing" flag. Events show attention and early warnings; they are not scored. Military entries cover policy, deployment, contracts and impact only.</p>
+
+<h2>7. Updates</h2>
+<p>A daily update scans news in English, Spanish, French, German and Dutch, checks the sources in the catalogue for new values, refreshes recurring series (for example the year-to-date count of published CVEs), validates the data, recomputes the scores and republishes the dashboard. A monthly brief summarises the main changes. The full run log, new values, revisions, failed sources and data-quality alerts (stale sources, unusual jumps, unit mismatches) are shown on the Changelog page.</p>
+
+<h2>8. Main limitations</h2>
+<ul>
+<li>Most AI-specific series start after 2022, so many baselines are short and pre-ChatGPT values are often "no data".</li>
+<li>Counts of incidents, deepfakes or lawsuits track attention and reporting as much as harm.</li>
+<li>The United States publishes the most harm data; countries are compared only on indicators where each has data.</li>
+<li>Vendor and press figures (market values, private valuations, prices) are less reliable and are mostly shown as context.</li>
+<li>Benefits are under-measured, so the benefit index is often not available. This is a gap in the evidence, not a finding that benefits are small.</li>
+<li>Chinese official figures are flagged as state sources; China publishes no AI harm statistics.</li>
+</ul>
+
+<h2>9. Corrections, data and citation</h2>
+<p>Errors can be reported to the author; corrections are added as new vintages and noted in the Changelog, never silently overwritten. The code, catalogue and data are published in the project repository (github.com/joselaffitte82/ai-impact-observatory). Third-party data remain under their own terms; Indeed Hiring Lab data are CC BY 4.0.</p>
+<p class="small"><b>Suggested citation:</b> Laffitte, J. (2026). <i>AI Impact Observatory</i> [dataset and dashboard]. https://joselaffitte82.github.io/ai-impact-observatory/</p>
+</body></html>

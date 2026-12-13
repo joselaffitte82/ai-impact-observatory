@@ -1,0 +1,107 @@
+[
+ {
+  "month": "2026-12",
+  "label": "December 2026",
+  "status": "preview",
+  "data_to": "2026-12-13",
+  "published": "2026-12-13",
+  "headline": "Software vulnerabilities more than doubled in 2026, as Europe's firms adopt AI fast and new safety rules arrive",
+  "findings": [
+   {
+    "title": "Published vulnerabilities more than doubled",
+    "text": "117,048 CVEs were published in 2026 up to 11 December, against 48,164 in the whole of 2025. Vulnerabilities in AI software itself rose almost fourfold since 2022 (569 to 2,130 in 2025, 4.4% of all CVEs). The security firm VulnCheck says AI tools that hunt for bugs drive most of the surge; that is a claim, not yet shown. In the same week, suspected AI-assisted attacks hit unemployment and payroll systems in at least 17 US states.",
+    "kpis": [
+     "P2-17",
+     "P2-08"
+    ],
+    "sources": [
+     {
+      "name": "CVE tracker (official CVE List)",
+      "url": "https://www.tryelliot.app/cve-tracker/"
+     },
+     {
+      "name": "Trend Micro, State of AI Security",
+      "url": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/fault-lines-in-the-ai-ecosystem-trendai-state-of-ai-security-report"
+     },
+     {
+      "name": "The Register",
+      "url": "https://tollbit.theregister.com/security/2026/11/13/this-years-bug-count-just-passed-100k/5309882"
+     },
+     {
+      "name": "AP via NY1",
+      "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/10/us-labor-department-says-its-investigating-ai-attacks-that-hit-state-unemployment-systems"
+     }
+    ]
+   },
+   {
+    "title": "European firms are adopting AI fast, and unevenly",
+    "text": "Half of Belgian firms with 10+ employees used AI in 2026 (50.3%), against 37% in Germany and 33.6% in Spain (early 2026); France was at 18% in 2025. The EU average was 20% in 2025, and Eurostat's 2026 figure is due on 15 December. In the US, 24.2% of businesses used AI in October 2026, on a broader definition that includes small firms, so the two are not directly comparable.",
+    "kpis": [
+     "P6-01",
+     "P6-13",
+     "P6-02",
+     "P6-03"
+    ],
+    "sources": [
+     {
+      "name": "Statbel via DH",
+      "url": "https://www.dhnet.be/dernieres-depeches/2026/12/03/une-entreprise-belge-sur-deux-utilise-lintelligence-artificielle-P7DZLOH76VERFI4AVEUT5HVNQ4/"
+     },
+     {
+      "name": "Destatis",
+      "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_408_52911.html"
+     },
+     {
+      "name": "INE",
+      "url": "https://www.ine.es/dyngs/Prensa/es/ETICCE20251T2026.htm"
+     },
+     {
+      "name": "INSEE",
+      "url": "https://www.insee.fr/en/statistiques/9031103"
+     },
+     {
+      "name": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2"
+     }
+    ]
+   },
+   {
+    "title": "New safety rules and self-restraint arrived in the same weeks",
+    "text": "On 2 December the EU AI Act's ban on AI-generated non-consensual intimate images began to apply, together with mandatory marking of synthetic content. On 10 December the UK AI Security Institute published three draft voluntary safety standards, and Anthropic delayed its next frontier training run after raising its own risk rating for automated AI research. On 11 December a US presidential memorandum ordered federal agencies to harden their systems against AI-era cyber threats.",
+    "kpis": [],
+    "sources": [
+     {
+      "name": "William Fry",
+      "url": "https://www.williamfry.com/knowledge/ai-act-prohibitions-and-marking-deadline/"
+     },
+     {
+      "name": "Reuters via The Star",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/10/britain-publishes-draft-ai-safety-standards-before-g20-talks"
+     },
+     {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com/news/risk-report-updates"
+     },
+     {
+      "name": "The White House",
+      "url": "https://whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19"
+     }
+    ]
+   }
+  ],
+  "chart": {
+   "kpi": "P2-17",
+   "title": "Published software vulnerabilities more than doubled in 2026",
+   "subtitle": "CVEs published per year, all software · 2026 counted to 11 December",
+   "source": "Trend Micro (2018–2025); official CVE List via CVE tracker (2026)"
+  },
+  "changes": [
+   "New indicators: AI company valuations, GPU rental prices, Spain data centres, CVE history since 2018, recent computer-science graduates, EU restructurings, freelance demand, drone patents, police facial recognition.",
+   "Region filter: scores, charts and events can now be shown for Europe, the US, China, global figures or single countries.",
+   "Correction: the 2026 risk index is 243, not 229. The AI-vulnerability indicator now uses its proper 2022 baseline.",
+   "A downloadable methodology note (PDF) is available on the Methodology page."
+  ],
+  "linkedin": "How fast is AI changing cybersecurity? One number from my AI Impact Observatory this month.\n\nIn 2026, more than 117,000 software vulnerabilities (CVEs) were published, counting up to 11 December. In the whole of 2025 there were about 48,000. That is more than double.\n\nSome security researchers say AI tools that find bugs are the main reason. This is still a claim, not proven. But one trend is clear: vulnerabilities in AI software itself grew almost four times since 2022.\n\nMore bugs found also means more work to fix them, for every company and public administration in Europe.\n\nThe full monthly brief, with all sources, is here: [link]\n\n#AI #Cybersecurity #Europe #OpenData",
+  "image": "brief/2026-12.png"
+ }
+]

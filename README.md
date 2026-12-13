@@ -1,6 +1,6 @@
 # AI Impact Observatory
 
-An evidence-based time-series observatory on AI's impact, covering safety, cybersecurity, military use, information integrity, labour, the economy, the environment, benefits and frontier capabilities. Its focus is the EU and Spain, compared with the US, UK, France, Germany, China and global figures. It runs from 2019 to today.
+An evidence-based time-series observatory on AI's impact, covering safety, cybersecurity, military use, information integrity, labour, the economy, the environment, benefits and frontier capabilities. Its focus is Europe: the EU as a whole and its member states (including Spain, France, Germany and Belgium), compared with the US, the UK, China and global figures. It runs from 2019 to today.
 
 Every number in the store carries its source URL, retrieval date, vintage, data type, verification status, AI-causality label and confidence. If a value is missing, the store records "no data". Nothing is interpolated or forward-filled.
 
