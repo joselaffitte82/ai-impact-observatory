@@ -55,6 +55,9 @@ nav .brand{flex:none;display:flex;align-items:center;gap:8px;font-weight:800;fon
 nav .brand svg{width:26px;height:26px;flex:none;margin-top:-2px}
 nav a.brand{color:var(--mast-ink);border-radius:0;padding-left:0}
 nav .reg{flex:none;margin-right:6px}
+.upd{background:var(--mast);color:var(--mast-mute);font-size:13px;line-height:1.4;padding:5px max(5vw,16px,env(safe-area-inset-right,0px)) 6px max(5vw,16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--mast-line)}
+.upd b{color:var(--mast-ink);font-weight:600}
+.upd:empty{display:none}
 nav .reg select{width:auto;max-width:11.5em}
 nav .reg select{min-height:36px;padding:4px 26px 4px 10px;font-size:14px;font-weight:600;background:#1b1e23;color:var(--mast-ink);border:1px solid var(--mast-line);border-radius:6px}
 body:not([data-region=all]) nav .reg select{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
@@ -67,6 +70,7 @@ nav a[aria-current=page]{color:var(--mast-ink);box-shadow:inset 0 -2px 0 var(--a
 @media(max-width:600px){nav .brand span{display:none}}
 </style>
 <nav aria-label="Pages"><div class="row"><a class="brand" href="#overview"><svg viewBox="0 0 64 64" aria-hidden="true"><mask id="aio-m"><rect width="64" height="64" fill="#fff"/><path d="M34.71,47.70 L50.61,22.25 L45.18,18.86 L29.29,44.30Z" fill="#000"/></mask><path d="M10,46 A22,22 0 0 1 54,46 Z" fill="currentColor" mask="url(#aio-m)"/><rect x="6" y="50" width="52" height="4" rx="2" fill="currentColor"/><circle cx="48.69" cy="19.29" r="5.2" fill="var(--acc)"/></svg><span>AI Impact Observatory</span></a><label class="reg" for="region"><span class="vh">Region</span><select id="region"></select></label><div class="scroll" id="nav"></div></div></nav>
+<div class="upd" id="upd" role="status"></div>
 
 <style>
 #app>.wrap{padding-block:clamp(28px,4vw,56px)}
@@ -795,6 +799,15 @@ function route(){
   if (h === 'brief' || h.startsWith('brief-')) briefPage(h.slice(6)); else if (h === 'datacentres') dcPage(); else if (h === 'overview') overview(); else if (/^p\d$/.test(h)) pillarPage(h.toUpperCase()); else if (h === 'context') pillarPage('C');
   else if (h === 'signals') signals(); else if (h === 'timeline') timeline(); else if (h === 'compare') compare(); else if (h === 'changelog') changelog(); else if (h === 'method') method(); else overview();
   if (target) requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView()); else window.scrollTo(0, 0);
+}
+{
+ const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const dataRun = (D.runs || []).find(r => r.stage === 'all' || r.stage === 'collect');
+ const rid = String((dataRun && dataRun.run_id) || D.run_id || '');
+ const m = rid.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})/);
+ const lastEv = (D.events || []).reduce((a, e) => ((e.d || '') > a ? e.d : a), '');
+ const fmt = d => { const [y, mo, da] = d.split('-'); return `${+da} ${MON[+mo - 1]} ${y}`; };
+ if (m) document.getElementById('upd').innerHTML = `Data last updated <b>${+m[3]} ${MON[+m[2] - 1]} ${m[1]}</b>, ${m[4]}:${m[5]} UTC` + (lastEv ? ` · latest event ${esc(fmt(lastEv))}` : '') + ' · updated daily';
 }
 document.getElementById('foot').innerHTML = `AI Impact Observatory · run ${esc(D.run_id)} · ${D.kpis.length} KPIs, ${Object.values(D.series).reduce((a, s) => a + s.reduce((b, x) => b + x.pts.length, 0), 0)} observations, ${D.events.length} events. Every value links to its source. <a href="docs/AI-Impact-Observatory-methodology.pdf">Methodology note (PDF)</a> · <a href="downloads/observatory-data.csv">All data (CSV)</a>. Indeed Hiring Lab data CC BY 4.0.`;
 addEventListener('hashchange', route); route();
