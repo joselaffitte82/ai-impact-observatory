@@ -92,7 +92,8 @@ nav a[aria-current=page]{color:var(--mast-ink);box-shadow:inset 0 -2px 0 var(--a
 .chart{width:100%;position:relative}
 .chart svg{display:block;width:100%;overflow:visible}
 .chart svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
-.tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px;max-width:280px;box-shadow:0 6px 20px rgb(0 0 0/.14);z-index:3}
+.tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:13px;line-height:1.4;max-width:280px;box-shadow:0 6px 20px rgb(0 0 0/.18);z-index:3}
+.tip .tx{font-size:12px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:6px 0}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin:clamp(36px,5vw,56px) 0 14px;padding-top:14px;border-top:2px solid var(--ink)}
@@ -216,6 +217,7 @@ const LABELS = {
  data_type:{official_statistic:'Official statistic',institutional_report:'Institutional report',peer_reviewed:'Peer-reviewed',company_disclosure:'Company disclosure',vendor_estimate:'Vendor estimate',news_derived:'News-derived'},
  verification:{confirmed:'Confirmed',credible_reporting:'Credible reporting',claim_by_interested_party:'Claim by interested party',unverified:'Unverified'},
  ai_causality:{confirmed_cause:'AI confirmed cause',claimed_cause:'AI claimed cause',suspected:'AI suspected',correlation_only:'Correlation only'}};
+const cut = (t, n) => { t = String(t ?? ''); return t.length > n ? t.slice(0, n - 1).replace(/[\s,;·–-]+\S*$/, '') + '…' : t; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = v => v == null || isNaN(v) ? '—' : Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en-GB') : (+v.toFixed(2)).toString();
 const geoVar = g => `var(--g-${GEOS.includes(g) ? g : 'OTHER'})`;
@@ -358,19 +360,32 @@ function lineChart(el, cfg){
       else if (pts.length < 40) for (const p of pts) g += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${cfg.area ? 5 : 4}" fill="${s.color}" stroke="var(--bg)" stroke-width="2"/>`;
       if (cfg.endLabel) { const q = pts.at(-1); g += `<text x="${X(q[0])}" y="${Y(q[1]) - 14}" text-anchor="${X(q[0]) > W - 60 ? 'end' : 'middle'}" font-size="15" font-weight="800" fill="var(--ink)">${esc(fmt(Math.round(q[1])))}</text>`; }
     }
-    g += `<line id="xh" x1="0" x2="0" y1="${pad.t}" y2="${H - pad.b}" stroke="var(--ink)" stroke-opacity=".35" visibility="hidden"/>`;
+    g += `<line id="xh" x1="0" x2="0" y1="${pad.t}" y2="${H - pad.b}" stroke="var(--ink)" stroke-opacity=".35" visibility="hidden"/><g id="hd"></g>`;
     svg.innerHTML = g;
+    const linePx = []; // points along every plotted line, in SVG units, to keep the hover box off them
+    for (const s of cfg.series) { const pts = s.pts.filter(p => p[0] >= x0); pts.forEach((p, i) => { const a = [X(p[0]), Y(p[1])]; linePx.push(a); if (i) { const b = [X(pts[i - 1][0]), Y(pts[i - 1][1])]; for (let t = 1; t < 8; t++) linePx.push([b[0] + (a[0] - b[0]) * t / 8, b[1] + (a[1] - b[1]) * t / 8]); } }); }
+    for (const e of (cfg.events || [])) if (e.x >= x0 && e.x <= x1) linePx.push([X(e.x), H - pad.b - 6]);
     svg.onpointermove = ev => {
       const r = svg.getBoundingClientRect(); const mx = (ev.clientX - r.left) * (W / r.width); const xv = x0 + (mx - pad.l) / (W - pad.l - pad.r) * (x1 - x0);
       let rows = []; let best = null;
       for (const s of cfg.series) { let n = null; for (const p of s.pts) if (p[0] >= x0 && (!n || Math.abs(p[0] - xv) < Math.abs(n[0] - xv))) n = p; if (n && Math.abs(n[0] - xv) < (x1 - x0) / 12) { rows.push([s, n]); best = n; } }
       const evs = (cfg.events || []).filter(e => Math.abs(e.x - xv) < (x1 - x0) / 60);
-      if (!rows.length && !evs.length) { tip.hidden = true; svg.querySelector('#xh').setAttribute('visibility', 'hidden'); return; }
+      if (!rows.length && !evs.length) { tip.hidden = true; svg.querySelector('#xh').setAttribute('visibility', 'hidden'); svg.querySelector('#hd').innerHTML = ''; return; }
       const xl = best ? X(best[0]) : mx; const xh = svg.querySelector('#xh'); xh.setAttribute('x1', xl); xh.setAttribute('x2', xl); xh.setAttribute('visibility', 'visible');
-      tip.innerHTML = rows.map(([s, p]) => `<div><span style="color:${s.color}">●</span> ${esc(s.name)} · <b>${esc(fmt(p[1]))}</b> <span class="mute">${esc(p[2]?.period || '')}</span>${p[2]?.extra ? '<br><span class="mute">' + esc(p[2].extra) + '</span>' : ''}</div>`).join('') + evs.slice(-3).map(e => `<div style="margin-top:4px"><span style="color:var(--acc)">▲</span> ${esc(e.label)}</div>`).join('') + (evs.length > 3 ? `<div class="mute" style="margin-top:4px">+${evs.length - 3} more events · see Timeline</div>` : '');
-      tip.hidden = false; const tx = Math.min(xl / W * r.width + 12, r.width - 290); tip.style.left = Math.max(0, tx) + 'px'; tip.style.top = '8px';
+      tip.innerHTML = rows.map(([s, p]) => `<div><span style="color:${s.color}">●</span> ${esc(s.name)} · <b>${esc(fmt(p[1]))}</b> <span class="mute">${esc(p[2]?.period || '')}</span>${p[2]?.extra ? '<br><span class="mute tx">' + esc(cut(p[2].extra, 90)) + '</span>' : ''}</div>`).join('') + evs.slice(-2).map(e => `<div style="margin-top:4px"><span style="color:var(--acc)">▲</span> ${esc(cut(e.label, 80))}</div>`).join('') + (evs.length > 2 ? `<div class="mute tx" style="margin-top:4px">+${evs.length - 2} more events · see Timeline</div>` : '');
+      svg.querySelector('#hd').innerHTML = rows.map(([s, p]) => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5.5" fill="${s.color}" stroke="var(--bg)" stroke-width="2.5"/>`).join('');
+      // Put the box where it hides none of the plotted lines: beside the hover line (right or left),
+      // in the top or bottom of the plot; if every spot would cover a line, show it under the chart.
+      tip.hidden = false; const tw = tip.offsetWidth, th = tip.offsetHeight, k = r.width / W, xp = xl * k, gap = 14, oy = r.top - el.getBoundingClientRect().top;
+      const under = () => { tip.style.left = Math.max(0, Math.min(xp - tw / 2, r.width - tw)) + 'px'; tip.style.top = (oy + r.height + 6) + 'px'; };
+      if (r.width < 560) { under(); return; }
+      const lx = [xp + gap, xp - gap - tw, pad.l * k + 8, r.width - tw - 4].filter(x => x >= 0 && x + tw <= r.width && (x + tw < xp - 6 || x > xp + 6)), ty = [pad.t * k, (H - pad.b) * k - th].filter(y => y >= 0);
+      let pick = null;
+      for (const y of ty) for (const x of lx) { const hit = linePx.some(([px, py]) => px * k >= x - 6 && px * k <= x + tw + 6 && py * k >= y - 6 && py * k <= y + th + 6); if (!hit) { pick = [x, y]; break; } if (pick) break; }
+      if (!pick) { under(); return; }
+      tip.style.left = pick[0] + 'px'; tip.style.top = (oy + pick[1]) + 'px';
     };
-    svg.onpointerleave = () => { tip.hidden = true; const xh = svg.querySelector('#xh'); if (xh) xh.setAttribute('visibility', 'hidden'); };
+    svg.onpointerleave = () => { tip.hidden = true; const xh = svg.querySelector('#xh'); if (xh) xh.setAttribute('visibility', 'hidden'); const hd = svg.querySelector('#hd'); if (hd) hd.innerHTML = ''; };
   };
   draw(); const ro = new ResizeObserver(draw); ro.observe(el);
   if (cfg.series.length > 1) { const lg = document.createElement('div'); lg.className = 'legend'; lg.innerHTML = cfg.series.map(s => `<span><i style="background:${s.dash ? `repeating-linear-gradient(90deg,${s.color} 0 4px,transparent 4px 7px)` : s.color}"></i>${esc(s.name)}</span>`).join(''); el.prepend(lg); }

@@ -603,7 +603,7 @@
    "baseline value & date": "2022: 26,491; 2018: 18,672",
    "unit": "CVEs / year",
    "direction": "context (not scored) – denominator for P2-08 (AI share of all CVEs)",
-   "definition": "Total number of CVE vulnerability records published per year, all software. Shown to put AI-related CVEs (P2-08) in proportion.",
+   "definition": "Total number of CVE vulnerability records published per year, all software. Shown to put AI-related CVEs (P2-08) in proportion. Month-by-month counts are in P2-19.",
    "source name": "TrendAI State of AI Security (AESIR/MIMIR dataset); replicate with NVD API",
    "source URL": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/fault-lines-in-the-ai-ecosystem-trendai-state-of-ai-security-report",
    "geography": "Global",
@@ -636,6 +636,28 @@
    "ai_causality (typical)": "correlation_only",
    "history available since": "2013",
    "known biases / limitations": "Only breaches reported to and accepted by HIBP; breaches often appear months or years after they happen. Epoch's processing is CC BY 4.0; HIBP data under its own terms.",
+   "value verified in Phase 1": "N"
+  },
+  {
+   "id": "P2-19",
+   "pillar": "P2 Cybersecurity (b) AI as target",
+   "KPI": "CVEs published per month (all software)",
+   "core": "N",
+   "latest value & date": "Nov 2026: 17,221 CVEs published, against 3,009 in Nov 2025 and 4,275 in Jan 2026",
+   "baseline value & date": "2022: about 1,800–2,300 a month",
+   "unit": "CVEs per month",
+   "direction": "context (not scored) – monthly view of P2-17; shows when the 2026 surge started",
+   "definition": "Number of CVE vulnerability records published each month, all software, all CNAs (by publication date, not discovery date). Monthly companion to P2-17. Only complete months are shown; the current month is added once it ends.",
+   "source name": "Epoch AI, CVE data hub (data: CVE Program cvelistV5)",
+   "source URL": "https://epoch.ai/data/cve",
+   "geography": "Global",
+   "update frequency": "Monthly",
+   "leading/lagging": "leading",
+   "data_type": "institutional_report",
+   "confidence": "medium",
+   "ai_causality (typical)": "correlation_only",
+   "history available since": "2020",
+   "known biases / limitations": "Counts rise with more CNAs and researchers issuing CVEs, not only with more insecure software; claims that AI bug-hunting tools drive the 2026 surge are not yet shown. Epoch's monthly totals differ slightly from yearly counts in other databases (2025: 47,801 here vs 48,164 TrendAI); 2020 is incomplete in Epoch's processing (14,287 vs 19,776). Values were read from Epoch's published monthly table; each month's total equals the sum of its severity columns.",
    "value verified in Phase 1": "N"
   },
   {
@@ -3341,7 +3363,7 @@
    "url": "https://epoch.ai/topics/ai-impacts",
    "access": "Web pages and CSV downloads (CC BY 4.0)",
    "cadence": "Monthly",
-   "kpis": "P2-18, P5-15, P8-06, P9-07; data-centre map",
+   "kpis": "P2-18, P2-19, P5-15, P8-06, P9-07; data-centre map",
    "notes": "Underlying third-party data under their own terms"
   }
  ],
@@ -3499,6 +3521,7 @@
   "P2-18": "G",
   "P5-15": "US",
   "P8-06": "G",
-  "P9-07": "G"
+  "P9-07": "G",
+  "P2-19": "G"
  }
 }
