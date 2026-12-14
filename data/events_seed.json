@@ -1153,5 +1153,182 @@
     "url": "https://www.tryelliot.app/cve-tracker/"
    }
   ]
+ },
+ {
+  "date": "2026-11-30",
+  "title": "OECD employer survey: 11% of AI-adopting firms cut headcount in the past year (most say AI played no major role), 39% added staff; early-career workers hit hardest",
+  "country": "GLOBAL",
+  "sector": "labour",
+  "pillars": [
+   "P5"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "OECD",
+    "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html"
+   },
+   {
+    "name": "BERI",
+    "url": "https://www.beri.net/article/oecd-2026-ai-surveys-employers-workers-11-percent-cut-headcount-39-percent-grew-hiring-freezes-early-career-47-percent-junior-pipeline-workforce-plan"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-01",
+  "title": "Dutch insurer a.s.r. plans ~15% smaller workforce by 2029, citing AI productivity gains and natural attrition",
+  "country": "NL",
+  "sector": "finance",
+  "pillars": [
+   "P5"
+  ],
+  "event_type": "layoff",
+  "severity": 2,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "a.s.r.",
+    "url": "https://www.asrnl.com/news-and-press/press/asr-presents-evolution-strategy"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "title": "Dutch data protection authority (AP) warns AI may widen social inequality; five of ten AI-impact gauges now dark red",
+  "country": "NL",
+  "sector": "cross-sector",
+  "pillars": [
+   "P1",
+   "P5"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Accountant.nl",
+    "url": "https://www.accountant.nl/nieuws/2026/12/ap-waarschuwt-voor-groeiende-maatschappelijke-ongelijkheid-door-ai/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-09",
+  "title": "Dragos: TURNTAG malware altered controllers at 100+ US water utilities in July; group said to use LLM assistance for reconnaissance and tooling",
+  "country": "US",
+  "sector": "water",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "incident",
+  "severity": 4,
+  "verification": "credible_reporting",
+  "ai_causality": "suspected",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "BleepingComputer",
+    "url": "https://bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities"
+   },
+   {
+    "name": "Unite.AI",
+    "url": "https://www.unite.ai/dragos-details-turntag-ics-malware-and-llm-assisted-struvite-group/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "CrowdStrike: China-linked group used the ARTEX agentic AI framework against ~290 organisations in ~60 countries, mostly run by AI agents",
+  "country": "GLOBAL",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "incident",
+  "severity": 3,
+  "verification": "credible_reporting",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Decrypt",
+    "url": "https://decrypt.co/384992/free-ai-tool-china-hackers-artex-crowdstrike"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "Google DeepMind releases AlphaFold Kinome: 150m+ predicted kinase signalling links across six species, partly confirmed in yeast experiments",
+  "country": "GLOBAL",
+  "sector": "science",
+  "pillars": [
+   "P8"
+  ],
+  "event_type": "benefit",
+  "severity": null,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "positive",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Google DeepMind",
+    "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "Texas grid operator ERCOT postpones 18 data-centre projects (11 GW) after audit; 286 of 429 queued sites have no customer",
+  "country": "US",
+  "sector": "energy",
+  "pillars": [
+   "P7"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "credible_reporting",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Insurance Journal (Bloomberg)",
+    "url": "https://www.insurancejournal.com/news/southcentral/2026/12/11/895564.htm"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "title": "Pentagon DIU names SpaceX, Anduril and Palantir winners of up to $100m drone-fleet orchestration software prototypes",
+  "country": "US",
+  "sector": "defence",
+  "pillars": [
+   "P3"
+  ],
+  "event_type": "contract",
+  "severity": null,
+  "verification": "credible_reporting",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Tesla North",
+    "url": "https://teslanorth.com/2026/12/12/spacex-pentagon-autonomous-vehicle-prototype-contract/"
+   }
+  ]
  }
 ]
