@@ -40,7 +40,8 @@ def payload(con, cfg, changes, scores, changelog, alerts, run_id):
                          dtype=k["data_type"], conf=k["confidence"], caus=k["ai_causality (typical)"],
                          since=k["history available since"], bias=k["known biases / limitations"],
                          ver=k["value verified in Phase 1"], latest=k["latest value & date"],
-                         base=k["baseline value & date"], main=k.get("main series label", "")))
+                         base=k["baseline value & date"], main=k.get("main series label", ""),
+                         cum=k.get("cumulative") == "Y"))
     series = defaultdict(list)
     grp = defaultdict(list)
     for r in con.execute("SELECT * FROM latest_observations ORDER BY period"):

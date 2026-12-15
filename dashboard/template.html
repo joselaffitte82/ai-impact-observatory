@@ -94,6 +94,7 @@ nav a[aria-current=page]{color:var(--mast-ink);box-shadow:inset 0 -2px 0 var(--a
 .chart svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:13px;line-height:1.4;max-width:280px;box-shadow:0 6px 20px rgb(0 0 0/.18);z-index:3}
 .tip .tx{font-size:12px}
+.chartkey{margin:6px 0 0}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:6px 0}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin:clamp(36px,5vw,56px) 0 14px;padding-top:14px;border-top:2px solid var(--ink)}
@@ -338,6 +339,7 @@ function lineChart(el, cfg){
     if (!all.length) { svg.innerHTML = `<text x="0" y="20" fill="currentColor" font-size="14">No data in this range</text>`; return; }
     let x0 = Math.min(...all.map(p => p[0])), x1 = Math.max(...all.map(p => p[0]));
     if (cfg.annual) { x0 = Math.floor(x0); x1 = Math.ceil(x1); } else { x0 = Math.floor(x0); x1 = Math.max(x1, x0 + 1); } if (x1 - x0 < 1) { x0 -= .5; x1 += .5; }
+    if (cfg.xr) { x0 = Math.min(x0, cfg.xr[0]); x1 = Math.max(x1, cfg.xr[1]); } // share the time axis of a companion chart
     let y0 = Math.min(...all.map(p => p[1]), cfg.ref ?? Infinity), y1 = Math.max(...all.map(p => p[1]), cfg.ref ?? -Infinity);
     if (y0 >= 0 && y0 / (y1 || 1) < .6) y0 = 0; if (y1 === y0) { y1 += Math.abs(y1) * .1 || 1; y0 -= y0 > 0 ? 0 : 1; }
     const raw = (y1 - y0) / 4, mag = 10 ** Math.floor(Math.log10(raw)), stp = [1, 2, 2.5, 5, 10].map(m => m * mag).find(m => m >= raw);
@@ -492,6 +494,7 @@ function pillarPage(p){
   <div id="kpis"></div></div>`;
   if (p !== 'C' && !ys.some(y => sc[p][y].s != null)) document.getElementById('pchart').innerHTML = `<p class="mute">Not scored yet: a pillar needs at least ${D.cfg.scoring.min_kpis_per_pillar_year} indicators with two or more years of data, and not only vendor or press figures.</p>`;
   else if (p !== 'C') lineChart(document.getElementById('pchart'), {h: 240, ref: 100, annual: true, area: true, endLabel: true, events: evMarks(p), series: [{name: PN[p], color: 'var(--acc)', pts: ys.filter(y => sc[p][y].s != null).map(y => [+y + .5, sc[p][y].s, {period: y}])}]});
+  if (p !== 'C' && ys.some(y => sc[p][y].s != null) && evMarks(p).length) document.getElementById('pchart').insertAdjacentHTML('beforeend', `<p class="small mute chartkey"><span style="color:var(--acc)">▮</span> Orange marks on the time axis: key events in this pillar (hover over them to read; full list under Key events)</p>`);
   const render = () => {
     const from = +document.getElementById('from').value, roll = +document.getElementById('roll').value;
     const has = k => !RG() || seriesOf(k.id).some(s => inRegion(s.geo)), ksOut = ks.filter(k => !has(k));
@@ -526,6 +529,23 @@ function pillarPage(p){
       lineChart(el, {h: 240, from, annual: use.every(s => s.pts.every(q => q[0].length === 4)), events: evMarks(p), series});
       if (units.length > 1) el.insertAdjacentHTML('beforeend', `<p class="small mute">Other units in the table below: ${esc(units.slice(1).join(', '))}</p>`);
       const ann = use.every(s => s.pts.every(q => q[0].length === 4)); if (ann) el.insertAdjacentHTML('beforeend', `<p class="small mute">Annual data, one point per year · last full year: ${esc(use.map(s => s.pts.at(-1)[0]).sort().at(-1))}${esc(prov)}</p>`);
+      // Chart key: the unit plotted, and what the orange marks on the time axis are.
+      const xs = series.flatMap(s => s.pts.map(q => q[0])).filter(x => x >= from), xa = Math.floor(Math.min(...xs)), xb = ann ? Math.ceil(Math.max(...xs)) : Math.max(Math.max(...xs), xa + 1);
+      const nEv = evMarks(p).filter(e => e.x >= xa && e.x <= xb).length;
+      el.insertAdjacentHTML('beforeend', `<p class="small mute chartkey">Unit: <b>${esc(use[0].unit)}</b>${nEv ? ` · <span style="color:var(--acc)">▮</span> orange marks on the time axis: ${nEv} key event${nEv > 1 ? 's' : ''} in ${esc(p === 'C' ? 'the context layer' : PN[p])} (hover over them to read)` : ''}</p>`);
+      // Running totals: also show how many were added per month, from the change between two readings.
+      if (KP[el.dataset.k]?.cum) {
+        const day = q => (q[0].length < 7 ? null : new Date(q[0].length === 7 ? q[0] + '-15' : q[0].slice(0, 10)));
+        const der = use.map((s, i) => { const out = []; let a = null;
+          for (const b of s.pts.filter(day)) { if (!a) { a = b; continue; } const days = (day(b) - day(a)) / 864e5; if (days < 20) continue;
+            out.push([px(b[0]), Math.round((b[1] - a[1]) / days * 30.44 * 10) / 10, {period: `${a[0]} to ${b[0]}`, extra: `${b[1] - a[1] >= 0 ? '+' : ''}${fmt(b[1] - a[1])} in ${Math.round(days)} days, shown as a 30-day rate`}]); a = b; }
+          return {name: series[i].name, color: series[i].color, pts: out}; }).filter(s => s.pts.length >= 2);
+        if (der.length) {
+          el.insertAdjacentHTML('beforeend', `<div class="label" style="margin-top:18px">Added per month – calculated by the observatory from the change between published totals (average over each interval)</div><div class="cumchart"></div>`);
+          lineChart(el.querySelector('.cumchart'), {h: 180, from, xr: [xa, xb], series: der});
+          el.insertAdjacentHTML('beforeend', `<p class="small mute chartkey">Unit: <b>new ${esc(use[0].unit.replace(/^cumulative\s*/i, '').replace(/\s*\(cumulative\)/i, ''))} per month</b> · each point covers the time since the previous reading</p>`);
+        }
+      }
     }
   };
   document.getElementById('from').onchange = render; document.getElementById('roll').onchange = render; document.getElementById('ksort').onchange = render; render();

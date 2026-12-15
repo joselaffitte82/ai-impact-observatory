@@ -7,9 +7,9 @@
    "core": "Y",
    "latest value & date": "≈19,672 incidents & hazards, cumulative (6 Dec 2026)",
    "baseline value & date": "Not yet extracted – Phase 2 backfill",
-   "unit": "count / month (derived from cumulative)",
+   "unit": "cumulative incidents & hazards",
    "direction": "higher = worse (normalise by AI adoption)",
-   "definition": "Monthly count of new AI incidents and hazards detected by the OECD AI Incidents & Hazards Monitor, split by severity, sector, country.",
+   "definition": "Running total of AI incidents and hazards recorded by the OECD AI Incidents & Hazards Monitor (AIM), read from the AIM counter on each date shown. New cases per month are calculated from the change between two readings.",
    "source name": "OECD AI Incidents & Hazards Monitor (AIM)",
    "source URL": "https://oecd.ai/en/incidents",
    "geography": "Global; filter EU/ES/US/CN",
@@ -20,7 +20,8 @@
    "ai_causality (typical)": "claimed_cause",
    "history available since": "To confirm (Phase 2)",
    "known biases / limitations": "Built from news; automated LLM classification; counts attention, not harm. OECD notes incidents have fallen as a share of all AI news – always show the share alongside the count.",
-   "value verified in Phase 1": "Y"
+   "value verified in Phase 1": "Y",
+   "cumulative": "Y"
   },
   {
    "id": "P1-02",
@@ -73,7 +74,7 @@
    "core": "Y",
    "latest value & date": "$1.28bn documented losses in 2025 (Resemble AI annual report, Mar 2026)",
    "baseline value & date": "2019–2023 total ≈$130m; 2024 ≈$359–400m (Surfshark compilation of AIID + Resemble)",
-   "unit": "USD / year",
+   "unit": "USD m",
    "direction": "higher = worse",
    "definition": "Sum of financial losses in publicly documented deepfake / voice-clone fraud incidents (consumer + corporate).",
    "source name": "Resemble AI Deepfake Threat Report; Surfshark deepfake-loss compilation",
@@ -95,9 +96,9 @@
    "core": "Y",
    "latest value & date": "517 ADS + 787 L2 ADAS crash reports through end-2025 (NHTSA summary in 91 Fed. Reg. 48489, via Foley, Dec 2026) – scope to verify against raw CSV",
    "baseline value & date": "Not yet extracted – Phase 2 backfill",
-   "unit": "reports / month; target: per million km",
+   "unit": "cumulative crash reports",
    "direction": "higher = worse (only after normalising by distance driven)",
-   "definition": "Crash reports filed under NHTSA Standing General Order 2021-01, by system type and severity.",
+   "definition": "Running total of crash reports filed under NHTSA Standing General Order 2021-01, by system type (automated driving systems and Level 2 driver assistance).",
    "source name": "NHTSA Standing General Order crash reporting",
    "source URL": "https://www.nhtsa.gov/SGOCrashReporting",
    "geography": "US",
@@ -108,7 +109,8 @@
    "ai_causality (typical)": "suspected",
    "history available since": "Jul 2021",
    "known biases / limitations": "No exposure (distance driven) in the data; reporting rules changed 2023 and 2025; one crash can have several reports. Raw counts track fleet growth, not safety.",
-   "value verified in Phase 1": "Y"
+   "value verified in Phase 1": "Y",
+   "cumulative": "Y"
   },
   {
    "id": "P1-06",
@@ -119,7 +121,7 @@
    "baseline value & date": "Not yet extracted – Phase 2 backfill",
    "unit": "cumulative count",
    "direction": "higher = worse (also reflects access to justice)",
-   "definition": "Lawsuits alleging an AI chatbot harmed a user's mental health or a minor, incl. state AG actions.",
+   "definition": "Lawsuits alleging an AI chatbot harmed a user's mental health or a minor, incl. state AG actions. Running total since tracking began.",
    "source name": "Court filings via trackers (FourWeekMBA tracker; KQED)",
    "source URL": "https://fourweekmba.com/ai-chatbot-lawsuits-tracker/",
    "geography": "US (mainly)",
@@ -130,7 +132,8 @@
    "ai_causality (typical)": "claimed_cause",
    "history available since": "Oct 2024 (first wrongful-death suit)",
    "known biases / limitations": "Allegations, not findings; litigation waves follow law-firm strategy. Signal layer only.",
-   "value verified in Phase 1": "Y"
+   "value verified in Phase 1": "Y",
+   "cumulative": "Y"
   },
   {
    "id": "P1-07",
@@ -141,7 +144,7 @@
    "baseline value & date": "Not yet extracted – Phase 2 backfill",
    "unit": "USD cumulative",
    "direction": "ambiguous – shown, not scored (more fines can mean more harm or better enforcement)",
-   "definition": "Fines/settlements where AI training or AI systems were the subject (GDPR, biometrics, copyright).",
+   "definition": "Fines/settlements where AI training or AI systems were the subject (GDPR, biometrics, copyright). Running total since tracking began.",
    "source name": "Surfshark AI-related fines; CMS GDPR Enforcement Tracker; CNIL sanctions list",
    "source URL": "https://surfshark.com/research/chart/ai-related-fines",
    "geography": "Global / EU / FR / NL",
@@ -152,7 +155,8 @@
    "ai_causality (typical)": "confirmed_cause",
    "history available since": "2022",
    "known biases / limitations": "Dominated by one $1.5bn copyright settlement; Italy's €15m OpenAI fine was annulled by the Court of Rome (Mar 2026).",
-   "value verified in Phase 1": "Y"
+   "value verified in Phase 1": "Y",
+   "cumulative": "Y"
   },
   {
    "id": "P1-08",
@@ -185,7 +189,7 @@
    "baseline value & date": "Not yet extracted – Phase 2 backfill",
    "unit": "cumulative count",
    "direction": "ambiguous – shown, not scored",
-   "definition": "All AI-related lawsuits by type (copyright, privacy, discrimination, product liability, defamation).",
+   "definition": "All AI-related lawsuits by type (copyright, privacy, discrimination, product liability, defamation). Running total since tracking began.",
    "source name": "GWU Database of AI Litigation (DAIL); aggregators",
    "source URL": "https://www.theglobalstatistics.com/ai-lawsuit-statistics-in-us/",
    "geography": "US",
@@ -196,7 +200,8 @@
    "ai_causality (typical)": "claimed_cause",
    "history available since": "To confirm",
    "known biases / limitations": "Aggregator figure; rebuild from DAIL directly in Phase 2.",
-   "value verified in Phase 1": "Y"
+   "value verified in Phase 1": "Y",
+   "cumulative": "Y"
   },
   {
    "id": "P1-10",
@@ -437,7 +442,7 @@
    "confidence": "medium",
    "ai_causality (typical)": "suspected",
    "history available since": "Jan 2025",
-   "known biases / limitations": "Rising counts = more found (defender gain) and more to patch (risk).",
+   "known biases / limitations": "Rising counts = more found (defender gain) and more to patch (risk). Monthly counts differ from P2-19 (Epoch AI, official CVE List by publication date): e.g. Aug 2026 10,740 here vs 12,252 in P2-19, because the two sources count differently. Compare trends, not levels.",
    "value verified in Phase 1": "Y"
   },
   {
@@ -733,7 +738,7 @@
    "core": "Y",
    "latest value & date": "1 Dec 2025: A/RES/80/57 adopted 164-6-7",
    "baseline value & date": "2 Dec 2024: A/RES/79/62 adopted 166-3-15",
-   "unit": "votes in favour / against / abstain",
+   "unit": "states voting in favour",
    "direction": "higher support = better governance",
    "definition": "Recorded vote on the annual UNGA resolution on lethal autonomous weapons systems.",
    "source name": "UN Digital Library / UN press",
@@ -1175,7 +1180,7 @@
    "baseline value & date": "US: 45 in Jun 2025",
    "unit": "cumulative count",
    "direction": "ambiguous – shown, not scored",
-   "definition": "Copyright suits by creators/publishers vs AI developers.",
+   "definition": "Copyright suits by creators/publishers vs AI developers. Running total since tracking began.",
    "source name": "ChatGPT Is Eating the World tracker; Mishcon de Reya; Taylor Wessing (EU)",
    "source URL": "https://chatgptiseatingtheworld.com/category/map-of-ai-copyright-lawsuits/",
    "geography": "Global; US; EU",
@@ -1186,7 +1191,8 @@
    "ai_causality (typical)": "claimed_cause",
    "history available since": "2022",
    "known biases / limitations": "Counting rules differ (consolidated cases); blog trackers.",
-   "value verified in Phase 1": "Y"
+   "value verified in Phase 1": "Y",
+   "cumulative": "Y"
   },
   {
    "id": "P5-10",
@@ -1525,7 +1531,7 @@
    "core": "Y",
    "latest value & date": "US 72.2% of cumulative AI compute since 2022 (Q2 2026); 78% of new compute in H1 2026; China 9.6%; EU 5.1%",
    "baseline value & date": "Q3 2023: US 57.5%, China 16.1%",
-   "unit": "% of global compute",
+   "unit": "% of cumulative AI compute since 2022",
    "direction": "higher US share = worse for EU sovereignty (EU lens)",
    "definition": "Destination of AI accelerator compute by country (customs-based).",
    "source name": "Epoch AI – AI Chip Imports explorer",
@@ -1943,7 +1949,7 @@
    "core": "Y",
    "latest value & date": "1,614 devices on FDA list (update 4 Sep 2026, decisions to 29 Jun 2026); 335 authorised in 2025; tracker reports 1,709 through Sep 2026",
    "baseline value & date": "2023: 226; 2024: 235 authorisations",
-   "unit": "devices / year; cumulative",
+   "unit": "devices authorised per year",
    "direction": "higher = better",
    "definition": "AI-enabled devices authorised for US marketing, by specialty.",
    "source name": "FDA AI-Enabled Medical Device List",
@@ -2045,7 +2051,8 @@
    "history available since": "Oct 2025",
    "known biases / limitations": "No official running count: the wiki was frozen on 30 Jun 2026 and erdosproblems.com stopped publishing statuses on 6 Oct 2026. AI-led count includes 35 problems with significant human involvement; 18 were AI standalone. The all-solvers series is not AI-specific.",
    "value verified in Phase 1": "N",
-   "main series label": "AI-led full solutions"
+   "main series label": "AI-led full solutions",
+   "cumulative": "Y"
   },
   {
    "id": "P8-06",
@@ -2320,7 +2327,7 @@
    "baseline value & date": "31 Dec 2025: 748 filed, 435 registered",
    "unit": "count (cumulative)",
    "direction": "context – governance / market supply",
-   "definition": "GenAI services that completed CAC filing under China's Interim Measures for GenAI Services.",
+   "definition": "GenAI services that completed CAC filing under China's Interim Measures for GenAI Services. Running total since tracking began.",
    "source name": "Cyberspace Administration of China (CAC)",
    "source URL": "https://www.cnfin.com/hg-lb/detail/20261120/4498428_1.html",
    "geography": "China",
@@ -2331,7 +2338,8 @@
    "ai_causality (typical)": "correlation_only",
    "history available since": "2023",
    "known biases / limitations": "Counts compliance filings, not usage; filing is mandatory for public-opinion services.",
-   "value verified in Phase 1": "Y"
+   "value verified in Phase 1": "Y",
+   "cumulative": "Y"
   },
   {
    "id": "C-06",
