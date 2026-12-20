@@ -1330,5 +1330,499 @@
     "url": "https://teslanorth.com/2026/12/12/spacex-pentagon-autonomous-vehicle-prototype-contract/"
    }
   ]
+ },
+ {
+  "date": "2026-11-25",
+  "title": "Italy's CSIRT and Switzerland's NCSC report first successful intrusions by autonomous AI-agent hacking frameworks, incl. critical-infrastructure operators",
+  "country": "IT",
+  "sector": "multiple / critical infrastructure",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "attack",
+  "severity": 3,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/italy-and-switzerland-warn-of-autonomous-ai-driven-cyberattacks/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-01",
+  "title": "Santander proposes ~2,308 job cuts at its Spanish technology subsidiaries, citing merger overlap, automation and AI",
+  "country": "ES",
+  "sector": "banking / IT services",
+  "pillars": [
+   "P5"
+  ],
+  "event_type": "layoff",
+  "severity": 2,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "CIO España (Europa Press)",
+    "url": "https://www.cio.com/article/4255338/santander-arranca-el-ere-de-sus-filiales-tecnologicas-con-una-propuesta-de-2-308-salidas.html"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-08",
+  "title": "EU designates AWS and Microsoft Azure as first cloud gatekeepers under the DMA, citing AI investment reinforcing their position",
+  "country": "EU",
+  "sector": "cloud computing",
+  "pillars": [
+   "P6"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "European Commission",
+    "url": "https://europa.eu/newsroom/ecpc-failover/pdf/ip-26-2704_en.pdf"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-09",
+  "title": "UK CMA opens investigation into Meta blocking rival AI agents on WhatsApp; minded to impose interim measures",
+  "country": "UK",
+  "sector": "digital platforms",
+  "pillars": [
+   "P6"
+  ],
+  "event_type": "enforcement",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "UK CMA",
+    "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "title": "OpenAI publishes 12 AI-generated maths manuscripts incl. a claimed proof of the extended Riemann hypothesis; its Lean proof passes independent checks, but whether the formal statements match the conjecture is not yet confirmed",
+  "country": "GLOBAL",
+  "sector": "science / mathematics",
+  "pillars": [
+   "P8",
+   "P9"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "claimed_cause",
+  "sentiment": "positive",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "University of Waterloo (M. Rubinstein)",
+    "url": "https://www.math.uwaterloo.ca/~mrubinst/openai_erh/"
+   },
+   {
+    "name": "ForkLog",
+    "url": "https://forklog.com/hub/en/ai/openai-posts-12-math-preprints-a-lean-proof-passes-independent-checks/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-15",
+  "title": "Eurostat: 32.5% of EU enterprises used AI in 2026, up from 20.0% in 2025; from 58.8% in Denmark and the Netherlands to 12.0% in Romania",
+  "country": "EU",
+  "sector": "all sectors",
+  "pillars": [
+   "P6"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "title": "New wave of ARTEX-linked attacks exploits Microsoft IIS flaw (NemesIIS) against at least 80 US government systems; security firms say the attacks were automated with AI",
+  "country": "US",
+  "sector": "public administration",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "incident",
+  "severity": 4,
+  "verification": "credible_reporting",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-15",
+  "title": "OpenAI, Anthropic and Meta disrupt Moscow-registered firm that used their AI services to promote deceptive job ads luring foreign men to fight in Russia's war in Ukraine (OpenAI: ~70 recruits since 2025)",
+  "country": "GLOBAL",
+  "sector": "information / recruitment",
+  "pillars": [
+   "P4",
+   "P3"
+  ],
+  "event_type": "enforcement",
+  "severity": 3,
+  "verification": "credible_reporting",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Al Jazeera",
+    "url": "https://www.aljazeera.com/economy/2026/12/16/tech-firms-say-they-busted-recruitment-campaign-for-russias-war-in-ukraine"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-15",
+  "title": "European Commission proposes Quality Jobs Act: bans AI monitoring that puts excessive pressure on workers and emotion recognition at work, and requires human review of AI-driven work decisions (~48m EU workers under algorithmic management)",
+  "country": "EU",
+  "sector": "employment",
+  "pillars": [
+   "P5",
+   "P1"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "positive",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "EUobserver",
+    "url": "https://euobserver.com/259717/eu-commission-unveils-new-rules-to-improve-work-conditions-but-meps-and-unions-say-they-fall-short-on-ambition/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "title": "Anthropic refuses UK Parliament's second request for an unredacted METR safety report on its development pace, offering a confidential briefing instead",
+  "country": "UK",
+  "sector": "technology",
+  "pillars": [
+   "P9"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "The Decoder",
+    "url": "https://the-decoder.com/anthropic-rejects-uk-parliaments-second-request-for-unredacted-ai-safety-report/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-15",
+  "title": "G20 summit in Doral: Trump 'totally rejects' a global regime to restrict AI and offers only bilateral guardrail talks with China; leaders' statement makes no AI governance commitments while Finland, Italy, Ireland and the UK warn of AI risks",
+  "country": "GLOBAL",
+  "sector": "policy",
+  "pillars": [
+   "P9",
+   "P1"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "AP via Philadelphia Inquirer",
+    "url": "https://www.inquirer.com/news/nation-world/g20-leaders-ai-global-regulation-trump-rejects-20261215.html"
+   },
+   {
+    "name": "Gizmodo",
+    "url": "https://gizmodo.com/trump-rejects-global-ai-overregulation-but-joint-ai-guardrails-with-china-still-on-table-2000853115"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-15",
+  "title": "36 countries, incl. France, Germany, Spain, the Netherlands and Poland, back the 'Call for Control of Frontier AI Models' at the UN General Assembly: mandatory pre-deployment testing, independent evaluation and shared incident reporting",
+  "country": "GLOBAL",
+  "sector": "policy",
+  "pillars": [
+   "P9",
+   "P1"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "positive",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Norway's UN mission",
+    "url": "https://www.norway.no/en/missions/un/statements/ga-responsible-ai-a-transformation-that-belongs-to-all/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-15",
+  "title": "Nvidia suspends China shipments of four export-compliant AI chips (L20, RTX Pro 5000, RTX Pro 6000D) and cancels December RTX Pro 5500 deliveries, Reuters reports; reason and duration not given",
+  "country": "CN",
+  "sector": "semiconductors",
+  "pillars": [
+   "P6"
+  ],
+  "event_type": "contract",
+  "severity": null,
+  "verification": "credible_reporting",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Reuters via Business Today",
+    "url": "https://www.businesstoday.com.my/2026/12/15/nvidia-suspends-shipments-of-ai-chips-to-china-under-export-controls/"
+   },
+   {
+    "name": "South China Morning Post",
+    "url": "https://scmp.com/tech/tech-war/article/3378176/nvidia-halts-shipments-four-ai-chip-models-china-amid-us-export-scrutiny-sources"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "title": "Microsoft: supply-chain attack via DEUTZ SerDia engine-diagnostic updater pushed credential stealer to 1,000+ devices in hundreds of enterprises; framework 'potentially ARTEX-derived' (low confidence)",
+  "country": "DE",
+  "sector": "manufacturing / software supply chain",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "attack",
+  "severity": 3,
+  "verification": "credible_reporting",
+  "ai_causality": "suspected",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Microsoft Security Blog",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+   },
+   {
+    "name": "SITG Consulting (16 Dec roundup)",
+    "url": "https://www.sitg-consulting.com/post/ai-assisted-cyber-attacks-16-december-2026"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-15",
+  "title": "Anthropic Economic Index (Dec 2026): no visible effect of AI exposure on US unemployment or wages so far; estimates AI added 0.3–1 point a year to labour productivity growth since 2025",
+  "country": "US",
+  "sector": "labour market",
+  "pillars": [
+   "P5",
+   "P6"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Anthropic",
+    "url": "https://www.anthropic.com/research/economic-index-december-2026-report"
+   },
+   {
+    "name": "VibeLeaderboard",
+    "url": "https://www.vibeleaderboard.ai/articles/anthropic-economic-index-december-2026"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Google agrees record $1bn FTC children's-privacy (COPPA) settlement over Gemini rolled out to under-13s without parental consent; schools and parents can use Search without AI Overviews/AI Mode",
+  "country": "US",
+  "sector": "education / consumer AI",
+  "pillars": [
+   "P1"
+  ],
+  "event_type": "enforcement",
+  "severity": 3,
+  "verification": "confirmed",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": true,
+  "sources": [
+   {
+    "name": "CNBC (Reuters)",
+    "url": "https://www.cnbc.com/2026/12/16/google-to-pay-1-billion-let-schools-opt-out-of-ai-mode-in-ftc-settlement.html"
+   },
+   {
+    "name": "ABC News",
+    "url": "https://abcnews.com/Business/google-pay-1-billion-schools-opt-ai-settlement/story?id=138983911"
+   },
+   {
+    "name": "CBS News",
+    "url": "https://www.cbsnews.com/news/google-ftc-settlement-1-billion-kids-privacy-schools-ai-search/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Four US states (NH, NM, KY, RI) sue nine AI developers incl. OpenAI, Anthropic, Google, Meta and SpaceX over frontier-model safety; seek external auditor approval before new frontier releases",
+  "country": "US",
+  "sector": "frontier AI",
+  "pillars": [
+   "P9",
+   "P1"
+  ],
+  "event_type": "lawsuit",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "claimed_cause",
+  "sentiment": "neutral",
+  "annotate": true,
+  "sources": [
+   {
+    "name": "SiliconANGLE",
+    "url": "https://siliconangle.com/2026/12/16/four-states-sue-ai-labs-over-frontier-model-safety-practices/"
+   },
+   {
+    "name": "Analytics Insight",
+    "url": "https://www.analyticsinsight.net/openai/openai-model-development-training-safety-testing-and-release-decisions"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-15",
+  "title": "European Parliament adopts revised Child Sexual Abuse Directive (637–2, 9 abstentions), criminalising AI systems designed or adapted to produce child sexual abuse material",
+  "country": "EU",
+  "sector": "online safety",
+  "pillars": [
+   "P1"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "positive",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Eunews",
+    "url": "https://www.eunews.it/en/2026/12/15/parliament-gives-the-green-light-to-new-legislation-against-child-sexual-abuse/"
+   },
+   {
+    "name": "Irish Examiner",
+    "url": "https://www.irishexaminer.com/news/arid-41951071.html"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-15",
+  "title": "Allstate tells the SEC its weeks-long November outage followed what it believes were AI-driven cyberattacks; customer service, agent support and sales were disrupted, full scope not yet known",
+  "country": "US",
+  "sector": "insurance",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "incident",
+  "severity": 3,
+  "verification": "confirmed",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Allstate Form 8-K (SEC)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm"
+   },
+   {
+    "name": "Help Net Security",
+    "url": "https://www.helpnetsecurity.com/2026/12/16/allstate-ai-driven-cyberattacks-outage/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-15",
+  "title": "Germany's BSI warns AI-driven advances in mathematics could weaken classical cryptography before quantum computers do; urges organisations to speed up post-quantum migration (no immediate large-scale threat seen)",
+  "country": "DE",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2",
+   "P9"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "suspected",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "BSI",
+    "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Google releases Gemini Titanium, a frontier cyber-defence model limited to vetted partners; Google says early testers reported 100+ zero-days in 48 hours (vendor-reported)",
+  "country": "US",
+  "sector": "frontier AI",
+  "pillars": [
+   "P9",
+   "P2"
+  ],
+  "event_type": "product launch",
+  "severity": null,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "claimed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Google blog",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+   },
+   {
+    "name": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
+   }
+  ]
  }
 ]
