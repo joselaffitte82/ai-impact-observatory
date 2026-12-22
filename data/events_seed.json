@@ -2391,5 +2391,35 @@
     "url": "https://thenextweb.com/news/senate-passes-chip-export-controls-overwatch-match-chip-security-act"
    }
   ]
+ },
+ {
+  "date": "2026-12-21",
+  "title": "OpenAI releases GPT-Ada to a small group of partners through its new Voyager early-access programme; Epoch's pre-launch evaluation puts it first on its Capabilities Index (177) and at a record 37% (25 of 68) on FrontierMath Erdős open problems with Lean-verified proofs",
+  "country": "US",
+  "sector": "frontier AI",
+  "pillars": [
+   "P9",
+   "P8"
+  ],
+  "event_type": "product launch",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "OpenAI",
+    "url": "https://openai.com/index/voyager/"
+   },
+   {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/models/gpt-ada"
+   },
+   {
+    "name": "AlphaSignal",
+    "url": "https://alphasignal.ai/news/openai-s-gpt-ada-solves-25-unsolved-math-problems-with-formal-proofs"
+   }
+  ]
  }
 ]
