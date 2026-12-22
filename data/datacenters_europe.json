@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "European AI infrastructure outside Epoch's data",
-  "retrieved": "2026-12-13",
+  "retrieved": "2026-12-19",
   "note": "Epoch's dataset lists only 8 European sites and none in Spain, because it covers sites with public compute estimates. This layer adds the EU's public AI Factories (EuroHPC), Spain's AI gigafactory bid and large announced data-centre campuses in Europe. They have no compute estimate, are not on the time slider and are not counted in the totals or the ranking. Power is planned capacity as reported; most campuses are not built yet.",
   "location_note": "Coordinates are approximate (town level). For France's AI2F the EuroHPC page names no city; the marker sits near Paris."
  },
@@ -680,6 +680,36 @@
    "status": "Planned",
    "src": "Xataka, 24 Nov 2026",
    "url": "https://www.xataka.com/magnet/mapa-que-muestra-cuantos-centros-datos-hay-espana"
+  },
+  {
+   "kind": "campus",
+   "name": "Digital Realty Neuss campus",
+   "operator": "Digital Realty",
+   "place": "Neuss (near Düsseldorf)",
+   "country": "Germany",
+   "geo": "DE",
+   "lat": 51.2,
+   "lon": 6.69,
+   "mw": 264,
+   "mw_label": "up to 264 MW",
+   "status": "Announced (site purchase agreed, subject to closing; construction from early 2029)",
+   "src": "W.Media, 9 Dec 2026",
+   "url": "https://w.media/digital-realty-plans-264-mw-data-center-campus-in-neuss-germany/"
+  },
+  {
+   "kind": "campus",
+   "name": "DayOne Abrantes campus",
+   "operator": "DayOne Data Centers",
+   "place": "Pego, Abrantes",
+   "country": "Portugal",
+   "geo": "PT",
+   "lat": 39.46,
+   "lon": -8.15,
+   "mw": 440,
+   "mw_label": "up to 440 MW (€5bn)",
+   "status": "Announced (three phases, operations expected 2029)",
+   "src": "Let's Data Science (Bloomberg), 7 Dec 2026",
+   "url": "https://letsdatascience.com/news/dayone-plans-5-billion-euro-data-center-campus-in-portugal-766d5ddf"
   }
  ]
 }

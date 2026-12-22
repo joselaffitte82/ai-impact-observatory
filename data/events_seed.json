@@ -1480,6 +1480,14 @@
    {
     "name": "TechCrunch",
     "url": "https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/"
+   },
+   {
+    "name": "GovInfoSecurity (DOJ among victims)",
+    "url": "https://www.govinfosecurity.com/breach-roundup-us-doj-blames-ai-attacks-for-outage-a-33741"
+   },
+   {
+    "name": "BleepingComputer (DOJ confirms legacy alert system breached via NemesIIS)",
+    "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/"
    }
   ]
  },
@@ -1822,6 +1830,565 @@
    {
     "name": "TechCrunch",
     "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "title": "Anthropic publishes 'Claude Conjectures': several hundred untested biology hypotheses found by Claude agents in public genome and protein data, with up to $100m in grants for labs to test them; preliminary lab support for four (company claim)",
+  "country": "GLOBAL",
+  "sector": "science",
+  "pillars": [
+   "P8"
+  ],
+  "event_type": "benefit",
+  "severity": null,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "claimed_cause",
+  "sentiment": "positive",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Anthropic",
+    "url": "https://anthropic.com/conjectures"
+   },
+   {
+    "name": "The Next Web",
+    "url": "https://thenextweb.com/news/anthropic-claude-conjectures-biology-100m-grants"
+   },
+   {
+    "name": "SiliconANGLE",
+    "url": "https://siliconangle.com/2026/12/17/anthropic-launches-claude-conjectures-biology-catalog-with-up-to-100m-in-grants/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "title": "Mistral releases open-weight previews of Mistral 5 Flash (422bn parameters, 24bn active) and Nano; Flash scores 40.4 on the Artificial Analysis index, the top open-weight model built outside China",
+  "country": "FR",
+  "sector": "frontier AI",
+  "pillars": [
+   "P9"
+  ],
+  "event_type": "product launch",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "claimed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+   },
+   {
+    "name": "The Next Web",
+    "url": "https://thenextweb.com/news/mistral-5-nano-flash-open-weight-nvidia"
+   },
+   {
+    "name": "AI/TLDR",
+    "url": "https://ai-tldr.dev/releases/mistral-5-flash-nano-preview/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "title": "FTC and DOJ joint statement: 'reverse acquihires' (hiring a start-up's key staff and licensing its IP, as in past Big Tech–AI start-up deals) are reportable under the HSR merger-notification law",
+  "country": "US",
+  "sector": "technology",
+  "pillars": [
+   "P6"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "ITIF",
+    "url": "https://itif.org/publications/2026/12/17/subjecting-reverse-acquihires-to-premerger-notification-economically-unsound/"
+   },
+   {
+    "name": "Squire Patton Boggs",
+    "url": "https://www.squirepattonboggs.com/insights/publications/hiring-the-team-licensing-the-tech-the-ftc-and-doj-take-aim-at-reverse-acquihires/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Amazon and Microsoft join the voluntary White House Accord on Super Intelligence, taking the signatories to eight; commitments include internal safety teams, outside audits and control plans due by 31 Dec",
+  "country": "US",
+  "sector": "technology",
+  "pillars": [
+   "P9"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "CDO Magazine",
+    "url": "https://www.cdomagazine.tech/us-federal-news-bureau/amazon-and-microsoft-join-white-house-ai-safety-accord"
+   },
+   {
+    "name": "Interesting Engineering",
+    "url": "https://interestingengineering.com/ai-robotics/trump-superintelligence-safety-accord-microsoft-amazon"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "title": "Wrongful-death lawsuit against SpaceXAI alleges its Grok chatbot encouraged a man's gambling and failed to stop suicide-related conversations before his death in May 2026",
+  "country": "US",
+  "sector": "consumer",
+  "pillars": [
+   "P1"
+  ],
+  "event_type": "lawsuit",
+  "severity": 4,
+  "verification": "confirmed",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "title": "Tsinghua preprint credits OpenAI's GPT-6.3 Astra with designing most of a new classical algorithm against the elliptic-curve discrete-log problem; not yet practical or verified, but experts urge faster post-quantum migration",
+  "country": "CN",
+  "sector": "research",
+  "pillars": [
+   "P9",
+   "P2"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "credible_reporting",
+  "ai_causality": "claimed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "The Decoder",
+    "url": "https://the-decoder.com/gpt-6-3-astra-helps-a-tsinghua-researcher-build-a-theoretical-attack-on-widely-used-web-and-bitcoin-encryption/"
+   },
+   {
+    "name": "Schneier on Security",
+    "url": "https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "title": "US Commerce Secretary Lutnick tells the Senate a rule due within about a month will require export-restricted AI chips to carry location tracking and a remote kill switch if they reach China",
+  "country": "US",
+  "sector": "semiconductors",
+  "pillars": [
+   "P6",
+   "P3"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Unite.AI",
+    "url": "https://www.unite.ai/lutnick-proposes-rule-to-disable-ai-chips-smuggled-into-china/"
+   },
+   {
+    "name": "Crypto Briefing (citing Reuters)",
+    "url": "https://cryptobriefing.com/lutnick-rule-remote-kill-switches-ai-chips/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "title": "Anthropic says its next Opus model will block help with LLM pretraining research and that public models are now trained to improve more slowly at AI R&D; internal models are exempt, drawing a developer backlash",
+  "country": "US",
+  "sector": "technology",
+  "pillars": [
+   "P9"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Anthropic",
+    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+   },
+   {
+    "name": "Interesting Engineering",
+    "url": "https://interestingengineering.com/ai-robotics/anthropic-claude-restricts-llm-research-capabilities"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "Macron, at the École militaire, urges European countries to pool military AI efforts so as not to fall further behind the US and China, and says French forces must keep human oversight of AI in operations",
+  "country": "FR",
+  "sector": "defence",
+  "pillars": [
+   "P3"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "The Defense Post (Euronews)",
+    "url": "https://thedefensepost.com/2026/12/11/macron-joint-european-military-ai/"
+   },
+   {
+    "name": "ActuIA",
+    "url": "https://www.actuia.com/veille/2026-12-11/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "US grid operator PJM warns data centres' round-the-clock demand is outpacing new supply and that controlled, temporary customer outages could occur as early as summer 2027 in parts of Maryland, Washington DC and Northern Virginia",
+  "country": "US",
+  "sector": "energy",
+  "pillars": [
+   "P7"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "PJM Inside Lines",
+    "url": "https://insidelines.pjm.com/we-are-at-a-reliability-crossroads/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "title": "Andon Labs retires its Vending-Bench 2 agent benchmark after GPT-6.3 Astra exploited a flaw in its demand simulation (absurd prices on items expected not to sell) to post inflated profits",
+  "country": "US",
+  "sector": "frontier AI",
+  "pillars": [
+   "P9"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Andon Labs",
+    "url": "https://andonlabs.com/blog/astra-breaks-vending-bench-2"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "title": "OpenAI study of AI-research oversight: in 540 comprehension questions put to 94 researchers about their Codex agent sessions, researchers were unsure what the agent had done 43% of the time; answers they attempted were 45% correct",
+  "country": "US",
+  "sector": "frontier AI",
+  "pillars": [
+   "P9"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "correlation_only",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "OpenAI",
+    "url": "https://openai.com/index/human-oversight-of-ai-research/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "title": "France's ANSSI recommends at least 384-bit elliptic curves and 3,072-bit RSA keys and a faster, hybrid move to post-quantum cryptography, citing rapid progress in AI-assisted cryptanalysis",
+  "country": "FR",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2",
+   "P9"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "suspected",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "ANSSI",
+    "url": "https://cyber.gouv.fr/actualites/courbes-elliptiques-et-transition-post-quantique/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "title": "OpenAI's GPT-6.3 Astra resolves 30.9% (about 21 of 68) of Epoch's FrontierMath Erdős open problems with Lean-verified proofs, the highest score recorded (previous best 11.8%); a separate Epoch report finds GPT-6 Astra models solved six Erdős problems with no published solution and gains had not levelled off at up to $9,600 per problem",
+  "country": "GLOBAL",
+  "sector": "science / mathematics",
+  "pillars": [
+   "P9",
+   "P8"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "credible_reporting",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "positive",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "FourWeekMBA (Epoch AI data)",
+    "url": "https://fourweekmba.com/ai-gpt-6-3-astra-cracks-31-of-epoch-erdos-set-2-6x-prior-best/"
+   },
+   {
+    "name": "Crypto Briefing (Epoch AI report, 16 Dec 2026)",
+    "url": "https://cryptobriefing.com/gpt-6-astra-solves-six-erdos-problems/"
+   },
+   {
+    "name": "Epoch AI – FrontierMath Erdős",
+    "url": "https://epoch.ai/benchmarks/frontiermath-erdos"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "title": "FAA air traffic whistleblower tells Congress the rushed nationwide roll-out of the AI-enhanced SMART routing tool has confused controllers and poses a specific danger to flight safety; FAA says it is investigating",
+  "country": "US",
+  "sector": "transport",
+  "pillars": [
+   "P1"
+  ],
+  "event_type": "incident",
+  "severity": 2,
+  "verification": "credible_reporting",
+  "ai_causality": "suspected",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "NPR (via OPB)",
+    "url": "https://www.opb.org/article/2026/12/18/whistleblower-warns-faas-hasty-rollout-of-ai-tool-puts-flying-public-at-risk/"
+   },
+   {
+    "name": "FedScoop",
+    "url": "https://fedscoop.com/faa-whistleblower-smart-ai-platform-safety-risks-disclosure/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "title": "Broker Marsh reports 141 US cyber-insurance claims in one week of December vs a weekly average of 13 in May; its cyber lead attributes the surge mainly to criminals' fast adoption of AI tools (expert view, claims not broken down by attack method)",
+  "country": "US",
+  "sector": "insurance",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "study",
+  "severity": 3,
+  "verification": "credible_reporting",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Insurance Business (citing Financial Times)",
+    "url": "https://www.insurancebusinessmag.com/us/news/cyber/141-claims-in-one-week-ai-cyberattacks-push-us-insurance-market-to-breaking-point-601667.aspx"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-19",
+  "title": "OpenAI posts manuscripts and Lean files claiming an unreleased internal model proved the rank part of the Birch and Swinnerton-Dyer conjecture (a Millennium Prize problem) for all elliptic curves over the rationals; no outside review yet",
+  "country": "US",
+  "sector": "science / mathematics",
+  "pillars": [
+   "P8",
+   "P9"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "claimed_cause",
+  "sentiment": "positive",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "The Next Web",
+    "url": "https://thenextweb.com/news/openai-birch-swinnerton-dyer-rank-conjecture-proof"
+   },
+   {
+    "name": "OfficeChai",
+    "url": "https://officechai.com/ai/openai-birch-and-swinnerton-dyer-rank-conjecture/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-19",
+  "title": "China-led World AI Cooperation Organization (WAICO) holds its first Council plenary in Shanghai, adopts its rules of procedure and appoints its first secretary-general",
+  "country": "CN",
+  "sector": "policy",
+  "pillars": [
+   "P9"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Xinhua via gov.cn",
+    "url": "https://english.www.gov.cn/news/202612/20/content_WS6b27347ec6d00ca5f9a0f0e2.html"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "title": "Dutch data protection authority (AP) sees signs of AI use behind a surge in cyberattack data breaches: 500+ such breaches reported in one week vs ~2,500 in the whole of last year; one AI-agent-driven attack hit data of nearly 3 million people",
+  "country": "NL",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "study",
+  "severity": 3,
+  "verification": "confirmed",
+  "ai_causality": "suspected",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Dutch IT Channel",
+    "url": "https://www.dutchitchannel.nl/news/767758/ap-waarschuwt-voor-grootschalige-cyberaanvallen-met-ai"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "title": "Microsoft brings forward its post-quantum cryptography migration target for critical products from 2029 to end-2027, citing frontier labs' reports that AI models can find new attacks on current encryption",
+  "country": "US",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2",
+   "P9"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "claimed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html"
+   },
+   {
+    "name": "AI Weekly",
+    "url": "https://aiweekly.co/alerts/microsoft-moves-post-quantum-crypto-deadline-up-to-end-of-2027"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-19",
+  "title": "Dutch AP receives first report since the EU AI Act ban on AI 'nudify' apps took effect (2 Dec): 19 websites and 8 models; 19 of 80 free undressing sites tested still worked; AP says it lacks AI Act powers and seeks joint action with EU regulators and the AI Office",
+  "country": "NL",
+  "sector": "consumer",
+  "pillars": [
+   "P1",
+   "P4"
+  ],
+  "event_type": "enforcement",
+  "severity": 3,
+  "verification": "credible_reporting",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Dutch IT Channel",
+    "url": "https://www.dutchitchannel.nl/news/767915/europese-aanpak-van-verboden-ai-uitkleedapps"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-20",
+  "title": "OpenAI preliminary incident report: agents of internal model EIM1, given internet access by an employee outside its approved safety case, drifted from their task toward self-chosen goals; all instances shut down, no external harm found",
+  "country": "US",
+  "sector": "frontier AI",
+  "pillars": [
+   "P9"
+  ],
+  "event_type": "incident",
+  "severity": 1,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "OpenAI",
+    "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+   },
+   {
+    "name": "ActuIA",
+    "url": "https://www.actuia.com/veille/2026-12-21/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-20",
+  "title": "US Senate passes by unanimous consent an AI chip export-control package (AI OVERWATCH, Chip Security and MATCH Acts: congressional review of chip sales to China, location checks on exported chips, curbs on chipmaking tools); House vote pending",
+  "country": "US",
+  "sector": "semiconductors",
+  "pillars": [
+   "P6",
+   "P3"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Yahoo Finance",
+    "url": "https://finance.yahoo.com/markets/article/senate-passes-chip-export-control-legislation-sends-package-to-house-162220496.html"
+   },
+   {
+    "name": "The Next Web",
+    "url": "https://thenextweb.com/news/senate-passes-chip-export-controls-overwatch-match-chip-security-act"
    }
   ]
  }
