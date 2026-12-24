@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "European AI infrastructure outside Epoch's data",
-  "retrieved": "2026-12-19",
+  "retrieved": "2026-12-24",
   "note": "Epoch's dataset lists only 8 European sites and none in Spain, because it covers sites with public compute estimates. This layer adds the EU's public AI Factories (EuroHPC), Spain's AI gigafactory bid and large announced data-centre campuses in Europe. They have no compute estimate, are not on the time slider and are not counted in the totals or the ranking. Power is planned capacity as reported; most campuses are not built yet.",
   "location_note": "Coordinates are approximate (town level). For France's AI2F the EuroHPC page names no city; the marker sits near Paris."
  },
@@ -710,6 +710,36 @@
    "status": "Announced (three phases, operations expected 2029)",
    "src": "Let's Data Science (Bloomberg), 7 Dec 2026",
    "url": "https://letsdatascience.com/news/dayone-plans-5-billion-euro-data-center-campus-in-portugal-766d5ddf"
+  },
+  {
+   "kind": "bid",
+   "name": "Telekom AI gigafactory bid – Schweinfurt",
+   "operator": "Deutsche Telekom, Bavaria (Blue Swan), Investa, LRZ",
+   "place": "Geldersheim, near Schweinfurt (former Conn Barracks)",
+   "country": "Germany",
+   "geo": "DE",
+   "lat": 50.04,
+   "lon": 10.16,
+   "mw": null,
+   "mw_label": "",
+   "status": "Announced (MoU 21 Dec 2026; first stage 2027); bid for an EU AI gigafactory due 30 Dec 2026",
+   "src": "Deutsche Telekom, 21 Dec 2026",
+   "url": "https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2026/12/deutsche-telekom-und-freistaat-bayern-beschliessen-naechsten-schritt-fuer-souveraene-ki-infrastruktur"
+  },
+  {
+   "kind": "campus",
+   "name": "EdgeConneX Vaasa campus",
+   "operator": "EdgeConneX (EQT)",
+   "place": "Vaasa",
+   "country": "Finland",
+   "geo": "FI",
+   "lat": 63.1,
+   "lon": 21.62,
+   "mw": null,
+   "mw_label": "",
+   "status": "Under construction since Q2 2026 (capacity expected 2028–2029; ~€3bn)",
+   "src": "Euronews, 9 Dec 2026",
+   "url": "https://www.euronews.com/2026/12/09/us-firm-to-invest-3-billion-in-finnish-data-centre-campus"
   }
  ]
 }

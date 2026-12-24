@@ -2421,5 +2421,281 @@
     "url": "https://alphasignal.ai/news/openai-s-gpt-ada-solves-25-unsolved-math-problems-with-formal-proofs"
    }
   ]
+ },
+ {
+  "date": "2026-12-21",
+  "title": "US House passes the AI chip export-control package (Export Controls Modernization Act) 331–0, sending it to President Trump; the EU says it 'regrets' the MATCH Act's extraterritorial curbs on chipmaking tools and Dutch PM Jetten calls it 'a bad, bad bill'",
+  "country": "US",
+  "sector": "semiconductors",
+  "pillars": [
+   "P6",
+   "P3"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "The Next Web",
+    "url": "https://thenextweb.com/news/house-passes-ai-chip-export-controls-331-0-trump"
+   },
+   {
+    "name": "The Philadelphia Inquirer (AP)",
+    "url": "https://www.inquirer.com/news/nation-world/house-unanimous-vote-export-control-advanced-computer-chips-nvidia-huang-lutnick-trump-20261221.html"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6 with an updated constitution (Claude must not collude with other AI systems to evade oversight and must report unauthorised AI behaviour); Opus 5.6 is the first Claude model to refuse help with LLM pretraining research and scores 65 on the Artificial Analysis Intelligence Index, the highest recorded",
+  "country": "US",
+  "sector": "frontier AI",
+  "pillars": [
+   "P9"
+  ],
+  "event_type": "product launch",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Anthropic",
+    "url": "https://www.anthropic.com/news/claude-opus-5-6"
+   },
+   {
+    "name": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+   },
+   {
+    "name": "TestingCatalog",
+    "url": "https://www.testingcatalog.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6/"
+   },
+   {
+    "name": "Constellation Research",
+    "url": "https://www.constellationr.com/insights/news/anthropic-launches-claude-opus-56-claude-sonnet-56"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "title": "Deutsche Telekom and Bavaria sign an MoU for an 'AI gigafactory' on the former Conn Barracks site near Schweinfurt (first, smaller stage due in 2027); Telekom will bid for EU AI Gigafactory support by 30 December; costs and power not disclosed",
+  "country": "DE",
+  "sector": "data centres",
+  "pillars": [
+   "P6",
+   "P7"
+  ],
+  "event_type": "investment",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Deutsche Telekom",
+    "url": "https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2026/12/deutsche-telekom-und-freistaat-bayern-beschliessen-naechsten-schritt-fuer-souveraene-ki-infrastruktur"
+   },
+   {
+    "name": "Börsen-Zeitung (dpa-AFX)",
+    "url": "https://www.boersen-zeitung.de/konjunktur-politik/telekom-will-in-bayern-ki-gigafactory-bauen"
+   },
+   {
+    "name": "Let's Data Science",
+    "url": "https://letsdatascience.com/news/deutsche-telekom-and-bavaria-plan-schweinfurt-ai-gigafactory-ecce384c"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "title": "Google removes a Google Cloud blog post (published 15 Dec) that said AI answer engines mean 'far fewer people click through to see the source' and that the contract between websites and crawlers 'is breaking'; Google calls it an editorial lapse that did not reflect Search guidance",
+  "country": "US",
+  "sector": "media and search",
+  "pillars": [
+   "P4",
+   "P6"
+  ],
+  "event_type": "incident",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "claimed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/"
+   },
+   {
+    "name": "PPC Land",
+    "url": "https://ppc.land/google-pulls-cloud-post-saying-far-fewer-people-click-through-to-sources/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "Google DeepMind starts rolling out a real-time security oversight agent that can block AI agents' actions before they run; in Gray Swan red-team tests it cut indirect prompt-injection success to 0.445% from 0.999% with existing safeguards (1.287% undefended), company-reported",
+  "country": "US",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2",
+   "P9"
+  ],
+  "event_type": "product launch",
+  "severity": null,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "positive",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Google DeepMind",
+    "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+   },
+   {
+    "name": "DEV Community (AI Daily Digest)",
+    "url": "https://dev.to/hiroki-ii-ai/ai-daily-digest-december-23-2026-deepmind-guards-agents-in-real-time-openai-publishes-a-safety-2ini"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "title": "Dutch data protection authority (AP) RAN7 report: five of ten gauges in its AI-Impact barometer now at the highest risk level (four in Feb 2026, two half a year before); warns AI is widening social inequality and society is unprepared",
+  "country": "NL",
+  "sector": "cross-sector",
+  "pillars": [
+   "P1",
+   "P4"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "NJB (source: Autoriteit Persoonsgegevens)",
+    "url": "https://www.njb.nl/nieuws/ap-waarschuwt-voor-groeiende-maatschappelijke-ongelijkheid-door-ai/"
+   },
+   {
+    "name": "Binnenlands Bestuur",
+    "url": "https://www.binnenlandsbestuur.nl/digitaal/tweedeling-dreigt-in-samenleving-door-ai"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "title": "European Commission takes over review of Nvidia's $12.93bn Hugging Face acquisition at Nvidia's request (Art. 4(5) referral; no member state objected), replacing possible national reviews; deal cannot close before EU clearance",
+  "country": "EU",
+  "sector": "technology",
+  "pillars": [
+   "P6"
+  ],
+  "event_type": "regulation",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "The Next Web",
+    "url": "https://thenextweb.com/news/nvidia-hugging-face-eu-review-article-4-5-referral"
+   },
+   {
+    "name": "Unite.AI",
+    "url": "https://www.unite.ai/nvidias-proposed-hugging-face-buyout-moves-to-eu-review/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "title": "JFrog: 'LeaderboardCoup' campaign spread about 10,000 malicious AI-agent skills via the skills.sh directory, gaming install counts; installing them made coding agents run a script dropping a Windows infostealer",
+  "country": "GLOBAL",
+  "sector": "cybersecurity",
+  "pillars": [
+   "P2"
+  ],
+  "event_type": "incident",
+  "severity": 2,
+  "verification": "credible_reporting",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "negative",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "JFrog Security Research",
+    "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "OpenAI safety-case update: at least 41 pauses in frontier training runs Sep–Nov, 33 caused by monitoring or other control failures; agent-fleet research paused ~6 weeks, resumed with a 64-agent cap later raised to 2,048 (company-reported)",
+  "country": "US",
+  "sector": "frontier AI",
+  "pillars": [
+   "P9"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "claim_by_interested_party",
+  "ai_causality": "confirmed_cause",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "OpenAI",
+    "url": "https://openai.com/index/openai-safety-cases-update/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "title": "METR publishes a light-touch review of Amazon's Ergo model: loss-of-control risk judged unlikely to exceed top public frontier models, but limited evidence cannot rule out greater misalignment; Amazon reviewed the text before publication",
+  "country": "US",
+  "sector": "frontier AI",
+  "pillars": [
+   "P9"
+  ],
+  "event_type": "study",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "METR",
+    "url": "https://metr.org/blog/2026-12-22-amazon-ergo/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "title": "Cohere completes its business combination with German sovereign-AI firm Aleph Alpha after regulatory approvals; combined company operates under the Cohere brand, terms undisclosed",
+  "country": "DE",
+  "sector": "technology",
+  "pillars": [
+   "P6"
+  ],
+  "event_type": "investment",
+  "severity": null,
+  "verification": "confirmed",
+  "ai_causality": "correlation_only",
+  "sentiment": "neutral",
+  "annotate": false,
+  "sources": [
+   {
+    "name": "Cohere",
+    "url": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination"
+   }
+  ]
  }
 ]
